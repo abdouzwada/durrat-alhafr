@@ -1206,7 +1206,7 @@
         <div class="brand-badge" id="durraSecretBadge" onclick="handleDurraTripleClick()" title="درة الحفر للشقق المخدومة">درة</div>
         <div>
           <a href="#top" class="brand-title" id="topBrandTitle" onclick="switchToPublic(event)">درة الحفر للشقق المخدومة</a>
-          <span class="brand-sub" id="headerCurrencySub">إقامة مخدومة متكاملة • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري</span>
+          <span class="brand-sub" id="headerCurrencySub">إقامة مخدومة متكاملة • حجز يومي وأسبوعي وشهري</span>
         </div>
       </div>
 
@@ -1236,7 +1236,7 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-card">
-          <div class="pill" id="heroMainPill">✦ درة الحفر للشقق المخدومة • الدفع بالريال السعودي (ر.س)</div>
+          <div class="pill" id="heroMainPill">✦ درة الحفر للشقق المخدومة</div>
           <h1 id="heroMainHeading">
             <span onclick="selectHotelDynamically('all')" title="عرض جميع الشقق المخدومة">درة الحفر للشقق المخدومة</span> —
             <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض درة الحفر 1">فرع 1</span>
@@ -1244,7 +1244,7 @@
             <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض درة الحفر 2">فرع 2</span>
           </h1>
           <p>
-            اضغط على اسم أي فرع لإظهار وحداته ورمز QR الخاص بموقعه فوراً، أو اضغط مباشرة على <strong>صورة أي وحدة متاحة</strong> لحجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> والدفع بالريال السعودي (ر.س) مع مراجعة لحظية أوتوماتيكية للتعديلات.
+            اضغط على اسم أي فرع لإظهار وحداته ورمز QR الخاص بموقعه فوراً، أو اضغط مباشرة على <strong>صورة أي وحدة متاحة</strong> لحجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> مع مراجعة لحظية أوتوماتيكية للتعديلات.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">عرض درة الحفر 1</button>
@@ -1391,7 +1391,7 @@
     <div class="container">
       <div class="admin-header">
         <div>
-          <span class="pill" style="margin-bottom:8px;">🔐 لوحة تحكم درة الحفر للشقق المخدومة • قفل أوتوماتيكي عند الخروج • الدفع بالريال السعودي (ر.س)</span>
+          <span class="pill" style="margin-bottom:8px;">🔐 لوحة تحكم درة الحفر للشقق المخدومة • قفل أوتوماتيكي عند الخروج</span>
           <h2 style="font-size:1.5rem; font-weight:900;">إدارة درة الحفر للشقق المخدومة</h2>
           <p style="color:var(--text-muted); font-size:0.88rem;" id="liveAuditStatusLine">
             مراجعة لحظية أوتوماتيكية نشطة • ملاحظة: التخزين محلي في هذا المتصفح (لا يُنشر تلقائياً لأجهزة مستخدمين آخرين دون قاعدة بيانات مشتركة).
@@ -1448,7 +1448,7 @@
         <button class="tab-btn" onclick="switchAdminTab('tabContactFurnished', this)">أرقام الاستفسار وعبارة الشقق</button>
         <button class="tab-btn" onclick="switchAdminTab('tabUnits', this)">الشقق والصور اليدوية والأسعار (ر.س)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">مقارنة الأسعار والمنصات</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">العملة (الريال السعودي ر.س)</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">العملة (ر.س)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPromo', this)">أكواد الخصم</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPaymentsServices', this)">كلمة المرور والدفع والخدمات</button>
         <button class="tab-btn" onclick="switchAdminTab('tabBranchesTicker', this)">المواقع ورموز QR والصور اليدوية والشريط</button>
@@ -1458,7 +1458,7 @@
       <div class="admin-tab-content active" id="tabBookings">
         <div class="admin-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <h3 style="margin:0;">إضافة حجز جديد للعميل (بالريال السعودي ر.س)</h3>
+            <h3 style="margin:0;">إضافة حجز جديد للعميل (ر.س)</h3>
             <span class="badge badge-available" id="liveBookingsSyncBadge">● مراجعة لحظية نشطة</span>
           </div>
           <form onsubmit="handleAdminCreateBooking(event)">
@@ -1616,7 +1616,7 @@
       <!-- Tab 3 -->
       <div class="admin-tab-content" id="tabUnits">
         <div class="admin-card">
-          <h3>مواعيد الدخول والخروج والدخول المبكر وتكلفته (بالريال السعودي ر.س)</h3>
+          <h3>مواعيد الدخول والخروج والدخول المبكر وتكلفته (ر.س)</h3>
           <div class="form-grid-3">
             <div class="field-group" style="margin:0;">
               <label for="defaultCheckInTimeInput">موعد الدخول الرسمي</label>
@@ -1814,12 +1814,12 @@
       <!-- Tab 5 -->
       <div class="admin-tab-content" id="tabCurrency">
         <div class="admin-card">
-          <h3>العملة الأساسية المعتمدة للدفع والأسعار: الريال السعودي (SAR / ر.س) فقط</h3>
+          <h3>العملة المعروضة للأسعار: الريال السعودي (SAR / ر.س)</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
-            النظام مضبوط للعمل بالريال السعودي (SAR / ر.س) كعملة وحيدة للدفع والحجز والتسعير.
+            النظام يعرض تسعير الوحدات والباقات بالريال السعودي (SAR / ر.س).
           </p>
           <div class="summary-box">
-            <strong>العملة المعتمدة للدفع:</strong> الريال السعودي (SAR) — الرمز: <strong>ر.س</strong> — الحالة: <strong>مفعلة وحيدة</strong>
+            <strong>العملة الحالية للأسعار:</strong> الريال السعودي (SAR) — الرمز: <strong>ر.س</strong>
           </div>
         </div>
       </div>
@@ -1889,7 +1889,7 @@
 
         <div class="form-grid-2">
           <div class="admin-card">
-            <h3>إدارة طرق الدفع (بالريال السعودي ر.س)</h3>
+            <h3>إدارة طرق الدفع</h3>
             <form onsubmit="handleAddPaymentMethod(event)" style="display:flex; gap:10px;">
               <input type="text" id="newPaymentInput" class="input" placeholder="مثال: Apple Pay أو مدى أو تحويل بنكي" required />
               <button type="submit" class="btn btn-gold">إضافة</button>
@@ -1934,11 +1934,11 @@
     </div>
   </section>
 
-  <!-- Booking Modal (SAR Only) -->
+  <!-- Booking Modal -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="bookingModalTitle">تأكيد حجز وحدة (بالريال السعودي ر.س)</h3>
+        <h3 id="bookingModalTitle">تأكيد حجز وحدة</h3>
         <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -1956,8 +1956,8 @@
               </select>
             </div>
             <div class="field-group">
-              <label>عملة الدفع المعتمدة</label>
-              <input type="text" class="input" value="الريال السعودي (SAR - ر.س) فقط" readonly style="opacity:0.9; font-weight:800; color:var(--gold-light);" />
+              <label>تسعير الوحدة</label>
+              <input type="text" class="input" value="الريال السعودي (ر.س)" readonly style="opacity:0.9; font-weight:800; color:var(--gold-light);" />
             </div>
           </div>
 
@@ -2006,7 +2006,7 @@
 
           <div class="form-grid-2">
             <div class="field-group">
-              <label for="paymentMethodSelect">طريقة الدفع (بالريال السعودي ر.س)</label>
+              <label for="paymentMethodSelect">طريقة الدفع</label>
               <select id="paymentMethodSelect" class="select" required></select>
             </div>
             <div class="field-group">
@@ -2020,8 +2020,8 @@
 
           <div class="summary-box" id="bookingSummaryBox">
             <div class="summary-row">
-              <span>عملة الدفع:</span>
-              <span id="sumSarBaseInfo">الريال السعودي (ر.س) فقط</span>
+              <span>العملة:</span>
+              <span id="sumSarBaseInfo">الريال السعودي (ر.س)</span>
             </div>
             <div class="summary-row">
               <span id="sumUnitRateLabel">سعر الليلة:</span>
@@ -2044,12 +2044,12 @@
               <span id="sumDiscount">0 ر.س</span>
             </div>
             <div class="summary-row">
-              <span>الإجمالي المستحق للدفع (ر.س):</span>
+              <span>الإجمالي المستحق:</span>
               <span id="sumTotal">0 ر.س</span>
             </div>
           </div>
 
-          <button type="submit" class="btn btn-gold" style="width:100%;">تأكيد الحجز الآن (بالريال السعودي ر.س)</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;">تأكيد الحجز الآن</button>
         </form>
       </div>
     </div>
@@ -2102,7 +2102,7 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "durrat_al_hafar_serviced_v17_data";
+    const STORAGE_KEY = "durrat_al_hafar_serviced_v18_data";
     const DEFAULT_ADMIN_PASS = "abdou";
     const BRAND_NAME = "درة الحفر للشقق المخدومة";
 
@@ -2313,11 +2313,11 @@
           { title: "عناية يومية بالشقق", desc: "تنظيف وتعقيم دوري وفق أعلى معايير الضيافة." },
           { title: "مواقف مريحة للنزلاء", desc: "مواقف قريبة وآمنة لضيوف درة الحفر للشقق المخدومة." }
         ],
-        marqueeText: `مرحباً بكم في ${BRAND_NAME} • الدفع بالريال السعودي (ر.س) • حجز يومي وأسبوعي وشهري وسنوي • للاستفسار 0500000000`
+        marqueeText: `مرحباً بكم في ${BRAND_NAME} • حجز يومي وأسبوعي وشهري وسنوي • للاستفسار 0500000000`
       };
     }
 
-    function enforceSAROnly(parsed) {
+    function normalizeCurrencyData(parsed) {
       parsed.brandName = BRAND_NAME;
       if (!parsed.adminPassword) parsed.adminPassword = DEFAULT_ADMIN_PASS;
       parsed.currency = {
@@ -2339,7 +2339,7 @@
           return fresh;
         }
         const parsed = JSON.parse(raw);
-        enforceSAROnly(parsed);
+        normalizeCurrencyData(parsed);
         if (typeof parsed.showLocationQr !== "boolean") {
           parsed.showLocationQr = true;
         }
@@ -2375,7 +2375,7 @@
     }
 
     function saveData(data, opts = {}) {
-      enforceSAROnly(data);
+      normalizeCurrencyData(data);
       data.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       if (!opts.skipAutoSync) {
@@ -2440,13 +2440,13 @@
         }
       });
 
-      enforceSAROnly(appData);
+      normalizeCurrencyData(appData);
       appData.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 
       const lineEl = document.getElementById("liveAuditStatusLine");
       if (lineEl) {
-        lineEl.textContent = `مراجعة لحظية أوتوماتيكية (${appData.lastSyncAt}) • ${appData.units.length} وحدة • الريال السعودي (ر.س) مفعل • التخزين محلي في هذا المتصفح فقط.`;
+        lineEl.textContent = `مراجعة لحظية أوتوماتيكية (${appData.lastSyncAt}) • ${appData.units.length} وحدة • التخزين محلي في هذا المتصفح فقط.`;
       }
 
       if (notifyUser) {
@@ -2892,7 +2892,7 @@
 
       document.title = `${BRAND_NAME} | نظام الحجز وإدارة الوحدات`;
       document.getElementById("topBrandTitle").textContent = BRAND_NAME;
-      document.getElementById("heroMainPill").textContent = `✦ ${BRAND_NAME} • الدفع بالريال السعودي (ر.س)`;
+      document.getElementById("heroMainPill").textContent = `✦ ${BRAND_NAME}`;
       document.getElementById("heroMainHeading").innerHTML = `
         <span onclick="selectHotelDynamically('all')" title="عرض جميع الشقق المخدومة">${BRAND_NAME}</span> —
         <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض درة الحفر 1">فرع 1</span>
@@ -2905,7 +2905,7 @@
       document.getElementById("hotel1Title").textContent = `درة الحفر 1 (${b1Count} وحدة)`;
       document.getElementById("hotel2Title").textContent = `درة الحفر 2 (${b2Count} وحدة)`;
       document.getElementById("headerCurrencySub").textContent =
-        `${BRAND_NAME} • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري`;
+        `${BRAND_NAME} • حجز يومي وأسبوعي وشهري`;
     }
 
     function renderHotelBanners() {
@@ -3044,7 +3044,7 @@
             <div class="unit-footer">
               ${
                 isAvailable
-                  ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openBookingModal('${u.id}')">حجز (ر.س)</button>`
+                  ? `<button class="btn btn-gold btn-sm" style="flex:1;" onclick="openBookingModal('${u.id}')">حجز الوحدة</button>`
                   : `<button class="btn btn-ghost btn-sm" style="flex:1; opacity:0.65; cursor:not-allowed;" disabled>غير متاحة حالياً</button>`
               }
               <button class="btn btn-ghost btn-sm" onclick="openCancelModal('${u.number}')">إدارة/إلغاء</button>
@@ -3073,7 +3073,7 @@
       activeBookingDiscountPercent = 0;
       appliedPromoCode = "";
       document.getElementById("bookingUnitId").value = unit.id;
-      document.getElementById("bookingModalTitle").textContent = `حجز ${unit.branch} - وحدة ${unit.number} (ر.س)`;
+      document.getElementById("bookingModalTitle").textContent = `حجز ${unit.branch} - وحدة ${unit.number}`;
       document.getElementById("bookingUnitLayoutBanner").innerHTML = `
         <img src="${unit.image}" alt="وحدة ${unit.number}" style="width:58px; height:44px; object-fit:cover; border-radius:8px; flex-shrink:0;" onerror="this.style.display='none'" />
         <div class="layout-icon-box">${layout.icon}</div>
@@ -3299,7 +3299,7 @@
       document.getElementById("earlyCheckInFeeBadge").textContent =
         `تكلفة الدخول المبكر: ${formatSAR(timeCfg.earlyCheckInFeeSAR || 0)}`;
 
-      document.getElementById("sumSarBaseInfo").textContent = "الريال السعودي (SAR - ر.س) فقط";
+      document.getElementById("sumSarBaseInfo").textContent = "الريال السعودي (ر.س)";
       document.getElementById("sumUnitRateLabel").textContent = calc.rateLabel;
       document.getElementById("sumNightPrice").textContent = calc.rateValue;
       document.getElementById("sumDurationLabel").textContent = calc.durationLabel;
@@ -4284,7 +4284,6 @@
       renderMarquee();
     }
 
-    // قفل لوحة التحكم أوتوماتيكياً عند مغادرة التبويب أو النافذة
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && adminUnlockedInSession) {
         lockAdminPanelSilently();
