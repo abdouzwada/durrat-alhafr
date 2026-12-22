@@ -53,7 +53,6 @@
       font-family: 'Cairo', sans-serif;
     }
 
-    /* Header & Navigation */
     .topbar {
       position: sticky;
       top: 0;
@@ -64,7 +63,7 @@
     }
 
     .container {
-      max-width: 1340px;
+      max-width: 1360px;
       margin: 0 auto;
       padding: 0 20px;
     }
@@ -181,14 +180,54 @@
       border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
+    .btn-whatsapp {
+      background: rgba(37, 211, 102, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-info {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
     .btn-sm {
       padding: 7px 12px;
       font-size: 0.8rem;
     }
 
-    /* Hero Section */
+    .furnished-banner {
+      margin-top: 18px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(22, 31, 51, 0.95));
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      border-radius: var(--radius-lg);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .furnished-banner-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .furnished-banner-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .hero {
-      padding: 42px 0 28px;
+      padding: 26px 0 28px;
     }
 
     .hero-grid {
@@ -243,6 +282,13 @@
 
     .hero h1 span {
       color: var(--gold-light);
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero h1 span:hover {
+      opacity: 0.85;
+      text-decoration: underline;
     }
 
     .hero p {
@@ -259,6 +305,12 @@
       margin-top: 20px;
     }
 
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
     .stat-box {
       background: rgba(9, 13, 22, 0.72);
       border: 1px solid var(--border);
@@ -267,7 +319,7 @@
     }
 
     .stat-num {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 900;
       color: var(--gold-light);
     }
@@ -277,7 +329,6 @@
       color: var(--text-muted);
     }
 
-    /* Quick Cancel / Lookup Card */
     .lookup-card {
       background: linear-gradient(160deg, rgba(23, 33, 56, 0.96), rgba(12, 18, 32, 0.98));
       border: 1px solid rgba(212, 175, 55, 0.25);
@@ -332,9 +383,37 @@
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
     }
 
-    /* Separate Hotel Blocks */
+    .hotel-switcher-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: rgba(22, 31, 51, 0.82);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
+
+    .hotel-switch-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hotel-name-link {
+      cursor: pointer;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+
+    .hotel-name-link:hover {
+      color: var(--gold-light) !important;
+      text-decoration: underline;
+    }
+
     .hotel-block {
-      margin: 34px 0;
+      margin: 24px 0 34px;
       background: rgba(17, 24, 39, 0.55);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -439,7 +518,6 @@
       border: 1px solid rgba(212, 175, 55, 0.3);
     }
 
-    /* Filter Bar */
     .filter-bar {
       background: var(--bg-surface);
       border: 1px solid var(--border);
@@ -451,7 +529,6 @@
       margin-bottom: 18px;
     }
 
-    /* Units Grid */
     .units-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
@@ -477,9 +554,13 @@
 
     .unit-img-wrap {
       position: relative;
-      height: 165px;
+      height: 172px;
       background: #0b101d;
       overflow: hidden;
+    }
+
+    .unit-img-wrap.clickable-img {
+      cursor: pointer;
     }
 
     .unit-img-wrap img {
@@ -487,6 +568,38 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .unit-img-wrap.clickable-img:hover img {
+      transform: scale(1.05);
+    }
+
+    .img-book-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.08) 45%, rgba(9, 13, 22, 0.86) 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 10px;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .unit-img-wrap.clickable-img:hover .img-book-overlay {
+      opacity: 1;
+    }
+
+    .img-book-pill {
+      background: var(--gold);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
     }
 
     .unit-branch-tag {
@@ -501,12 +614,14 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--gold-light);
+      z-index: 2;
     }
 
     .unit-status-tag {
       position: absolute;
       top: 10px;
       left: 10px;
+      z-index: 2;
     }
 
     .unit-body {
@@ -565,7 +680,6 @@
       color: var(--gold-light);
     }
 
-    /* Dynamic Room Layout Icon Banner */
     .layout-banner {
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.13), rgba(15, 23, 42, 0.9));
       border: 1px solid rgba(212, 175, 55, 0.28);
@@ -600,11 +714,6 @@
       color: #cbd5e1;
     }
 
-    .unit-meta {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
     .unit-services {
       display: flex;
       flex-wrap: wrap;
@@ -626,10 +735,9 @@
       gap: 8px;
     }
 
-    /* Services Strip */
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 14px;
     }
 
@@ -651,7 +759,6 @@
       font-size: 0.82rem;
     }
 
-    /* Modal System */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -725,6 +832,19 @@
       gap: 14px;
     }
 
+    .early-checkin-box {
+      background: rgba(212, 175, 55, 0.09);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
     .summary-box {
       background: rgba(9, 13, 22, 0.75);
       border: 1px solid var(--border);
@@ -749,7 +869,6 @@
       color: var(--gold-light);
     }
 
-    /* Unified Admin Dashboard Section */
     .admin-panel {
       display: none;
       padding: 32px 0 50px;
@@ -829,11 +948,11 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     th, td {
-      padding: 12px 14px;
+      padding: 11px 12px;
       text-align: right;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
@@ -847,6 +966,45 @@
 
     tr:hover td {
       background: rgba(255, 255, 255, 0.02);
+    }
+
+    .price-alert-up {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .price-alert-down {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .price-alert-equal {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
     }
 
     .list-chips {
@@ -877,7 +1035,6 @@
       line-height: 1;
     }
 
-    /* Bottom Scrolling Marquee Ticker */
     .marquee-footer {
       position: fixed;
       bottom: 0;
@@ -936,7 +1093,6 @@
       }
     }
 
-    /* Toast Notification */
     .toast-container {
       position: fixed;
       top: 88px;
@@ -966,6 +1122,12 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    @media (max-width: 1080px) {
+      .stats-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 980px) {
       .hero-grid, .hotel-banner, .filter-bar, .form-grid-2, .form-grid-3 {
         grid-template-columns: 1fr;
@@ -976,7 +1138,7 @@
     }
 
     @media (max-width: 600px) {
-      .hero-stats {
+      .hero-stats, .stats-grid-4 {
         grid-template-columns: 1fr;
       }
       .unit-footer {
@@ -987,42 +1149,55 @@
 </head>
 <body>
 
-  <!-- Top Navigation Bar (Admin button hidden; triple-click "درة" badge to unlock) -->
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
         <div class="brand-badge" id="durraSecretBadge" onclick="handleDurraTripleClick()" title="درة">درة</div>
         <div>
           <a href="#top" class="brand-title" onclick="switchToPublic(event)">فنادق درة الحفر 1 و 2</a>
-          <span class="brand-sub" id="headerCurrencySub">فندقان منفصلان • حجز يومي وأسبوعي وشهري • العملة: ر.س</span>
+          <span class="brand-sub" id="headerCurrencySub">فندقان منفصلان • حجز يومي وأسبوعي وشهري • عملة الدفع: ر.س / د.ك / $ (أساس الريال السعودي)</span>
         </div>
       </div>
 
       <nav class="nav-actions">
-        <button class="btn btn-ghost btn-sm" onclick="scrollToSection('hotel1Section')">درة الحفر 1 (36 وحدة)</button>
-        <button class="btn btn-ghost btn-sm" onclick="scrollToSection('hotel2Section')">درة الحفر 2 (18 وحدة)</button>
+        <button class="btn btn-ghost btn-sm" id="navBtnHotel1" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1 (36 وحدة)</button>
+        <button class="btn btn-ghost btn-sm" id="navBtnHotel2" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2 (18 وحدة)</button>
+        <button class="btn btn-ghost btn-sm" id="navBtnAllHotels" onclick="selectHotelDynamically('all')">كلا الفندقين</button>
+        <button class="btn btn-ghost btn-sm" onclick="scrollToSection('contactPhonesSection')">أرقام التواصل</button>
         <button class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
     </div>
   </header>
 
-  <!-- Toast Messages -->
   <div class="toast-container" id="toastContainer"></div>
 
-  <!-- PUBLIC STOREFRONT VIEW -->
   <main id="publicView">
-    <!-- Hero & Quick Booking Lookup -->
+    <div class="container" id="furnishedBannerWrap">
+      <div class="furnished-banner" id="furnishedBanner">
+        <div class="furnished-banner-text">
+          <span>🏢</span>
+          <span id="furnishedBannerTextDisplay">يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم 0500000000</span>
+        </div>
+        <div class="furnished-banner-actions" id="furnishedBannerActions"></div>
+      </div>
+    </div>
+
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-card">
           <div class="pill">✦ تجربة ضيافة متكاملة في درة الحفر</div>
-          <h1>إقامة فندقية مستقلة في <span>درة الحفر 1</span> و <span>درة الحفر 2</span></h1>
+          <h1>
+            إقامة فندقية مستقلة في
+            <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض محتويات درة الحفر 1">درة الحفر 1</span>
+            و
+            <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض محتويات درة الحفر 2">درة الحفر 2</span>
+          </h1>
           <p>
-            استعرض كل فندق على حدة مع موقعه الجغرافي ووحداته المتاحة (36 وحدة في درة الحفر 1 و18 وحدة في درة الحفر 2)، مع إمكانية الحجز <strong>اليومي والأسبوعي والشهري</strong> وتطبيق أكواد الخصم والإلغاء الإلكتروني في أي وقت.
+            اضغط على اسم أي فندق لإظهار محتوياته ووحداته فوراً، أو اضغط مباشرة على <strong>صورة أي غرفة متاحة</strong> لبدء حجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> مع إمكانية اختيار عملة الدفع (الريال السعودي أو الدينار الكويتي أو الدولار الأمريكي) وتطبيق أكواد الخصم والإلغاء الإلكتروني.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="btn btn-gold" onclick="scrollToSection('hotel1Section')">وحدات درة الحفر 1</button>
-            <button class="btn btn-outline-gold" onclick="scrollToSection('hotel2Section')">وحدات درة الحفر 2</button>
+            <button class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">عرض درة الحفر 1</button>
+            <button class="btn btn-outline-gold" onclick="selectHotelDynamically('درة الحفر 2')">عرض درة الحفر 2</button>
             <button class="btn btn-ghost" onclick="openCancelModal()">إدارة / إلغاء حجز قائم</button>
           </div>
 
@@ -1042,7 +1217,6 @@
           </div>
         </div>
 
-        <!-- Quick Manage / Cancel Booking Box -->
         <div class="lookup-card">
           <div>
             <h2>إدارة وإلغاء الحجز للعملاء</h2>
@@ -1058,7 +1232,6 @@
       </div>
     </section>
 
-    <!-- Services Section -->
     <section class="section-block" id="servicesSection">
       <div class="container">
         <div class="section-header">
@@ -1068,13 +1241,24 @@
       </div>
     </section>
 
-    <!-- SEPARATE HOTEL 1 SECTION -->
-    <section class="hotel-block" id="hotel1Section">
-      <div class="container" style="padding:0;">
+    <div class="container" id="dynamicHotelExplorer">
+      <div class="hotel-switcher-bar">
+        <div>
+          <strong style="color:var(--gold-light); font-size:0.95rem;">المحتوى المعروض حالياً:</strong>
+          <span id="activeHotelIndicator" style="color:#e2e8f0; font-size:0.9rem; margin-right:6px;">كلا الفندقين (درة الحفر 1 ودرة الحفر 2)</span>
+        </div>
+        <div class="hotel-switch-btns">
+          <button class="btn btn-gold btn-sm" id="switchBtnH1" onclick="selectHotelDynamically('درة الحفر 1')">فندق درة الحفر 1</button>
+          <button class="btn btn-ghost btn-sm" id="switchBtnH2" onclick="selectHotelDynamically('درة الحفر 2')">فندق درة الحفر 2</button>
+          <button class="btn btn-outline-gold btn-sm" id="switchBtnAll" onclick="selectHotelDynamically('all')">إظهار كلا الفندقين</button>
+        </div>
+      </div>
+
+      <section class="hotel-block" id="hotel1Section" style="margin-top:0;">
         <div id="hotel1Banner" class="hotel-banner"></div>
 
         <div class="section-header">
-          <h2 class="section-title" id="hotel1Title">وحدات فندق درة الحفر 1</h2>
+          <h2 class="section-title hotel-name-link" id="hotel1Title" onclick="selectHotelDynamically('درة الحفر 1')">وحدات فندق درة الحفر 1</h2>
           <span class="badge badge-gold" id="hotel1CountBadge">36 وحدة</span>
         </div>
 
@@ -1101,16 +1285,13 @@
         </div>
 
         <div class="units-grid" id="hotel1UnitsGrid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SEPARATE HOTEL 2 SECTION -->
-    <section class="hotel-block" id="hotel2Section">
-      <div class="container" style="padding:0;">
+      <section class="hotel-block" id="hotel2Section">
         <div id="hotel2Banner" class="hotel-banner"></div>
 
         <div class="section-header">
-          <h2 class="section-title" id="hotel2Title">وحدات فندق درة الحفر 2</h2>
+          <h2 class="section-title hotel-name-link" id="hotel2Title" onclick="selectHotelDynamically('درة الحفر 2')">وحدات فندق درة الحفر 2</h2>
           <span class="badge badge-gold" id="hotel2CountBadge">18 وحدة</span>
         </div>
 
@@ -1137,18 +1318,27 @@
         </div>
 
         <div class="units-grid" id="hotel2UnitsGrid"></div>
+      </section>
+    </div>
+
+    <section class="section-block" id="contactPhonesSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">التواصل المباشر مع الفندق (هاتف وواتساب)</h2>
+        </div>
+        <div class="services-grid" id="publicPhonesGrid"></div>
       </div>
     </section>
   </main>
 
-  <!-- UNIFIED ADMIN DASHBOARD VIEW (Single control screen for both hotels) -->
+  <!-- UNIFIED ADMIN DASHBOARD VIEW -->
   <section class="admin-panel" id="adminView">
     <div class="container">
       <div class="admin-header">
         <div>
           <span class="pill" style="margin-bottom:8px;">🔐 شاشة التحكم الموحدة لفنادق درة الحفر 1 و 2</span>
           <h2 style="font-size:1.5rem; font-weight:900;">إدارة فنادق درة الحفر 1 و 2</h2>
-          <p style="color:var(--text-muted); font-size:0.9rem;">تحكم كامل وموحد للفندقين بالوحدات والتسعير (اليومي/الأسبوعي/الشهري) وأيقونات الغرف ومقارنة الأسعار والمواقع والعملة وأكواد الخصم.</p>
+          <p style="color:var(--text-muted); font-size:0.9rem;">تحكم كامل في الحجوزات والإحصائيات والربط الديناميكي بمواقع الحجز الأخرى مع تنبيهات تغير السعر ومواعيد الدخول والخروج.</p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn btn-ghost btn-sm" onclick="switchToPublic()">العودة للعرض العام</button>
@@ -1157,40 +1347,87 @@
         </div>
       </div>
 
-      <!-- Admin KPIs -->
-      <div class="hero-stats" style="margin-bottom:22px;">
+      <div class="stats-grid-4" style="margin-bottom:16px;">
         <div class="stat-box">
-          <div class="stat-num" id="admTotalUnits">0</div>
-          <div class="stat-label">إجمالي الوحدات في الفندقين</div>
+          <div class="stat-num" id="admStatUnitsTotal">0</div>
+          <div class="stat-label">إجمالي الوحدات (<span id="admStatUnitsBreakdown">0 / 0</span>)</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num" id="admActiveBookings">0</div>
-          <div class="stat-label">الحجوزات النشطة</div>
+          <div class="stat-num" id="admStatUnitsAvail">0</div>
+          <div class="stat-label">وحدات متاحة الآن</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num" id="admTotalRevenue">0</div>
-          <div class="stat-label">إجمالي قيمة الحجوزات</div>
+          <div class="stat-num" id="admStatBookingsCount">0</div>
+          <div class="stat-label">إجمالي الحجوزات المسجلة</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="admStatRevenueTotal">0</div>
+          <div class="stat-label">إجمالي الإيرادات (الحجوزات المؤكدة)</div>
         </div>
       </div>
 
-      <!-- Admin Tabs -->
+      <div class="stats-grid-4" style="margin-bottom:22px;">
+        <div class="stat-box">
+          <div class="stat-num" id="admStatStatusBreakdown">0 | 0 | 0</div>
+          <div class="stat-label">مؤكد | معلق | ملغي</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="admStatDailyCount">0</div>
+          <div class="stat-label">حجوزات يومية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="admStatWeeklyCount">0</div>
+          <div class="stat-label">حجوزات أسبوعية</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="admStatMonthlyCount">0</div>
+          <div class="stat-label">حجوزات شهرية</div>
+        </div>
+      </div>
+
       <div class="admin-tabs">
-        <button class="tab-btn active" onclick="switchAdminTab('tabUnits', this)">الوحدات والتسعير وأيقونات الغرف</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">مقارنة الأسعار بالمواقع (إدارة فقط)</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">إدارة العملة</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabBookings', this)">الحجوزات والإلغاء</button>
+        <button class="tab-btn active" onclick="switchAdminTab('tabUnits', this)">الوحدات ومواعيد الدخول والخروج والتسعير</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabBookings', this)">التحكم واستعراض الحجوزات</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabContactFurnished', this)">الجوالات والواتساب وعبارة الشقق</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">الربط الديناميكي بمواقع الحجز وتنبيه الأسعار</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">إدارة العملات (أساس الريال السعودي)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPromo', this)">أكواد الخصم</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPaymentsServices', this)">طرق الدفع والخدمات</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabBranchesTicker', this)">المواقع الجغرافية والصور والشريط المتحرك</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabBranchesTicker', this)">المواقع والصور والشريط المتحرك</button>
       </div>
 
-      <!-- Tab 1: Units, Pricing & Dynamic Room Layout Icons -->
+      <!-- Tab 1 -->
       <div class="admin-tab-content active" id="tabUnits">
         <div class="admin-card">
-          <h3>إعداد معامل تسعير الحجز الأسبوعي والشهري (بعدد الليالي المحتسبة)</h3>
+          <h3>مواعيد الدخول والخروج والدخول المبكر وتكلفته</h3>
           <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
-            يُحتسب سعر الأسبوع والشار تلقائياً بناءً على سعر الليلة الأساسي لكل وحدة مضروباً في عدد الليالي المحدد أدناه (مثال: 6 ليالٍ للأسبوع و24 ليلة للشهر).
+            تظهر هذه المواعيد وتكلفة الدخول المبكر للعملاء داخل نافذة الحجز وتُحتسب تلقائياً عند اختيار الدخول المبكر.
           </p>
+          <div class="form-grid-3">
+            <div class="field-group" style="margin:0;">
+              <label for="defaultCheckInTimeInput">موعد الدخول الرسمي</label>
+              <input type="time" id="defaultCheckInTimeInput" class="input" value="14:00" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="defaultCheckOutTimeInput">موعد الخروج الرسمي</label>
+              <input type="time" id="defaultCheckOutTimeInput" class="input" value="12:00" />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="earlyCheckInFeeInput" id="earlyCheckInFeeLabel">تكلفة الدخول المبكر (ر.س)</label>
+              <input type="number" id="earlyCheckInFeeInput" class="input" min="0" step="0.01" value="75" />
+            </div>
+          </div>
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:14px;">
+            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.9rem;">
+              <input type="checkbox" id="earlyCheckInEnabledCheckbox" checked />
+              <span>إتاحة خيار الدخول المبكر للعملاء في خانة الحجز</span>
+            </label>
+            <button type="button" class="btn btn-gold" onclick="saveCheckInOutSettings()">حفظ مواعيد الدخول والخروج والدخول المبكر</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>إعداد معامل تسعير الحجز الأسبوعي والشهري (بعدد الليالي المحتسبة)</h3>
           <div class="form-grid-3">
             <div class="field-group" style="margin:0;">
               <label for="weeklyNightsFactorInput">عدد ليالي باقة الأسبوع</label>
@@ -1207,7 +1444,7 @@
         </div>
 
         <div class="admin-card">
-          <h3>إضافة وحدة جديدة (تتحدث أيقونة ومحتويات الغرفة تلقائياً حسب النوع)</h3>
+          <h3>إضافة وحدة جديدة</h3>
           <form onsubmit="handleAddUnit(event)">
             <div class="form-grid-2">
               <div class="field-group">
@@ -1226,7 +1463,7 @@
                 <select id="newUnitType" class="select" required onchange="renderNewUnitIconPreview()"></select>
               </div>
               <div class="field-group">
-                <label id="newUnitPriceLabel">سعر الليلة بالعملة الحالية</label>
+                <label id="newUnitPriceLabel">سعر الليلة (ر.س)</label>
                 <input type="number" id="newUnitPrice" class="input" min="1" step="0.01" placeholder="350" required />
               </div>
               <div class="field-group">
@@ -1245,9 +1482,6 @@
 
         <div class="admin-card">
           <h3>تخصيص أيقونات ومحتويات أنواع الغرف والشقق</h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
-            عند تعديل نوع أي وحدة في الجدول أدناه، تظهر الأيقونة المخصصة ومحتويات الغرفة تلقائياً على بطاقة الوحدة. يمكنك أيضاً تعديل الأيقونة أو إضافة نوع جديد.
-          </p>
           <div class="form-grid-3" style="margin-bottom:14px;">
             <div class="field-group" style="margin:0;">
               <label for="layoutTypeSelect">اختيار النوع للتعديل</label>
@@ -1255,7 +1489,7 @@
             </div>
             <div class="field-group" style="margin:0;">
               <label for="layoutIconInput">الأيقونة المخصصة</label>
-              <input type="text" id="layoutIconInput" class="input" placeholder="مثال: 🛏️🚿 أو 🛋️🛏️🚿 أو 🏡🍳🛋️🚿" />
+              <input type="text" id="layoutIconInput" class="input" placeholder="مثال: 🛏️🚿 أو 🛋️🛏️🚿" />
             </div>
             <div class="field-group" style="margin:0;">
               <label for="layoutDetailsInput">وصف مختصر للمحتويات</label>
@@ -1269,7 +1503,7 @@
         </div>
 
         <div class="admin-card">
-          <h3>إدارة وتعديل نوع وأيقونة وأسعار وحالة جميع الوحدات</h3>
+          <h3>إدارة وتعديل صور الغرف والنوع والأيقونة والأسعار وحالة جميع الوحدات</h3>
           <div class="form-grid-2" style="margin-bottom:14px;">
             <select id="adminUnitFilterBranch" class="select" onchange="renderAdminUnitsTable()">
               <option value="all">كل الفندقين</option>
@@ -1284,9 +1518,11 @@
                 <tr>
                   <th>الفندق</th>
                   <th>رقم الوحدة</th>
+                  <th>صورة الغرفة</th>
+                  <th>رابط صورة الغرفة</th>
                   <th>النوع (يتغير تلقائياً)</th>
-                  <th>الأيقونة التلقائية</th>
-                  <th id="adminPriceColHeader">السعر / ليلة</th>
+                  <th>الأيقونة</th>
+                  <th id="adminPriceColHeader">السعر / ليلة (ر.س)</th>
                   <th>الحالة</th>
                   <th>إجراءات</th>
                 </tr>
@@ -1297,13 +1533,170 @@
         </div>
       </div>
 
-      <!-- Tab Price Comparison (Admin Only) -->
+      <!-- Tab 2 -->
+      <div class="admin-tab-content" id="tabBookings">
+        <div class="admin-card">
+          <h3>إضافة حجز جديد للعميل من لوحة التحكم</h3>
+          <form onsubmit="handleAdminCreateBooking(event)">
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="admNewBookingUnit">اختر الوحدة المتاحة</label>
+                <select id="admNewBookingUnit" class="select" required></select>
+              </div>
+              <div class="field-group">
+                <label for="admNewBookingGuestName">اسم العميل</label>
+                <input type="text" id="admNewBookingGuestName" class="input" placeholder="اسم العميل" required />
+              </div>
+              <div class="field-group">
+                <label for="admNewBookingGuestPhone">رقم جوال العميل</label>
+                <input type="tel" id="admNewBookingGuestPhone" class="input" placeholder="05xxxxxxxx" required />
+              </div>
+              <div class="field-group">
+                <label for="admNewBookingMode">نظام الحجز</label>
+                <select id="admNewBookingMode" class="select">
+                  <option value="daily">حجز يومي</option>
+                  <option value="weekly">حجز أسبوعي</option>
+                  <option value="monthly">حجز شهري</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="admNewBookingIn">تاريخ الدخول</label>
+                <input type="date" id="admNewBookingIn" class="input" required />
+              </div>
+              <div class="field-group">
+                <label for="admNewBookingOut">تاريخ الخروج</label>
+                <input type="date" id="admNewBookingOut" class="input" required />
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <select id="admNewBookingStatus" class="select" style="max-width:200px;">
+                <option value="مؤكد">مؤكد</option>
+                <option value="معلق">معلق</option>
+              </select>
+              <button type="submit" class="btn btn-gold">إضافة وتسجيل الحجز</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>استعراض والتحكم الكامل في حجوزات العملاء</h3>
+          <div class="form-grid-3" style="margin-bottom:14px;">
+            <div class="field-group" style="margin:0;">
+              <label for="admBookingFilterHotel">الفندق</label>
+              <select id="admBookingFilterHotel" class="select" onchange="renderAdminBookingsTable()">
+                <option value="all">جميع الفنادق</option>
+                <option value="درة الحفر 1">درة الحفر 1</option>
+                <option value="درة الحفر 2">درة الحفر 2</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="admBookingFilterStatus">حالة الحجز</label>
+              <select id="admBookingFilterStatus" class="select" onchange="renderAdminBookingsTable()">
+                <option value="all">جميع الحالات</option>
+                <option value="مؤكد">مؤكد</option>
+                <option value="معلق">معلق</option>
+                <option value="ملغي">ملغي</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="admBookingSearch">بحث برقم الحجز / العميل / الجوال / الوحدة</label>
+              <input type="text" id="admBookingSearch" class="input" placeholder="مثال: DH-1001 أو 101 أو 050" oninput="renderAdminBookingsTable()" />
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الحجز</th>
+                  <th>العميل</th>
+                  <th>الجوال / تواصل</th>
+                  <th>الفندق / الوحدة</th>
+                  <th>النظام والفترة والمواعيد</th>
+                  <th>الإجمالي وعملة الدفع</th>
+                  <th>حالة الحجز</th>
+                  <th>تحكم سريع</th>
+                </tr>
+              </thead>
+              <tbody id="adminBookingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 -->
+      <div class="admin-tab-content" id="tabContactFurnished">
+        <div class="admin-card">
+          <h3>عبارة الشقق المفروشة (تأجير أسبوعي وشهري وسنوي) ورقم الاستفسار</h3>
+          <div class="form-grid-2">
+            <div class="field-group">
+              <label for="furnishedPhraseInput">نص العبارة</label>
+              <input type="text" id="furnishedPhraseInput" class="input" />
+            </div>
+            <div class="field-group">
+              <label for="furnishedPhoneInput">رقم الاستفسار</label>
+              <input type="tel" id="furnishedPhoneInput" class="input" placeholder="0500000000" />
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-size:0.9rem;">
+              <input type="checkbox" id="furnishedVisibleCheckbox" checked />
+              <span>إظهار العبارة في الصفحة الرئيسية</span>
+            </label>
+            <button type="button" class="btn btn-gold" onclick="saveFurnishedPhraseSettings()">حفظ عبارة الشقق المفروشة</button>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <h3>إضافة أرقام الجوالات والتواصل المباشر (هاتف وواتساب) للفندق</h3>
+          <form onsubmit="handleAddHotelPhone(event)" class="form-grid-3">
+            <div class="field-group">
+              <label for="newPhoneLabel">المسمى / القسم</label>
+              <input type="text" id="newPhoneLabel" class="input" placeholder="مثال: الاستقبال - درة الحفر 1" required />
+            </div>
+            <div class="field-group">
+              <label for="newPhoneNumber">رقم الجوال</label>
+              <input type="tel" id="newPhoneNumber" class="input" placeholder="0500000000" required />
+            </div>
+            <div class="field-group">
+              <label for="newPhoneBranch">الجهة / الفرع</label>
+              <select id="newPhoneBranch" class="select">
+                <option value="الفندقان">كلا الفندقين</option>
+                <option value="درة الحفر 1">درة الحفر 1</option>
+                <option value="درة الحفر 2">درة الحفر 2</option>
+              </select>
+            </div>
+            <div class="field-group" style="grid-column: 1 / -1;">
+              <button type="submit" class="btn btn-gold">إضافة رقم الجوال</button>
+            </div>
+          </form>
+
+          <div class="table-wrap" style="margin-top:16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>القسم / المسمى</th>
+                  <th>الجهة</th>
+                  <th>رقم الجوال</th>
+                  <th>تواصل مباشر</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="adminPhonesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Dynamic OTA Channel Sync + Price Rise / Drop Alerts -->
       <div class="admin-tab-content" id="tabPriceCompare">
         <div class="admin-card">
-          <h3>ربط ومقارنة الأسعار عبر مختلف المواقع المتاحة (ظاهر في لوحة التحكم فقط)</h3>
-          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
-            يعرض هذا الجدول مقارنة مباشرة لأسعار الوحدات بين الموقع المباشر لدرة الحفر ومواقع الحجز المرتبطة مع إمكانية تعديل معامل نسبة السعر لكل موقع والانتقال لصفحة المقارنة الخارجية.
+          <h3>الربط الديناميكي بمواقع الحجز الأخرى مع التنبيه بارتفاع أو انخفاض السعر</h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
+            يمكنك تعديل فرق النسبة أو السعر الخارجي لكل منصة والضغط على <strong>مزامنة وفحص الأسعار</strong> لتحديث التنبيهات الفورية عند ارتفاع السعر أو انخفاضه مقارنة بسعر الموقع المباشر (بالريال السعودي).
           </p>
+
+          <div class="stats-grid-4" style="margin-bottom:16px;" id="channelAlertsSummary"></div>
 
           <div class="form-grid-3" style="margin-bottom:16px;">
             <div class="field-group" style="margin:0;">
@@ -1329,9 +1722,15 @@
           </div>
 
           <div class="summary-box" style="margin-bottom:16px;">
-            <strong style="display:block; margin-bottom:10px; color:var(--gold-light);">إعدادات المواقع المرتبطة وفروق التسعير (% مقارنة بسعر الموقع المباشر):</strong>
-            <div id="channelMultipliersEditor" class="form-grid-3"></div>
-            <button type="button" class="btn btn-gold btn-sm" style="margin-top:12px;" onclick="saveChannelMultipliers()">حفظ ربط المواقع ونسب المقارنة</button>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+              <strong style="color:var(--gold-light);">إعدادات المواقع المرتبطة ديناميكياً (% مقارنة بسعر الموقع المباشر):</strong>
+              <span id="lastChannelSyncTime" style="font-size:0.8rem; color:var(--info);">آخر مزامنة: الآن</span>
+            </div>
+            <div id="channelMultipliersEditor" class="form-grid-2"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="saveChannelMultipliers()">حفظ إعدادات الربط</button>
+              <button type="button" class="btn btn-info btn-sm" onclick="syncChannelsNow()">🔄 مزامنة وفحص ارتفاع / انخفاض الأسعار الآن</button>
+            </div>
           </div>
 
           <div class="table-wrap">
@@ -1339,13 +1738,12 @@
               <thead>
                 <tr>
                   <th>الفندق / الوحدة</th>
-                  <th>النوع</th>
-                  <th>سعر موقعنا المباشر</th>
+                  <th>السعر المباشر (ر.س)</th>
                   <th>Booking.com</th>
                   <th>Airbnb</th>
                   <th>Agoda</th>
                   <th>Expedia</th>
-                  <th>روابط المواقع</th>
+                  <th>روابط المنصات</th>
                 </tr>
               </thead>
               <tbody id="priceComparisonTbody"></tbody>
@@ -1354,21 +1752,21 @@
         </div>
       </div>
 
-      <!-- Tab Currency Control -->
+      <!-- Tab 5: Currencies Based on SAR (SAR, KWD, USD + Custom) -->
       <div class="admin-tab-content" id="tabCurrency">
         <div class="admin-card">
-          <h3>اختيار العملة المعتمدة للنظام</h3>
-          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
-            اختر العملة المعتمدة من قائمة العملات المتاحة، مع تحديد معامل التحويل بالنسبة للريال السعودي (الأساس = 1) ليتم تحديث أسعار الوحدات والحجوزات في كامل النظام فوراً.
+          <h3>إدارة العملات والتحويل على أساس سعر الريال السعودي (SAR)</h3>
+          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
+            يعتمد النظام <strong>الريال السعودي (SAR)</strong> كعملة أساس ويُحوّل إلى <strong>الدينار الكويتي (KWD)</strong> أو <strong>الدولار الأمريكي (USD)</strong> أو أي عملة أخرى بناءً على معامل التحويل مقابل الريال السعودي.
           </p>
           <div class="form-grid-3">
             <div class="field-group">
-              <label for="currencySelect">العملة المتاحة</label>
+              <label for="currencySelect">العملة الافتراضية للنظام</label>
               <select id="currencySelect" class="select" onchange="onCurrencySelectChange()"></select>
             </div>
             <div class="field-group">
-              <label for="currencyRateInput">معامل التحويل مقابل الريال السعودي</label>
-              <input type="number" id="currencyRateInput" class="input" step="0.0001" min="0.0001" />
+              <label for="currencyRateInput">معامل التحويل من الريال السعودي (1 ر.س = ?)</label>
+              <input type="number" id="currencyRateInput" class="input" step="0.000001" min="0.000001" />
             </div>
             <div class="field-group" style="display:flex; align-items:flex-end;">
               <button type="button" class="btn btn-gold" style="width:100%;" onclick="applyCurrencySettings()">اعتماد العملة وتحديث الأسعار</button>
@@ -1378,57 +1776,38 @@
         </div>
 
         <div class="admin-card">
-          <h3>إضافة عملة مخصصة جديدة إلى القائمة</h3>
+          <h3>تحديث معاملات التحويل للعملات الأساسية (ر.س / د.ك / $) من الريال السعودي</h3>
+          <div class="form-grid-3" id="coreCurrenciesSarEditor"></div>
+          <button type="button" class="btn btn-success btn-sm" style="margin-top:12px;" onclick="saveCoreCurrenciesSar()">حفظ معاملات التحويل مقابل الريال السعودي</button>
+        </div>
+
+        <div class="admin-card">
+          <h3>إضافة عملة مخصصة جديدة</h3>
           <form onsubmit="handleAddCustomCurrency(event)" class="form-grid-3">
             <div class="field-group">
-              <label for="customCurrCode">رمز العملة (مثال: CHF)</label>
-              <input type="text" id="customCurrCode" class="input" placeholder="مثال: CHF" required />
+              <label for="customCurrCode">رمز العملة (مثال: EUR)</label>
+              <input type="text" id="customCurrCode" class="input" placeholder="مثال: EUR" required />
             </div>
             <div class="field-group">
-              <label for="customCurrSymbol">رمز أو اختصار العرض (مثال: فرنك)</label>
-              <input type="text" id="customCurrSymbol" class="input" placeholder="مثال: فرنك" required />
+              <label for="customCurrSymbol">رمز العرض (مثال: €)</label>
+              <input type="text" id="customCurrSymbol" class="input" placeholder="مثال: €" required />
             </div>
             <div class="field-group">
               <label for="customCurrName">اسم العملة بالعربية</label>
-              <input type="text" id="customCurrName" class="input" placeholder="مثال: الفرنك السويسري" required />
+              <input type="text" id="customCurrName" class="input" placeholder="مثال: اليورو" required />
             </div>
             <div class="field-group">
-              <label for="customCurrRate">معامل التحويل مقابل الريال السعودي</label>
-              <input type="number" id="customCurrRate" class="input" step="0.0001" min="0.0001" placeholder="0.235" required />
+              <label for="customCurrRate">معامل التحويل من الريال السعودي</label>
+              <input type="number" id="customCurrRate" class="input" step="0.000001" min="0.000001" placeholder="0.245" required />
             </div>
             <div class="field-group" style="grid-column: span 2; display:flex; align-items:flex-end;">
-              <button type="submit" class="btn btn-outline-gold" style="width:100%;">إضافة العملة إلى قائمة العملات المتاحة</button>
+              <button type="submit" class="btn btn-outline-gold" style="width:100%;">إضافة وتفعيل العملة</button>
             </div>
           </form>
         </div>
       </div>
 
-      <!-- Tab Bookings Management -->
-      <div class="admin-tab-content" id="tabBookings">
-        <div class="admin-card">
-          <h3>سجل الحجوزات الحالية والسابقة</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>رقم الحجز</th>
-                  <th>العميل</th>
-                  <th>الجوال</th>
-                  <th>الفندق / الوحدة</th>
-                  <th>النظام / الفترة</th>
-                  <th>طريقة الدفع</th>
-                  <th>الإجمالي</th>
-                  <th>الحالة</th>
-                  <th>تحكم</th>
-                </tr>
-              </thead>
-              <tbody id="adminBookingsTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab Promo Codes -->
+      <!-- Tab 6 -->
       <div class="admin-tab-content" id="tabPromo">
         <div class="admin-card">
           <h3>إضافة كود خصم جديد</h3>
@@ -1465,7 +1844,7 @@
         </div>
       </div>
 
-      <!-- Tab Payment Methods & Services -->
+      <!-- Tab 7 -->
       <div class="admin-tab-content" id="tabPaymentsServices">
         <div class="form-grid-2">
           <div class="admin-card">
@@ -1489,7 +1868,7 @@
         </div>
       </div>
 
-      <!-- Tab Locations, Geo Coordinates, Images & Bottom Marquee Ticker -->
+      <!-- Tab 8 -->
       <div class="admin-tab-content" id="tabBranchesTicker">
         <div class="admin-card">
           <h3>تعديل المواقع الجغرافية والصور لفنادق درة الحفر 1 و 2</h3>
@@ -1498,7 +1877,6 @@
 
         <div class="admin-card">
           <h3>تعديل النص المتحرك في أسفل الصفحة</h3>
-          <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:12px;">يظهر هذا النص في شريط متحرك مستمر أسفل الصفحة لجذب العملاء وإبراز العروض والخصومات.</p>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <input type="text" id="marqueeTextInput" class="input" style="flex:1; min-width:260px;" />
             <button class="btn btn-gold" onclick="saveMarqueeText()">حفظ النص المتحرك</button>
@@ -1508,7 +1886,7 @@
     </div>
   </section>
 
-  <!-- Booking Modal (Supports Daily, Weekly, and Monthly stays) -->
+  <!-- Booking Modal (Supports SAR / KWD / USD Payment Currency + Check-in/out + Early Check-in) -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
@@ -1529,10 +1907,15 @@
                 <option value="monthly">حجز شهري (بالشهر - 30 يوماً)</option>
               </select>
             </div>
-            <div class="field-group" id="stayQtyGroup" style="display:none;">
-              <label for="stayQtyInput" id="stayQtyLabel">عدد الأسابيع</label>
-              <input type="number" id="stayQtyInput" class="input" min="1" max="24" value="1" oninput="onStayQtyChange()" />
+            <div class="field-group">
+              <label for="bookingPaymentCurrencySelect">عملة الدفع (محولة من الريال السعودي)</label>
+              <select id="bookingPaymentCurrencySelect" class="select" onchange="onBookingPaymentCurrencyChange()"></select>
             </div>
+          </div>
+
+          <div class="field-group" id="stayQtyGroup" style="display:none;">
+            <label for="stayQtyInput" id="stayQtyLabel">عدد الأسابيع</label>
+            <input type="number" id="stayQtyInput" class="input" min="1" max="24" value="1" oninput="onStayQtyChange()" />
           </div>
 
           <div class="form-grid-2">
@@ -1556,6 +1939,25 @@
 
           <div class="form-grid-2">
             <div class="field-group">
+              <label for="bookingCheckInTimeInput">موعد الدخول</label>
+              <input type="time" id="bookingCheckInTimeInput" class="input" onchange="calculateBookingSummary()" />
+            </div>
+            <div class="field-group">
+              <label for="bookingCheckOutTimeInput">موعد الخروج</label>
+              <input type="time" id="bookingCheckOutTimeInput" class="input" onchange="calculateBookingSummary()" />
+            </div>
+          </div>
+
+          <div class="early-checkin-box" id="earlyCheckInOptionBox">
+            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:700; font-size:0.9rem;">
+              <input type="checkbox" id="earlyCheckInCheckbox" onchange="calculateBookingSummary()" />
+              <span>طلب دخول مبكر</span>
+            </label>
+            <span class="badge badge-gold" id="earlyCheckInFeeBadge">تكلفة الدخول المبكر: 0</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field-group">
               <label for="paymentMethodSelect">طريقة الدفع</label>
               <select id="paymentMethodSelect" class="select" required></select>
             </div>
@@ -1570,6 +1972,10 @@
 
           <div class="summary-box" id="bookingSummaryBox">
             <div class="summary-row">
+              <span>أساس التحويل (بالريال السعودي):</span>
+              <span id="sumSarBaseInfo">1 ر.س</span>
+            </div>
+            <div class="summary-row">
               <span id="sumUnitRateLabel">سعر الليلة:</span>
               <span id="sumNightPrice">0</span>
             </div>
@@ -1578,11 +1984,19 @@
               <span id="sumNights">1</span>
             </div>
             <div class="summary-row">
+              <span>مواعيد الدخول والخروج:</span>
+              <span id="sumCheckTimes" style="direction:ltr;">14:00 - 12:00</span>
+            </div>
+            <div class="summary-row">
+              <span>تكلفة الدخول المبكر:</span>
+              <span id="sumEarlyCheckIn">0</span>
+            </div>
+            <div class="summary-row">
               <span>الخصم:</span>
               <span id="sumDiscount">0</span>
             </div>
             <div class="summary-row">
-              <span>الإجمالي المستحق:</span>
+              <span>الإجمالي المستحق للدفع:</span>
               <span id="sumTotal">0</span>
             </div>
           </div>
@@ -1613,7 +2027,7 @@
     </div>
   </div>
 
-  <!-- Admin Login Modal (Password: abdou) -->
+  <!-- Admin Login Modal -->
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal" style="max-width:440px;">
       <div class="modal-header">
@@ -1632,7 +2046,6 @@
     </div>
   </div>
 
-  <!-- Bottom Scrolling Marquee Ticker -->
   <footer class="marquee-footer">
     <div class="marquee-tag">✦ عروض درة الحفر</div>
     <div class="marquee-track-wrap">
@@ -1641,8 +2054,8 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "durrat_al_hafar_v7_data";
-    const ADMIN_AUTH_KEY = "durrat_al_hafar_admin_auth_v7";
+    const STORAGE_KEY = "durrat_al_hafar_v11_data";
+    const ADMIN_AUTH_KEY = "durrat_al_hafar_admin_auth_v11";
     const ADMIN_PASS = "abdou";
 
     function getTodayISO() {
@@ -1655,6 +2068,21 @@
       const [y, m, d] = dateISO.split("-").map(Number);
       const dt = new Date(Date.UTC(y, m - 1, d + days));
       return dt.toISOString().split("T")[0];
+    }
+
+    function sanitizePhoneForTel(phone) {
+      return String(phone || "").replace(/[^\d+]/g, "");
+    }
+
+    function sanitizePhoneForWa(phone) {
+      let digits = String(phone || "").replace(/\D/g, "");
+      if (digits.startsWith("00")) digits = digits.slice(2);
+      if (digits.startsWith("05") && digits.length === 10) {
+        digits = "966" + digits.slice(1);
+      } else if (digits.startsWith("5") && digits.length === 9) {
+        digits = "966" + digits;
+      }
+      return digits;
     }
 
     function createInitialData() {
@@ -1676,7 +2104,6 @@
       const layoutKeys = Object.keys(roomLayouts);
       const units = [];
 
-      // 36 units for درة الحفر 1
       const branch1Images = [
         "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
@@ -1701,7 +2128,6 @@
         });
       }
 
-      // 18 units for درة الحفر 2
       const branch2Images = [
         "https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=900&q=80",
         "https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=900&q=80",
@@ -1726,6 +2152,23 @@
       }
 
       return {
+        activeHotelFilter: "all",
+        lastSyncAt: new Date().toLocaleTimeString("ar-SA"),
+        checkInOutSettings: {
+          checkInTime: "14:00",
+          checkOutTime: "12:00",
+          earlyCheckInEnabled: true,
+          earlyCheckInFeeSAR: 75
+        },
+        furnishedBanner: {
+          enabled: true,
+          phrase: "يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم",
+          phone: "0500000000"
+        },
+        contactPhones: [
+          { id: "PH-1", label: "الاستقبال الرئيسي - درة الحفر 1", phone: "0500000000", branch: "درة الحفر 1" },
+          { id: "PH-2", label: "الاستقبال والحجوزات - درة الحفر 2", phone: "0500000000", branch: "درة الحفر 2" }
+        ],
         stayPricing: {
           weeklyNights: 6,
           monthlyNights: 24
@@ -1733,26 +2176,20 @@
         roomLayouts,
         priceChannels: [
           { id: "booking", name: "Booking.com", diffPercent: 12, url: "https://www.booking.com" },
-          { id: "airbnb", name: "Airbnb", diffPercent: 15, url: "https://www.airbnb.com" },
-          { id: "agoda", name: "Agoda", diffPercent: 8, url: "https://www.agoda.com" },
-          { id: "expedia", name: "Expedia", diffPercent: 10, url: "https://www.expedia.com" }
+          { id: "airbnb", name: "Airbnb", diffPercent: -8, url: "https://www.airbnb.com" },
+          { id: "agoda", name: "Agoda", diffPercent: 6, url: "https://www.agoda.com" },
+          { id: "expedia", name: "Expedia", diffPercent: -5, url: "https://www.expedia.com" }
         ],
         currency: {
+          baseCurrency: "SAR",
           code: "SAR",
           symbol: "ر.س",
           name: "الريال السعودي",
           rateFromSAR: 1,
           availableCurrencies: [
             { code: "SAR", symbol: "ر.س", name: "الريال السعودي", rateFromSAR: 1 },
-            { code: "AED", symbol: "د.إ", name: "الدرهم الإماراتي", rateFromSAR: 0.979 },
             { code: "KWD", symbol: "د.ك", name: "الدينار الكويتي", rateFromSAR: 0.082 },
-            { code: "QAR", symbol: "ر.ق", name: "الريال القطري", rateFromSAR: 0.971 },
-            { code: "BHD", symbol: "د.ب", name: "الدينار البحريني", rateFromSAR: 0.1003 },
-            { code: "OMR", symbol: "ر.ع", name: "الريال العماني", rateFromSAR: 0.1026 },
-            { code: "EGP", symbol: "ج.م", name: "الجنيه المصري", rateFromSAR: 13.3 },
-            { code: "USD", symbol: "$", name: "الدولار الأمريكي", rateFromSAR: 0.2667 },
-            { code: "EUR", symbol: "€", name: "اليورو", rateFromSAR: 0.245 },
-            { code: "GBP", symbol: "£", name: "الجنيه الإسترليني", rateFromSAR: 0.21 }
+            { code: "USD", symbol: "$", name: "الدولار الأمريكي", rateFromSAR: 0.2667 }
           ]
         },
         branches: [
@@ -1786,7 +2223,7 @@
           { title: "عناية يومية بالوحدات", desc: "تنظيف وتعقيم دوري وفق أعلى معايير الضيافة." },
           { title: "مواقف مريحة للنزلاء", desc: "مواقف قريبة وآمنة لضيوف درة الحفر 1 و 2." }
         ],
-        marqueeText: "مرحباً بكم في فنادق درة الحفر 1 و 2 • حجز يومي وأسبوعي وشهري متاح لجميع الوحدات • احجز الآن واستفد من أكواد الخصم (جرب كود DURRA15) • إمكانية الحجز والإلغاء الإلكتروني بكل سهولة."
+        marqueeText: "مرحباً بكم في فنادق درة الحفر 1 و 2 • حجز يومي وأسبوعي وشهري متاح بعملات متعددة (ر.س / د.ك / $) • يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم 0500000000"
       };
     }
 
@@ -1799,8 +2236,43 @@
           return fresh;
         }
         const parsed = JSON.parse(raw);
-        if (!parsed.stayPricing) {
-          parsed.stayPricing = { weeklyNights: 6, monthlyNights: 24 };
+        if (!parsed.activeHotelFilter) parsed.activeHotelFilter = "all";
+        if (!parsed.lastSyncAt) parsed.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
+        if (!parsed.checkInOutSettings) {
+          parsed.checkInOutSettings = {
+            checkInTime: "14:00",
+            checkOutTime: "12:00",
+            earlyCheckInEnabled: true,
+            earlyCheckInFeeSAR: 75
+          };
+        }
+        if (!parsed.stayPricing) parsed.stayPricing = { weeklyNights: 6, monthlyNights: 24 };
+        if (!parsed.furnishedBanner) {
+          parsed.furnishedBanner = {
+            enabled: true,
+            phrase: "يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم",
+            phone: "0500000000"
+          };
+        }
+        if (!Array.isArray(parsed.contactPhones)) {
+          parsed.contactPhones = [
+            { id: "PH-1", label: "الاستقبال الرئيسي - درة الحفر 1", phone: "0500000000", branch: "درة الحفر 1" }
+          ];
+        }
+        if (!parsed.currency) {
+          parsed.currency = createInitialData().currency;
+        } else {
+          const list = parsed.currency.availableCurrencies || [];
+          const ensureCore = (code, symbol, name, defRate) => {
+            if (!list.some(c => c.code === code)) {
+              list.unshift({ code, symbol, name, rateFromSAR: defRate });
+            }
+          };
+          ensureCore("USD", "$", "الدولار الأمريكي", 0.2667);
+          ensureCore("KWD", "د.ك", "الدينار الكويتي", 0.082);
+          ensureCore("SAR", "ر.س", "الريال السعودي", 1);
+          parsed.currency.availableCurrencies = list;
+          parsed.currency.baseCurrency = "SAR";
         }
         return parsed;
       } catch (e) {
@@ -1817,8 +2289,153 @@
     let appData = loadData();
     let activeBookingDiscountPercent = 0;
     let appliedPromoCode = "";
+    let selectedBookingCurrencyCode = appData.currency?.code || "SAR";
     let durraTapCount = 0;
     let durraTapTimer = null;
+
+    function getCurrencyObj(code) {
+      const list = appData.currency?.availableCurrencies || [];
+      return list.find(c => c.code === code) || { code: "SAR", symbol: "ر.س", name: "الريال السعودي", rateFromSAR: 1 };
+    }
+
+    function convertFromSARWithCurrency(amountSAR, currObj) {
+      const rate = Number(currObj?.rateFromSAR) || 1;
+      const val = Number(amountSAR) * rate;
+      if (currObj?.code === "KWD") return Number(val.toFixed(3));
+      if (currObj?.code === "SAR") return Math.round(val * 100) / 100;
+      return Number(val.toFixed(2));
+    }
+
+    function convertToSARWithCurrency(amountInCurr, currObj) {
+      const rate = Number(currObj?.rateFromSAR) || 1;
+      return Number(amountInCurr) / rate;
+    }
+
+    function formatMoneyFromSARForCurrency(amountSAR, currCode = null) {
+      const code = currCode || appData.currency?.code || "SAR";
+      const currObj = getCurrencyObj(code);
+      const converted = convertFromSARWithCurrency(amountSAR, currObj);
+      const formattedNum = converted.toLocaleString("en-US", {
+        minimumFractionDigits: code === "KWD" ? 3 : code === "USD" ? 2 : 0,
+        maximumFractionDigits: code === "KWD" ? 3 : code === "USD" ? 2 : 2
+      });
+      return `${formattedNum} ${currObj.symbol}`;
+    }
+
+    function convertFromSAR(amountSAR) {
+      return convertFromSARWithCurrency(amountSAR, getCurrencyObj(appData.currency?.code || "SAR"));
+    }
+
+    function convertToSAR(amountInCurrentCurrency) {
+      return convertToSARWithCurrency(amountInCurrentCurrency, getCurrencyObj(appData.currency?.code || "SAR"));
+    }
+
+    function formatMoneyFromSAR(amountSAR) {
+      return formatMoneyFromSARForCurrency(amountSAR, appData.currency?.code || "SAR");
+    }
+
+    function syncCheckInOutAdminInputs() {
+      const cfg = appData.checkInOutSettings || {
+        checkInTime: "14:00",
+        checkOutTime: "12:00",
+        earlyCheckInEnabled: true,
+        earlyCheckInFeeSAR: 75
+      };
+      const inInp = document.getElementById("defaultCheckInTimeInput");
+      const outInp = document.getElementById("defaultCheckOutTimeInput");
+      const feeInp = document.getElementById("earlyCheckInFeeInput");
+      const feeLbl = document.getElementById("earlyCheckInFeeLabel");
+      const chk = document.getElementById("earlyCheckInEnabledCheckbox");
+
+      if (inInp) inInp.value = cfg.checkInTime || "14:00";
+      if (outInp) outInp.value = cfg.checkOutTime || "12:00";
+      if (feeInp) feeInp.value = convertFromSAR(cfg.earlyCheckInFeeSAR ?? 0);
+      if (feeLbl) feeLbl.textContent = `تكلفة الدخول المبكر (${appData.currency?.symbol || "ر.س"})`;
+      if (chk) chk.checked = cfg.earlyCheckInEnabled !== false;
+    }
+
+    function saveCheckInOutSettings() {
+      const checkInTime = document.getElementById("defaultCheckInTimeInput").value || "14:00";
+      const checkOutTime = document.getElementById("defaultCheckOutTimeInput").value || "12:00";
+      const feeInCurr = Math.max(0, Number(document.getElementById("earlyCheckInFeeInput").value) || 0);
+      const earlyCheckInEnabled = document.getElementById("earlyCheckInEnabledCheckbox").checked;
+
+      appData.checkInOutSettings = {
+        checkInTime,
+        checkOutTime,
+        earlyCheckInEnabled,
+        earlyCheckInFeeSAR: convertToSAR(feeInCurr)
+      };
+      saveData(appData);
+      showToast("تم حفظ مواعيد الدخول والخروج وتكلفة الدخول المبكر بنجاح");
+    }
+
+    function selectHotelDynamically(hotelChoice) {
+      appData.activeHotelFilter = hotelChoice || "all";
+      saveData(appData);
+      switchToPublic();
+      applyDynamicHotelVisibility();
+
+      const targetId =
+        hotelChoice === "درة الحفر 1"
+          ? "hotel1Section"
+          : hotelChoice === "درة الحفر 2"
+          ? "hotel2Section"
+          : "dynamicHotelExplorer";
+
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+
+    function applyDynamicHotelVisibility() {
+      const choice = appData.activeHotelFilter || "all";
+      const h1Sec = document.getElementById("hotel1Section");
+      const h2Sec = document.getElementById("hotel2Section");
+      const ind = document.getElementById("activeHotelIndicator");
+
+      if (h1Sec) h1Sec.style.display = (choice === "all" || choice === "درة الحفر 1") ? "block" : "none";
+      if (h2Sec) h2Sec.style.display = (choice === "all" || choice === "درة الحفر 2") ? "block" : "none";
+
+      if (ind) {
+        ind.textContent =
+          choice === "درة الحفر 1"
+            ? "فندق درة الحفر 1 (الوحدات والموقع والتفاصيل)"
+            : choice === "درة الحفر 2"
+            ? "فندق درة الحفر 2 (الوحدات والموقع والتفاصيل)"
+            : "كلا الفندقين (درة الحفر 1 ودرة الحفر 2)";
+      }
+
+      const setBtnActive = (id, active) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.classList.remove("btn-gold", "btn-outline-gold", "btn-ghost");
+        btn.classList.add(active ? "btn-gold" : "btn-ghost");
+      };
+
+      setBtnActive("navBtnHotel1", choice === "درة الحفر 1");
+      setBtnActive("navBtnHotel2", choice === "درة الحفر 2");
+      setBtnActive("navBtnAllHotels", choice === "all");
+
+      setBtnActive("switchBtnH1", choice === "درة الحفر 1");
+      setBtnActive("switchBtnH2", choice === "درة الحفر 2");
+      const allSwitch = document.getElementById("switchBtnAll");
+      if (allSwitch) {
+        allSwitch.classList.remove("btn-gold", "btn-outline-gold", "btn-ghost");
+        allSwitch.classList.add(choice === "all" ? "btn-gold" : "btn-outline-gold");
+      }
+    }
+
+    function handleRoomImageClick(unitId) {
+      const unit = appData.units.find(u => u.id === unitId);
+      if (!unit) return;
+      if (unit.status !== "available") {
+        const statusText = unit.status === "booked" ? "محجوزة حالياً" : "تحت الصيانة حالياً";
+        return showToast(`الوحدة ${unit.number} في ${unit.branch} ${statusText}`);
+      }
+      openBookingModal(unitId);
+    }
 
     function getUnitWeeklySAR(unit) {
       const factor = Number(appData.stayPricing?.weeklyNights) || 6;
@@ -1828,6 +2445,143 @@
     function getUnitMonthlySAR(unit) {
       const factor = Number(appData.stayPricing?.monthlyNights) || 24;
       return Number(unit.price) * factor;
+    }
+
+    function getFurnishedFullText() {
+      const phrase = (appData.furnishedBanner?.phrase || "").trim();
+      const phone = (appData.furnishedBanner?.phone || "").trim();
+      return phone ? `${phrase} ${phone}` : phrase;
+    }
+
+    function renderFurnishedBanner() {
+      const wrap = document.getElementById("furnishedBannerWrap");
+      const textEl = document.getElementById("furnishedBannerTextDisplay");
+      const actionsEl = document.getElementById("furnishedBannerActions");
+      if (!wrap || !textEl || !actionsEl) return;
+
+      const enabled = appData.furnishedBanner?.enabled !== false;
+      wrap.style.display = enabled ? "block" : "none";
+      textEl.textContent = getFurnishedFullText();
+
+      const rawPhone = appData.furnishedBanner?.phone || "";
+      const telNum = sanitizePhoneForTel(rawPhone);
+      const waNum = sanitizePhoneForWa(rawPhone);
+
+      let btns = "";
+      if (telNum) {
+        btns += `<a href="tel:${telNum}" class="btn btn-gold btn-sm">📞 اتصال مباشر (${rawPhone})</a>`;
+      }
+      if (waNum) {
+        const msg = encodeURIComponent(`مرحباً، أود الاستفسار عن الشقق المفروشة (أسبوعي / شهري / سنوي) - ${rawPhone}`);
+        btns += `<a href="https://wa.me/${waNum}?text=${msg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 واتساب مباشر</a>`;
+      }
+      actionsEl.innerHTML = btns;
+
+      const phraseInp = document.getElementById("furnishedPhraseInput");
+      const phoneInp = document.getElementById("furnishedPhoneInput");
+      const visChk = document.getElementById("furnishedVisibleCheckbox");
+      if (phraseInp) phraseInp.value = appData.furnishedBanner.phrase || "";
+      if (phoneInp) phoneInp.value = appData.furnishedBanner.phone || "";
+      if (visChk) visChk.checked = enabled;
+    }
+
+    function saveFurnishedPhraseSettings() {
+      const phrase = document.getElementById("furnishedPhraseInput").value.trim();
+      const phone = document.getElementById("furnishedPhoneInput").value.trim();
+      const enabled = document.getElementById("furnishedVisibleCheckbox").checked;
+      if (!phrase) return showToast("يرجى إدخال نص العبارة");
+
+      appData.furnishedBanner = { phrase, phone, enabled };
+      saveData(appData);
+      renderFurnishedBanner();
+      showToast("تم حفظ عبارة الشقق المفروشة ورقم الاستفسار بنجاح");
+    }
+
+    function renderPublicPhones() {
+      const grid = document.getElementById("publicPhonesGrid");
+      if (!grid) return;
+      const list = appData.contactPhones || [];
+      if (!list.length) {
+        grid.innerHTML = `<div class="service-card"><p>لا توجد أرقام جوالات مضافة حالياً.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => {
+        const tel = sanitizePhoneForTel(item.phone);
+        const wa = sanitizePhoneForWa(item.phone);
+        const waText = encodeURIComponent(`مرحباً ${item.label}، أود التواصل بخصوص الحجز في فنادق درة الحفر.`);
+        return `
+          <div class="service-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <h4>${item.label}</h4>
+              <span class="badge badge-gold">${item.branch || "الفندقان"}</span>
+            </div>
+            <p style="font-size:1rem; font-weight:800; color:var(--text-main); margin-bottom:12px; direction:ltr; text-align:right;">${item.phone}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${tel ? `<a href="tel:${tel}" class="btn btn-info btn-sm" style="flex:1;">📞 اتصال</a>` : ""}
+              ${wa ? `<a href="https://wa.me/${wa}?text=${waText}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="flex:1;">💬 واتساب</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function handleAddHotelPhone(e) {
+      e.preventDefault();
+      const label = document.getElementById("newPhoneLabel").value.trim();
+      const phone = document.getElementById("newPhoneNumber").value.trim();
+      const branch = document.getElementById("newPhoneBranch").value;
+      if (!label || !phone) return showToast("يرجى إدخال المسمى ورقم الجوال");
+
+      appData.contactPhones.push({
+        id: "PH-" + Date.now(),
+        label,
+        phone,
+        branch
+      });
+      saveData(appData);
+      e.target.reset();
+      renderPublicPhones();
+      renderAdminPhonesTable();
+      showToast("تمت إضافة رقم الجوال وتفعيل التواصل المباشر");
+    }
+
+    function deleteHotelPhone(phoneId) {
+      appData.contactPhones = (appData.contactPhones || []).filter(p => p.id !== phoneId);
+      saveData(appData);
+      renderPublicPhones();
+      renderAdminPhonesTable();
+      showToast("تم حذف رقم الجوال");
+    }
+
+    function renderAdminPhonesTable() {
+      const tbody = document.getElementById("adminPhonesTbody");
+      if (!tbody) return;
+      const list = appData.contactPhones || [];
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد أرقام جوالات مضافة.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => {
+        const tel = sanitizePhoneForTel(p.phone);
+        const wa = sanitizePhoneForWa(p.phone);
+        const waMsg = encodeURIComponent(`مرحباً ${p.label} - فنادق درة الحفر`);
+        return `
+          <tr>
+            <td><strong>${p.label}</strong></td>
+            <td><span class="badge badge-gold">${p.branch || "الفندقان"}</span></td>
+            <td style="direction:ltr; text-align:right;"><strong>${p.phone}</strong></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${tel ? `<a href="tel:${tel}" class="btn btn-info btn-sm">📞 اتصال</a>` : ""}
+              ${wa ? `<a href="https://wa.me/${wa}?text=${waMsg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 واتساب</a>` : ""}
+            </td>
+            <td>
+              <button class="btn btn-danger btn-sm" onclick="deleteHotelPhone('${p.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function handleDurraTripleClick() {
@@ -1848,23 +2602,6 @@
       const map = appData.roomLayouts || {};
       if (map[typeName]) return map[typeName];
       return { icon: "🛏️🚿", details: typeName || "وحدة فندقية مجهزة" };
-    }
-
-    function convertFromSAR(amountSAR) {
-      const rate = Number(appData.currency?.rateFromSAR) || 1;
-      const val = Number(amountSAR) * rate;
-      return rate >= 10 ? Math.round(val) : Number(val.toFixed(2));
-    }
-
-    function convertToSAR(amountInCurrentCurrency) {
-      const rate = Number(appData.currency?.rateFromSAR) || 1;
-      return Number(amountInCurrentCurrency) / rate;
-    }
-
-    function formatMoneyFromSAR(amountSAR) {
-      const converted = convertFromSAR(amountSAR);
-      const sym = appData.currency?.symbol || "ر.س";
-      return `${converted.toLocaleString()} ${sym}`;
     }
 
     function showToast(msg) {
@@ -1998,7 +2735,7 @@
       document.getElementById("hotel1Title").textContent = `فندق درة الحفر 1 (${b1Count} وحدة)`;
       document.getElementById("hotel2Title").textContent = `فندق درة الحفر 2 (${b2Count} وحدة)`;
       document.getElementById("headerCurrencySub").textContent =
-        `فندقان منفصلان • حجز يومي وأسبوعي وشهري • العملة: ${appData.currency.name} (${appData.currency.symbol})`;
+        `فندقان منفصلان • حجز يومي وأسبوعي وشهري • عملة الدفع: ر.س / د.ك / $ (العملة النشطة: ${appData.currency.name})`;
     }
 
     function renderHotelBanners() {
@@ -2019,12 +2756,13 @@
           <img src="${b.image}" alt="${b.name}" onerror="this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'" />
           <div class="hotel-banner-info">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-              <h3 style="font-size:1.3rem; font-weight:900; color:var(--gold-light);">${b.name}</h3>
+              <h3 class="hotel-name-link" style="font-size:1.3rem; font-weight:900; color:var(--gold-light);" onclick="selectHotelDynamically('${b.name}')">${b.name}</h3>
               <span class="badge badge-gold">${totalInHotel} وحدة (${availInHotel} متاحة)</span>
             </div>
             <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:8px;">📍 ${b.location}</p>
             ${coordsText ? `<div class="geo-coords">${coordsText}</div>` : ""}
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-gold btn-sm" onclick="selectHotelDynamically('${b.name}')">تصفية وعرض محتويات ${b.name}</button>
               <a href="${b.mapUrl}" target="_blank" rel="noopener" class="btn btn-outline-gold btn-sm">فتح الموقع الجغرافي</a>
             </div>
           </div>
@@ -2046,6 +2784,12 @@
       if (status === "available") return `<span class="badge badge-available">متاحة للحجز</span>`;
       if (status === "booked") return `<span class="badge badge-booked">محجوزة</span>`;
       return `<span class="badge badge-maint">صيانة</span>`;
+    }
+
+    function getBookingStatusBadge(status) {
+      if (status === "مؤكد") return `<span class="badge badge-available">مؤكد</span>`;
+      if (status === "معلق") return `<span class="badge badge-maint">معلق</span>`;
+      return `<span class="badge badge-booked">ملغي</span>`;
     }
 
     function renderHotelUnits(hotelName) {
@@ -2080,10 +2824,11 @@
         const layout = getLayoutInfo(u.type);
         return `
           <div class="unit-card">
-            <div class="unit-img-wrap">
+            <div class="unit-img-wrap ${isAvailable ? "clickable-img" : ""}" onclick="handleRoomImageClick('${u.id}')" title="${isAvailable ? "اضغط على الصورة لحجز الغرفة مباشرة" : ""}">
               <img src="${u.image}" alt="وحدة ${u.number}" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
               <span class="unit-branch-tag">${u.branch}</span>
               <span class="unit-status-tag">${getStatusBadge(u.status)}</span>
+              ${isAvailable ? `<div class="img-book-overlay"><span class="img-book-pill">اضغط على الصورة للحجز</span></div>` : ""}
             </div>
             <div class="unit-body">
               <div class="unit-title-row">
@@ -2128,19 +2873,52 @@
       }).join("");
     }
 
-    // Booking Flow (Daily, Weekly, Monthly)
+    function populateBookingCurrencySelect() {
+      const sel = document.getElementById("bookingPaymentCurrencySelect");
+      if (!sel) return;
+      const codesOrder = ["SAR", "KWD", "USD"];
+      const allList = appData.currency?.availableCurrencies || [];
+      const sorted = [
+        ...codesOrder.map(c => allList.find(item => item.code === c)).filter(Boolean),
+        ...allList.filter(item => !codesOrder.includes(item.code))
+      ];
+      if (!sorted.some(c => c.code === selectedBookingCurrencyCode)) {
+        selectedBookingCurrencyCode = "SAR";
+      }
+      sel.innerHTML = sorted.map(c =>
+        `<option value="${c.code}" ${c.code === selectedBookingCurrencyCode ? "selected" : ""}>${c.name} (${c.code} - ${c.symbol}) [1 ر.س = ${c.rateFromSAR}]</option>`
+      ).join("");
+    }
+
+    function onBookingPaymentCurrencyChange() {
+      const sel = document.getElementById("bookingPaymentCurrencySelect");
+      if (sel) selectedBookingCurrencyCode = sel.value;
+      calculateBookingSummary();
+    }
+
     function openBookingModal(unitId) {
       const unit = appData.units.find(u => u.id === unitId);
       if (!unit || unit.status !== "available") {
         return showToast("هذه الوحدة غير متاحة للحجز حالياً");
       }
 
+      selectedBookingCurrencyCode = appData.currency?.code || "SAR";
+      populateBookingCurrencySelect();
+
       const layout = getLayoutInfo(unit.type);
+      const timeCfg = appData.checkInOutSettings || {
+        checkInTime: "14:00",
+        checkOutTime: "12:00",
+        earlyCheckInEnabled: true,
+        earlyCheckInFeeSAR: 75
+      };
+
       activeBookingDiscountPercent = 0;
       appliedPromoCode = "";
       document.getElementById("bookingUnitId").value = unit.id;
       document.getElementById("bookingModalTitle").textContent = `حجز ${unit.branch} - وحدة ${unit.number}`;
       document.getElementById("bookingUnitLayoutBanner").innerHTML = `
+        <img src="${unit.image}" alt="وحدة ${unit.number}" style="width:58px; height:44px; object-fit:cover; border-radius:8px; flex-shrink:0;" onerror="this.style.display='none'" />
         <div class="layout-icon-box">${layout.icon}</div>
         <div>
           <div class="layout-label">${unit.type}</div>
@@ -2154,6 +2932,15 @@
       document.getElementById("guestName").value = "";
       document.getElementById("guestPhone").value = "";
       document.getElementById("promoCodeField").value = "";
+
+      document.getElementById("bookingCheckInTimeInput").value = timeCfg.checkInTime || "14:00";
+      document.getElementById("bookingCheckOutTimeInput").value = timeCfg.checkOutTime || "12:00";
+
+      const earlyBox = document.getElementById("earlyCheckInOptionBox");
+      const earlyChk = document.getElementById("earlyCheckInCheckbox");
+      const enabledEarly = timeCfg.earlyCheckInEnabled !== false;
+      earlyBox.style.display = enabledEarly ? "flex" : "none";
+      earlyChk.checked = false;
 
       const today = getTodayISO();
       const tomorrow = addDaysISO(today, 1);
@@ -2272,60 +3059,76 @@
       return diff > 0 ? Math.round(diff) : 1;
     }
 
-    function computeStayCalculation(unit) {
-      const mode = document.getElementById("stayModeSelect")?.value || "daily";
-      const inVal = document.getElementById("checkInDate").value;
-      const outVal = document.getElementById("checkOutDate").value;
-      const nights = getNightsCount(inVal, outVal);
+    function computeStayCalculation(unit, modeOverride = null, qtyOverride = 1, nightsOverride = null, currCodeOverride = null) {
+      const mode = modeOverride || (document.getElementById("stayModeSelect")?.value || "daily");
+      const currCode = currCodeOverride || selectedBookingCurrencyCode || appData.currency?.code || "SAR";
+      const currObj = getCurrencyObj(currCode);
+
+      const inVal = document.getElementById("checkInDate")?.value;
+      const outVal = document.getElementById("checkOutDate")?.value;
+      const nights = nightsOverride || getNightsCount(inVal, outVal);
+
+      const timeCfg = appData.checkInOutSettings || {
+        checkInTime: "14:00",
+        checkOutTime: "12:00",
+        earlyCheckInEnabled: true,
+        earlyCheckInFeeSAR: 75
+      };
+      const checkInTime = document.getElementById("bookingCheckInTimeInput")?.value || timeCfg.checkInTime || "14:00";
+      const checkOutTime = document.getElementById("bookingCheckOutTimeInput")?.value || timeCfg.checkOutTime || "12:00";
+      const earlyCheckIn = Boolean(timeCfg.earlyCheckInEnabled !== false && document.getElementById("earlyCheckInCheckbox")?.checked);
+      const earlyCheckInFeeSAR = earlyCheckIn ? (Number(timeCfg.earlyCheckInFeeSAR) || 0) : 0;
+
+      let subtotalSAR = 0;
+      let rateLabel = "سعر الليلة:";
+      let rateValue = formatMoneyFromSARForCurrency(unit.price, currCode);
+      let durationLabel = "عدد الليالي:";
+      let durationText = `${nights} ${nights === 1 ? "ليلة" : "ليالٍ"}`;
+      let modeLabel = "حجز يومي";
 
       if (mode === "weekly") {
-        const weeks = Math.max(1, Number(document.getElementById("stayQtyInput")?.value || 1));
+        const weeks = modeOverride ? Math.max(1, qtyOverride) : Math.max(1, Number(document.getElementById("stayQtyInput")?.value || 1));
         const weeklySAR = getUnitWeeklySAR(unit);
-        const subtotalSAR = weeklySAR * weeks;
-        const discountAmountSAR = (subtotalSAR * activeBookingDiscountPercent) / 100;
-        const totalSAR = Math.max(0, subtotalSAR - discountAmountSAR);
-        return {
-          modeLabel: "حجز أسبوعي",
-          rateLabel: "سعر الأسبوع:",
-          rateValue: formatMoneyFromSAR(weeklySAR),
-          durationLabel: "المدة:",
-          durationText: `${weeks} ${weeks === 1 ? "أسبوع" : "أسابيع"} (${nights} ليلة)`,
-          nights,
-          subtotalSAR,
-          discountAmountSAR,
-          totalSAR
-        };
-      }
-
-      if (mode === "monthly") {
-        const months = Math.max(1, Number(document.getElementById("stayQtyInput")?.value || 1));
+        subtotalSAR = weeklySAR * weeks;
+        modeLabel = "حجز أسبوعي";
+        rateLabel = "سعر الأسبوع:";
+        rateValue = formatMoneyFromSARForCurrency(weeklySAR, currCode);
+        durationLabel = "المدة:";
+        durationText = `${weeks} ${weeks === 1 ? "أسبوع" : "أسابيع"} (${nights} ليلة)`;
+      } else if (mode === "monthly") {
+        const months = modeOverride ? Math.max(1, qtyOverride) : Math.max(1, Number(document.getElementById("stayQtyInput")?.value || 1));
         const monthlySAR = getUnitMonthlySAR(unit);
-        const subtotalSAR = monthlySAR * months;
-        const discountAmountSAR = (subtotalSAR * activeBookingDiscountPercent) / 100;
-        const totalSAR = Math.max(0, subtotalSAR - discountAmountSAR);
-        return {
-          modeLabel: "حجز شهري",
-          rateLabel: "سعر الشهر:",
-          rateValue: formatMoneyFromSAR(monthlySAR),
-          durationLabel: "المدة:",
-          durationText: `${months} ${months === 1 ? "شهر" : "أشهر"} (${nights} ليلة)`,
-          nights,
-          subtotalSAR,
-          discountAmountSAR,
-          totalSAR
-        };
+        subtotalSAR = monthlySAR * months;
+        modeLabel = "حجز شهري";
+        rateLabel = "سعر الشهر:";
+        rateValue = formatMoneyFromSARForCurrency(monthlySAR, currCode);
+        durationLabel = "المدة:";
+        durationText = `${months} ${months === 1 ? "شهر" : "أشهر"} (${nights} ليلة)`;
+      } else {
+        subtotalSAR = unit.price * nights;
       }
 
-      const subtotalSAR = unit.price * nights;
       const discountAmountSAR = (subtotalSAR * activeBookingDiscountPercent) / 100;
-      const totalSAR = Math.max(0, subtotalSAR - discountAmountSAR);
+      const totalSAR = Math.max(0, subtotalSAR - discountAmountSAR + earlyCheckInFeeSAR);
+      const totalInCurrency = convertFromSARWithCurrency(totalSAR, currObj);
+
       return {
-        modeLabel: "حجز يومي",
-        rateLabel: "سعر الليلة:",
-        rateValue: formatMoneyFromSAR(unit.price),
-        durationLabel: "عدد الليالي:",
-        durationText: `${nights} ${nights === 1 ? "ليلة" : "ليالٍ"}`,
+        currencyCode: currCode,
+        currencySymbol: currObj.symbol,
+        currencyName: currObj.name,
+        rateFromSAR: currObj.rateFromSAR,
+        totalInCurrency,
+        stayMode: mode,
+        modeLabel,
+        rateLabel,
+        rateValue,
+        durationLabel,
+        durationText,
         nights,
+        checkInTime,
+        checkOutTime,
+        earlyCheckIn,
+        earlyCheckInFeeSAR,
         subtotalSAR,
         discountAmountSAR,
         totalSAR
@@ -2338,12 +3141,25 @@
       if (!unit) return;
 
       const calc = computeStayCalculation(unit);
+      const timeCfg = appData.checkInOutSettings || { earlyCheckInFeeSAR: 75 };
+
+      document.getElementById("earlyCheckInFeeBadge").textContent =
+        `تكلفة الدخول المبكر: ${formatMoneyFromSARForCurrency(timeCfg.earlyCheckInFeeSAR || 0, calc.currencyCode)}`;
+
+      document.getElementById("sumSarBaseInfo").textContent =
+        `1 ر.س = ${calc.rateFromSAR} ${calc.currencySymbol} (الأصل: ${Math.round(calc.totalSAR).toLocaleString()} ر.س)`;
       document.getElementById("sumUnitRateLabel").textContent = calc.rateLabel;
       document.getElementById("sumNightPrice").textContent = calc.rateValue;
       document.getElementById("sumDurationLabel").textContent = calc.durationLabel;
       document.getElementById("sumNights").textContent = calc.durationText;
-      document.getElementById("sumDiscount").textContent = `${formatMoneyFromSAR(calc.discountAmountSAR)} (${activeBookingDiscountPercent}%)`;
-      document.getElementById("sumTotal").textContent = formatMoneyFromSAR(calc.totalSAR);
+      document.getElementById("sumCheckTimes").textContent = `دخول ${calc.checkInTime} • خروج ${calc.checkOutTime}`;
+      document.getElementById("sumEarlyCheckIn").textContent = calc.earlyCheckIn
+        ? formatMoneyFromSARForCurrency(calc.earlyCheckInFeeSAR, calc.currencyCode)
+        : formatMoneyFromSARForCurrency(0, calc.currencyCode);
+      document.getElementById("sumDiscount").textContent =
+        `${formatMoneyFromSARForCurrency(calc.discountAmountSAR, calc.currencyCode)} (${activeBookingDiscountPercent}%)`;
+      document.getElementById("sumTotal").textContent =
+        formatMoneyFromSARForCurrency(calc.totalSAR, calc.currencyCode);
     }
 
     function submitBooking(e) {
@@ -2378,9 +3194,19 @@
         guestPhone,
         checkIn,
         checkOut,
+        checkInTime: calc.checkInTime,
+        checkOutTime: calc.checkOutTime,
+        earlyCheckIn: calc.earlyCheckIn,
+        earlyCheckInFeeSAR: calc.earlyCheckInFeeSAR,
         nights: calc.nights,
+        stayMode: calc.stayMode,
         periodSummary: `${calc.modeLabel} • ${calc.durationText}`,
         paymentMethod,
+        paymentCurrencyCode: calc.currencyCode,
+        paymentCurrencySymbol: calc.currencySymbol,
+        paymentCurrencyName: calc.currencyName,
+        rateFromSARUsed: calc.rateFromSAR,
+        totalInPaymentCurrency: calc.totalInCurrency,
         promoCode: appliedPromoCode || "لا يوجد",
         discountAmountSAR: calc.discountAmountSAR,
         totalSAR: calc.totalSAR,
@@ -2394,10 +3220,98 @@
 
       closeModal("bookingModal");
       refreshAllViews();
-      showToast(`تم تأكيد حجزك بنجاح! رقم الحجز: ${bookingId}`);
+      showToast(`تم تأكيد حجزك (${formatMoneyFromSARForCurrency(calc.totalSAR, calc.currencyCode)})! رقم الحجز: ${bookingId}`);
     }
 
-    // Customer Cancel / Lookup Flow
+    function formatBookingTotalDisplay(b) {
+      if (b.paymentCurrencyCode && b.totalInPaymentCurrency !== undefined) {
+        return `${Number(b.totalInPaymentCurrency).toLocaleString()} ${b.paymentCurrencySymbol || ""} (${Math.round(b.totalSAR || 0).toLocaleString()} ر.س)`;
+      }
+      return formatMoneyFromSAR(b.totalSAR);
+    }
+
+    function syncAdminNewBookingControls() {
+      const sel = document.getElementById("admNewBookingUnit");
+      if (!sel) return;
+      const availableUnits = appData.units.filter(u => u.status === "available");
+      if (!availableUnits.length) {
+        sel.innerHTML = `<option value="">لا توجد وحدات متاحة حالياً</option>`;
+      } else {
+        sel.innerHTML = availableUnits.map(u =>
+          `<option value="${u.id}">${u.branch} - وحدة ${u.number} (${u.type})</option>`
+        ).join("");
+      }
+
+      const inEl = document.getElementById("admNewBookingIn");
+      const outEl = document.getElementById("admNewBookingOut");
+      const today = getTodayISO();
+      if (inEl && !inEl.value) inEl.value = today;
+      if (outEl && !outEl.value) outEl.value = addDaysISO(today, 1);
+    }
+
+    function handleAdminCreateBooking(e) {
+      e.preventDefault();
+      const unitId = document.getElementById("admNewBookingUnit").value;
+      const unit = appData.units.find(u => u.id === unitId);
+      if (!unit || unit.status !== "available") return showToast("يرجى اختيار وحدة متاحة");
+
+      const guestName = document.getElementById("admNewBookingGuestName").value.trim();
+      const guestPhone = document.getElementById("admNewBookingGuestPhone").value.trim();
+      const stayMode = document.getElementById("admNewBookingMode").value;
+      const checkIn = document.getElementById("admNewBookingIn").value;
+      const checkOut = document.getElementById("admNewBookingOut").value;
+      const status = document.getElementById("admNewBookingStatus").value;
+
+      if (!guestName || !guestPhone || checkOut <= checkIn) {
+        return showToast("تحقق من بيانات العميل وتواريخ الدخول والخروج");
+      }
+
+      const nights = getNightsCount(checkIn, checkOut);
+      const qty = stayMode === "monthly" ? Math.max(1, Math.round(nights / 30)) : stayMode === "weekly" ? Math.max(1, Math.round(nights / 7)) : nights;
+      const calc = computeStayCalculation(unit, stayMode, qty, nights, "SAR");
+
+      const bookingId = "DH-" + (1000 + appData.bookings.length + 1);
+      appData.bookings.unshift({
+        id: bookingId,
+        unitId: unit.id,
+        branch: unit.branch,
+        unitNumber: unit.number,
+        unitType: unit.type,
+        guestName,
+        guestPhone,
+        checkIn,
+        checkOut,
+        checkInTime: calc.checkInTime,
+        checkOutTime: calc.checkOutTime,
+        earlyCheckIn: false,
+        earlyCheckInFeeSAR: 0,
+        nights,
+        stayMode,
+        periodSummary: `${calc.modeLabel} • ${calc.durationText}`,
+        paymentMethod: "إدارة الحجز",
+        paymentCurrencyCode: "SAR",
+        paymentCurrencySymbol: "ر.س",
+        paymentCurrencyName: "الريال السعودي",
+        rateFromSARUsed: 1,
+        totalInPaymentCurrency: calc.totalSAR,
+        promoCode: "لا يوجد",
+        discountAmountSAR: 0,
+        totalSAR: calc.totalSAR,
+        status,
+        createdAt: new Date().toLocaleString("ar-SA")
+      });
+
+      if (status === "مؤكد" || status === "معلق") {
+        unit.status = "booked";
+      }
+
+      saveData(appData);
+      e.target.reset();
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName}`);
+    }
+
     function lookupBookingFromBox(silentIfEmpty = false) {
       const q = document.getElementById("quickLookupInput").value.trim().toLowerCase();
       const out = document.getElementById("quickLookupResult");
@@ -2422,13 +3336,13 @@
         <div class="summary-box" style="margin:8px 0 0;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <strong>${b.id} • ${b.branch} (${b.unitNumber})</strong>
-            <span class="badge ${b.status === "مؤكد" ? "badge-available" : "badge-booked"}">${b.status}</span>
+            ${getBookingStatusBadge(b.status)}
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;">
-            العميل: ${b.guestName} | ${b.periodSummary || `${b.nights} ليلة`} | الإجمالي: ${formatMoneyFromSAR(b.totalSAR)}
+            العميل: ${b.guestName} | ${b.periodSummary || `${b.nights} ليلة`} | الإجمالي: ${formatBookingTotalDisplay(b)}
           </div>
           ${
-            b.status === "مؤكد"
+            b.status !== "ملغي"
               ? `<button class="btn btn-danger btn-sm" style="width:100%;" onclick="cancelBookingById('${b.id}')">إلغاء الحجز الآن</button>`
               : ``
           }
@@ -2464,17 +3378,18 @@
         <div class="summary-box">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
             <strong>حجز رقم: ${b.id}</strong>
-            <span class="badge ${b.status === "مؤكد" ? "badge-available" : "badge-booked"}">${b.status}</span>
+            ${getBookingStatusBadge(b.status)}
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
             العميل: <strong>${b.guestName}</strong> (${b.guestPhone})<br/>
             الفندق والوحدة: <strong>${b.branch} - وحدة ${b.unitNumber}</strong> (${b.unitType})<br/>
-            النظام والفترة: ${b.periodSummary || `${b.nights} ليالي`} (${b.checkIn} إلى ${b.checkOut}) • الإجمالي: <strong>${formatMoneyFromSAR(b.totalSAR)}</strong> • الدفع: ${b.paymentMethod}
+            النظام والفترة: ${b.periodSummary || `${b.nights} ليالي`} (${b.checkIn} إلى ${b.checkOut} • دخول ${b.checkInTime || "14:00"} / خروج ${b.checkOutTime || "12:00"})<br/>
+            ${b.earlyCheckIn ? `دخول مبكر • ` : ""}الإجمالي: <strong>${formatBookingTotalDisplay(b)}</strong> • الدفع: ${b.paymentMethod}
           </p>
           ${
-            b.status === "مؤكد"
+            b.status !== "ملغي"
               ? `<button class="btn btn-danger btn-sm" onclick="cancelBookingById('${b.id}')">إلغاء هذا الحجز وإتاحة الوحدة</button>`
-              : `<span style="font-size:0.8rem; color:var(--text-muted);">تم إلغاء هذا الحجز مسبقاً</span>`
+              : `<span style="font-size:0.8rem; color:var(--text-muted);">تم إلغاء هذا الحجز</span>`
           }
         </div>
       `).join("");
@@ -2482,11 +3397,11 @@
 
     function cancelBookingById(bookingId) {
       const booking = appData.bookings.find(b => b.id === bookingId);
-      if (!booking || booking.status === "ملغي") return;
+      if (!booking) return;
       booking.status = "ملغي";
 
       const unit = appData.units.find(u => u.id === booking.unitId);
-      if (unit) {
+      if (unit && unit.status !== "maintenance") {
         unit.status = "available";
       }
 
@@ -2494,10 +3409,47 @@
       refreshAllViews();
       lookupBookingFromBox(true);
       searchBookingsForCancel();
-      showToast(`تم إلغاء الحجز ${bookingId} وإتاحة الوحدة ${booking.unitNumber} للحجز من جديد`);
+      showToast(`تم إلغاء الحجز ${bookingId} وإتاحة الوحدة ${booking.unitNumber}`);
     }
 
-    // Admin Auth & Routing (Triple click "درة" badge or #admin)
+    function setBookingStatusFromAdmin(bookingId, newStatus) {
+      const booking = appData.bookings.find(b => b.id === bookingId);
+      if (!booking) return;
+      booking.status = newStatus;
+
+      const unit = appData.units.find(u => u.id === booking.unitId);
+      if (unit && unit.status !== "maintenance") {
+        if (newStatus === "ملغي") {
+          const hasOtherActive = appData.bookings.some(b => b.id !== bookingId && b.unitId === unit.id && b.status !== "ملغي");
+          if (!hasOtherActive) unit.status = "available";
+        } else {
+          unit.status = "booked";
+        }
+      }
+
+      saveData(appData);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`تم تحديث حالة الحجز ${bookingId} إلى: ${newStatus}`);
+    }
+
+    function deleteBookingFromAdmin(bookingId) {
+      const booking = appData.bookings.find(b => b.id === bookingId);
+      if (!booking) return;
+      appData.bookings = appData.bookings.filter(b => b.id !== bookingId);
+
+      const unit = appData.units.find(u => u.id === booking.unitId);
+      if (unit && unit.status !== "maintenance") {
+        const hasOtherActive = appData.bookings.some(b => b.unitId === unit.id && b.status !== "ملغي");
+        if (!hasOtherActive) unit.status = "available";
+      }
+
+      saveData(appData);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast(`تم حذف سجل الحجز ${bookingId}`);
+    }
+
     function isAdminAuthenticated() {
       return sessionStorage.getItem(ADMIN_AUTH_KEY) === "true";
     }
@@ -2549,10 +3501,11 @@
 
     function resetSystemToDefault() {
       appData = createInitialData();
+      selectedBookingCurrencyCode = appData.currency.code;
       saveData(appData);
       refreshAllViews();
       renderAdminDashboard();
-      showToast("تمت استعادة البيانات الافتراضية (36 وحدة لدرة الحفر 1 و 18 وحدة لدرة الحفر 2)");
+      showToast("تمت استعادة البيانات الافتراضية");
     }
 
     function switchAdminTab(tabId, btnEl) {
@@ -2574,7 +3527,6 @@
       showToast(`تم حفظ معاملات التسعير: الأسبوع = ${w} ليالٍ ، الشهر = ${m} ليلة`);
     }
 
-    // Currency Management in Admin
     function renderCurrencyControls() {
       const sel = document.getElementById("currencySelect");
       if (!sel) return;
@@ -2587,8 +3539,54 @@
       document.getElementById("newUnitPriceLabel").textContent = `سعر الليلة (${appData.currency.symbol})`;
       document.getElementById("adminPriceColHeader").textContent = `السعر / ليلة (${appData.currency.symbol})`;
       document.getElementById("currentCurrencyInfo").innerHTML = `
-        <strong>العملة النشطة حالياً:</strong> ${appData.currency.name} (${appData.currency.code}) — الرمز: <strong>${appData.currency.symbol}</strong> — معامل التحويل من الريال السعودي: <strong>${appData.currency.rateFromSAR}</strong>
+        <strong>العملة النشطة حالياً:</strong> ${appData.currency.name} (${appData.currency.code}) — الرمز: <strong>${appData.currency.symbol}</strong> — أساس التحويل: <strong>الريال السعودي (SAR)</strong> — المعامل: <strong>${appData.currency.rateFromSAR}</strong>
       `;
+
+      const coreEditor = document.getElementById("coreCurrenciesSarEditor");
+      if (coreEditor) {
+        const sarCurr = getCurrencyObj("SAR");
+        const kwdCurr = getCurrencyObj("KWD");
+        const usdCurr = getCurrencyObj("USD");
+        coreEditor.innerHTML = `
+          <div class="field-group" style="margin:0;">
+            <label>الريال السعودي (SAR - الأساس)</label>
+            <input type="number" class="input" id="sarRateFromSar" value="${sarCurr.rateFromSAR}" step="0.000001" min="0.000001" />
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label>الدينار الكويتي (KWD مقابل 1 ر.س)</label>
+            <input type="number" class="input" id="kwdRateFromSar" value="${kwdCurr.rateFromSAR}" step="0.000001" min="0.000001" />
+          </div>
+          <div class="field-group" style="margin:0;">
+            <label>الدولار الأمريكي (USD مقابل 1 ر.س)</label>
+            <input type="number" class="input" id="usdRateFromSar" value="${usdCurr.rateFromSAR}" step="0.000001" min="0.000001" />
+          </div>
+        `;
+      }
+    }
+
+    function saveCoreCurrenciesSar() {
+      const sarRate = Number(document.getElementById("sarRateFromSar")?.value) || 1;
+      const kwdRate = Number(document.getElementById("kwdRateFromSar")?.value);
+      const usdRate = Number(document.getElementById("usdRateFromSar")?.value);
+
+      if (!kwdRate || kwdRate <= 0 || !usdRate || usdRate <= 0) {
+        return showToast("يرجى إدخال معاملات تحويل صحيحة للدينار الكويتي والدولار الأمريكي");
+      }
+
+      const updateRate = (code, rate) => {
+        const item = (appData.currency.availableCurrencies || []).find(c => c.code === code);
+        if (item) item.rateFromSAR = rate;
+      };
+      updateRate("SAR", sarRate);
+      updateRate("KWD", kwdRate);
+      updateRate("USD", usdRate);
+
+      const activeObj = getCurrencyObj(appData.currency.code);
+      appData.currency.rateFromSAR = activeObj.rateFromSAR;
+      saveData(appData);
+      refreshAllViews();
+      renderAdminDashboard();
+      showToast("تم حفظ معاملات التحويل من الريال السعودي (ر.س / د.ك / $)");
     }
 
     function onCurrencySelectChange() {
@@ -2612,6 +3610,7 @@
       appData.currency.symbol = found.symbol;
       appData.currency.name = found.name;
       appData.currency.rateFromSAR = rate;
+      selectedBookingCurrencyCode = found.code;
 
       saveData(appData);
       refreshAllViews();
@@ -2643,6 +3642,7 @@
       appData.currency.symbol = symbol;
       appData.currency.name = name;
       appData.currency.rateFromSAR = rateFromSAR;
+      selectedBookingCurrencyCode = code;
 
       saveData(appData);
       e.target.reset();
@@ -2651,16 +3651,32 @@
       showToast(`تمت إضافة وتفعيل العملة ${name} (${symbol})`);
     }
 
-    // Price Comparison (Admin Only)
+    // Dynamic OTA Channel Sync + Price Alert Badges (Rise / Drop / Equal)
     function renderPriceComparisonEditor() {
       const wrap = document.getElementById("channelMultipliersEditor");
       if (!wrap) return;
-      wrap.innerHTML = (appData.priceChannels || []).map((ch, idx) => `
-        <div class="field-group" style="margin:0;">
-          <label>${ch.name} (فرق % عن السعر المباشر)</label>
-          <input type="number" class="input" id="chDiff-${idx}" value="${ch.diffPercent}" step="1" min="-50" max="100" />
-        </div>
-      `).join("");
+      wrap.innerHTML = (appData.priceChannels || []).map((ch, idx) => {
+        const diff = Number(ch.diffPercent) || 0;
+        const alertTag =
+          diff > 0
+            ? `<span class="price-alert-up">▲ ارتفاع +${diff}%</span>`
+            : diff < 0
+            ? `<span class="price-alert-down">▼ انخفاض ${diff}%</span>`
+            : `<span class="price-alert-equal">= متطابق 0%</span>`;
+
+        return `
+          <div class="field-group" style="margin:0;">
+            <label style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span>${ch.name} (فرق % عن السعر المباشر)</span>
+              ${alertTag}
+            </label>
+            <input type="number" class="input" id="chDiff-${idx}" value="${diff}" step="1" min="-50" max="100" oninput="renderPriceComparisonTable()" />
+          </div>
+        `;
+      }).join("");
+
+      const syncEl = document.getElementById("lastChannelSyncTime");
+      if (syncEl) syncEl.textContent = `آخر مزامنة: ${appData.lastSyncAt || "الآن"}`;
     }
 
     function saveChannelMultipliers() {
@@ -2670,12 +3686,51 @@
           ch.diffPercent = val;
         }
       });
+      appData.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
       saveData(appData);
+      renderPriceComparisonEditor();
       renderPriceComparisonTable();
-      showToast("تم حفظ نسب مقارنة الأسعار عبر المواقع");
+      showToast("تم حفظ إعدادات الربط الديناميكي وتحديث تنبيهات الأسعار");
+    }
+
+    function syncChannelsNow() {
+      (appData.priceChannels || []).forEach((ch, idx) => {
+        const inputVal = Number(document.getElementById(`chDiff-${idx}`)?.value);
+        if (!Number.isNaN(inputVal)) ch.diffPercent = inputVal;
+      });
+      appData.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
+      saveData(appData);
+      renderPriceComparisonEditor();
+      renderPriceComparisonTable();
+      showToast("تمت مزامنة الأسعار عبر منصات الحجز وتحديث تنبيهات الارتفاع والانخفاض");
+    }
+
+    function renderChannelAlertsSummary() {
+      const wrap = document.getElementById("channelAlertsSummary");
+      if (!wrap) return;
+      const channels = appData.priceChannels || [];
+      wrap.innerHTML = channels.map(ch => {
+        const diff = Number(ch.diffPercent) || 0;
+        const statusBadge =
+          diff > 0
+            ? `<span class="price-alert-up">▲ السعر أعلى (+${diff}%)</span>`
+            : diff < 0
+            ? `<span class="price-alert-down">▼ السعر أقل (${diff}%)</span>`
+            : `<span class="price-alert-equal">= السعر متطابق (0%)</span>`;
+        return `
+          <div class="stat-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+              <strong style="color:var(--gold-light); font-size:0.95rem;">${ch.name}</strong>
+              ${statusBadge}
+            </div>
+            <div class="stat-label">ربط نشط • مقارنة بالريال السعودي</div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderPriceComparisonTable() {
+      renderChannelAlertsSummary();
       const tbody = document.getElementById("priceComparisonTbody");
       if (!tbody) return;
 
@@ -2685,7 +3740,11 @@
 
       const channels = appData.priceChannels || [];
       const chMap = {};
-      channels.forEach(c => { chMap[c.id] = c; });
+      channels.forEach((c, idx) => {
+        const liveInp = document.getElementById(`chDiff-${idx}`);
+        const diff = liveInp && !Number.isNaN(Number(liveInp.value)) ? Number(liveInp.value) : (Number(c.diffPercent) || 0);
+        chMap[c.id] = { ...c, diffPercent: diff };
+      });
 
       const rows = appData.units
         .filter(u => {
@@ -2696,16 +3755,19 @@
         .slice(0, limit);
 
       tbody.innerHTML = rows.map(u => {
-        const directPrice = convertFromSAR(u.price);
-        const sym = appData.currency?.symbol || "ر.س";
-        const calcChannel = (id) => {
+        const baseSAR = Number(u.price) || 0;
+        const calcChannelCell = (id) => {
           const ch = chMap[id];
           const diff = ch ? Number(ch.diffPercent) || 0 : 0;
-          const raw = directPrice * (1 + diff / 100);
-          const val = (appData.currency?.rateFromSAR || 1) >= 10 ? Math.round(raw) : Number(raw.toFixed(2));
-          const delta = val - directPrice;
-          const deltaTag = delta > 0 ? `<small style="color:#fca5a5;">(+${delta})</small>` : delta < 0 ? `<small style="color:#6ee7b7;">(${delta})</small>` : `<small style="color:var(--text-muted);">(0)</small>`;
-          return `${val.toLocaleString()} ${sym} ${deltaTag}`;
+          const otaSAR = Math.round(baseSAR * (1 + diff / 100));
+          const deltaSAR = otaSAR - baseSAR;
+          const alertHtml =
+            deltaSAR > 0
+              ? `<span class="price-alert-up">▲ مرتفع +${deltaSAR} ر.س</span>`
+              : deltaSAR < 0
+              ? `<span class="price-alert-down">▼ منخفض ${deltaSAR} ر.س</span>`
+              : `<span class="price-alert-equal">= متطابق</span>`;
+          return `<div><strong>${otaSAR.toLocaleString()} ر.س</strong></div><div style="margin-top:4px;">${alertHtml}</div>`;
         };
 
         const linksHtml = channels.map(ch =>
@@ -2714,31 +3776,57 @@
 
         return `
           <tr>
-            <td><strong>${u.branch}</strong> • ${u.number}</td>
-            <td>${u.type}</td>
-            <td><strong style="color:var(--gold-light);">${directPrice.toLocaleString()} ${sym}</strong></td>
-            <td>${calcChannel("booking")}</td>
-            <td>${calcChannel("airbnb")}</td>
-            <td>${calcChannel("agoda")}</td>
-            <td>${calcChannel("expedia")}</td>
+            <td><strong>${u.branch}</strong> • ${u.number}<br/><small style="color:var(--text-muted);">${u.type}</small></td>
+            <td><strong style="color:var(--gold-light);">${baseSAR.toLocaleString()} ر.س</strong></td>
+            <td>${calcChannelCell("booking")}</td>
+            <td>${calcChannelCell("airbnb")}</td>
+            <td>${calcChannelCell("agoda")}</td>
+            <td>${calcChannelCell("expedia")}</td>
             <td style="display:flex; gap:6px; flex-wrap:wrap;">${linksHtml}</td>
           </tr>
         `;
       }).join("");
     }
 
+    function renderAdminStatistics() {
+      const b1Units = appData.units.filter(u => u.branch === "درة الحفر 1").length;
+      const b2Units = appData.units.filter(u => u.branch === "درة الحفر 2").length;
+      const availUnits = appData.units.filter(u => u.status === "available").length;
+
+      const allBookings = appData.bookings || [];
+      const confirmed = allBookings.filter(b => b.status === "مؤكد");
+      const pending = allBookings.filter(b => b.status === "معلق");
+      const cancelled = allBookings.filter(b => b.status === "ملغي");
+
+      const dailyCount = allBookings.filter(b => b.stayMode === "daily" || (!b.stayMode && !(b.periodSummary || "").includes("أسبوع") && !(b.periodSummary || "").includes("شهر"))).length;
+      const weeklyCount = allBookings.filter(b => b.stayMode === "weekly" || (b.periodSummary || "").includes("أسبوع")).length;
+      const monthlyCount = allBookings.filter(b => b.stayMode === "monthly" || (b.periodSummary || "").includes("شهر")).length;
+
+      const revenueSAR = confirmed.reduce((sum, b) => sum + (Number(b.totalSAR) || 0), 0);
+
+      document.getElementById("admStatUnitsTotal").textContent = appData.units.length;
+      document.getElementById("admStatUnitsBreakdown").textContent = `${b1Units} فرع 1 / ${b2Units} فرع 2`;
+      document.getElementById("admStatUnitsAvail").textContent = availUnits;
+      document.getElementById("admStatBookingsCount").textContent = allBookings.length;
+      document.getElementById("admStatRevenueTotal").textContent = formatMoneyFromSAR(revenueSAR);
+      document.getElementById("admStatStatusBreakdown").textContent = `${confirmed.length} | ${pending.length} | ${cancelled.length}`;
+      document.getElementById("admStatDailyCount").textContent = dailyCount;
+      document.getElementById("admStatWeeklyCount").textContent = weeklyCount;
+      document.getElementById("admStatMonthlyCount").textContent = monthlyCount;
+    }
+
     function renderAdminDashboard() {
-      document.getElementById("admTotalUnits").textContent = appData.units.length;
-      const activeBookings = appData.bookings.filter(b => b.status === "مؤكد");
-      document.getElementById("admActiveBookings").textContent = activeBookings.length;
-      const revenueSAR = activeBookings.reduce((sum, b) => sum + (Number(b.totalSAR) || 0), 0);
-      document.getElementById("admTotalRevenue").textContent = formatMoneyFromSAR(revenueSAR);
+      renderAdminStatistics();
+      syncAdminNewBookingControls();
+      syncCheckInOutAdminInputs();
 
       const wInp = document.getElementById("weeklyNightsFactorInput");
       const mInp = document.getElementById("monthlyNightsFactorInput");
       if (wInp) wInp.value = appData.stayPricing?.weeklyNights ?? 6;
       if (mInp) mInp.value = appData.stayPricing?.monthlyNights ?? 24;
 
+      renderFurnishedBanner();
+      renderAdminPhonesTable();
       syncRoomTypeSelects();
       renderCurrencyControls();
       renderAdminUnitsTable();
@@ -2773,7 +3861,13 @@
             <td>${u.branch}</td>
             <td><strong>${u.number}</strong></td>
             <td>
-              <select class="select" style="width:210px; padding:6px 10px;" id="type-${u.id}" onchange="previewRowLayoutIcon('${u.id}')">
+              <img src="${u.image}" alt="وحدة ${u.number}" id="rowImgThumb-${u.id}" style="width:54px; height:38px; object-fit:cover; border-radius:6px; border:1px solid var(--border); display:block;" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
+            </td>
+            <td>
+              <input type="url" class="input" style="width:190px; padding:6px 10px;" id="img-${u.id}" value="${u.image || ""}" placeholder="https://..." oninput="previewRowRoomImage('${u.id}')" />
+            </td>
+            <td>
+              <select class="select" style="width:195px; padding:6px 10px;" id="type-${u.id}" onchange="previewRowLayoutIcon('${u.id}')">
                 ${typeOptions}
               </select>
             </td>
@@ -2781,10 +3875,10 @@
               <span class="badge badge-gold" id="rowIcon-${u.id}" style="font-size:1rem;">${currentIcon}</span>
             </td>
             <td>
-              <input type="number" class="input" style="width:115px; padding:6px 10px;" id="price-${u.id}" value="${convertFromSAR(u.price)}" min="1" step="0.01" />
+              <input type="number" class="input" style="width:105px; padding:6px 10px;" id="price-${u.id}" value="${convertFromSAR(u.price)}" min="1" step="0.01" />
             </td>
             <td>
-              <select class="select" style="width:130px; padding:6px 10px;" id="status-${u.id}">
+              <select class="select" style="width:120px; padding:6px 10px;" id="status-${u.id}">
                 <option value="available" ${u.status === "available" ? "selected" : ""}>متاحة</option>
                 <option value="booked" ${u.status === "booked" ? "selected" : ""}>محجوزة</option>
                 <option value="maintenance" ${u.status === "maintenance" ? "selected" : ""}>صيانة</option>
@@ -2799,6 +3893,14 @@
       }).join("");
     }
 
+    function previewRowRoomImage(unitId) {
+      const urlVal = document.getElementById(`img-${unitId}`)?.value.trim();
+      const thumb = document.getElementById(`rowImgThumb-${unitId}`);
+      if (thumb && urlVal) {
+        thumb.src = urlVal;
+      }
+    }
+
     function previewRowLayoutIcon(unitId) {
       const chosenType = document.getElementById(`type-${unitId}`)?.value;
       const badgeEl = document.getElementById(`rowIcon-${unitId}`);
@@ -2810,18 +3912,20 @@
     function updateUnitFromAdmin(unitId) {
       const unit = appData.units.find(u => u.id === unitId);
       if (!unit) return;
+      const newImage = document.getElementById(`img-${unitId}`)?.value.trim();
       const newType = document.getElementById(`type-${unitId}`).value;
       const inputVal = Number(document.getElementById(`price-${unitId}`).value);
       const newStatus = document.getElementById(`status-${unitId}`).value;
       if (!inputVal || inputVal <= 0) return showToast("أدخل سعراً صحيحاً للوحدة");
 
+      if (newImage) unit.image = newImage;
       unit.type = newType;
       unit.price = convertToSAR(inputVal);
       unit.status = newStatus;
       saveData(appData);
       refreshAllViews();
       renderAdminDashboard();
-      showToast(`تم تحديث الوحدة ${unit.number} وأيقونتها (${getLayoutInfo(newType).icon}) تلقائياً`);
+      showToast(`تم تحديث صورة وبيانات الوحدة ${unit.number} بنجاح`);
     }
 
     function deleteUnitFromAdmin(unitId) {
@@ -2862,30 +3966,55 @@
 
     function renderAdminBookingsTable() {
       const tbody = document.getElementById("adminBookingsTbody");
-      if (!appData.bookings.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--text-muted);">لا توجد حجوزات مسجلة حتى الآن.</td></tr>`;
+      if (!tbody) return;
+
+      const hotelFilter = document.getElementById("admBookingFilterHotel")?.value || "all";
+      const statusFilter = document.getElementById("admBookingFilterStatus")?.value || "all";
+      const q = (document.getElementById("admBookingSearch")?.value || "").trim().toLowerCase();
+
+      const filtered = appData.bookings.filter(b => {
+        if (hotelFilter !== "all" && b.branch !== hotelFilter) return false;
+        if (statusFilter !== "all" && b.status !== statusFilter) return false;
+        if (q) {
+          const hay = `${b.id} ${b.guestName} ${b.guestPhone} ${b.unitNumber} ${b.branch}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-muted);">لا توجد حجوزات مطابقة.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = appData.bookings.map(b => `
-        <tr>
-          <td><strong>${b.id}</strong></td>
-          <td>${b.guestName}</td>
-          <td>${b.guestPhone}</td>
-          <td>${b.branch} • ${b.unitNumber}</td>
-          <td>${b.periodSummary || `${b.nights} ليلة`} (${b.checkIn} ← ${b.checkOut})</td>
-          <td>${b.paymentMethod}</td>
-          <td><strong>${formatMoneyFromSAR(b.totalSAR)}</strong></td>
-          <td><span class="badge ${b.status === "مؤكد" ? "badge-available" : "badge-booked"}">${b.status}</span></td>
-          <td>
-            ${
-              b.status === "مؤكد"
-                ? `<button class="btn btn-danger btn-sm" onclick="cancelBookingById('${b.id}')">إلغاء الحجز</button>`
-                : `—`
-            }
-          </td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = filtered.map(b => {
+        const tel = sanitizePhoneForTel(b.guestPhone);
+        const wa = sanitizePhoneForWa(b.guestPhone);
+        const earlyTag = b.earlyCheckIn ? ` • دخول مبكر (+${formatMoneyFromSAR(b.earlyCheckInFeeSAR || 0)})` : "";
+        return `
+          <tr>
+            <td><strong>${b.id}</strong></td>
+            <td>${b.guestName}</td>
+            <td>
+              <div>${b.guestPhone}</div>
+              <div style="display:flex; gap:4px; margin-top:4px;">
+                ${tel ? `<a href="tel:${tel}" class="btn btn-info btn-sm" style="padding:3px 7px; font-size:0.72rem;">📞</a>` : ""}
+                ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="padding:3px 7px; font-size:0.72rem;">💬</a>` : ""}
+              </div>
+            </td>
+            <td>${b.branch} • <strong>${b.unitNumber}</strong></td>
+            <td>${b.periodSummary || `${b.nights} ليلة`}${earlyTag}<br/><small style="color:var(--text-muted);">${b.checkIn} (${b.checkInTime || "14:00"}) ← ${b.checkOut} (${b.checkOutTime || "12:00"})</small></td>
+            <td><strong>${formatBookingTotalDisplay(b)}</strong></td>
+            <td>${getBookingStatusBadge(b.status)}</td>
+            <td style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${b.status !== "مؤكد" ? `<button class="btn btn-success btn-sm" onclick="setBookingStatusFromAdmin('${b.id}', 'مؤكد')">تأكيد</button>` : ""}
+              ${b.status !== "معلق" ? `<button class="btn btn-ghost btn-sm" onclick="setBookingStatusFromAdmin('${b.id}', 'معلق')">تعليق</button>` : ""}
+              ${b.status !== "ملغي" ? `<button class="btn btn-danger btn-sm" onclick="setBookingStatusFromAdmin('${b.id}', 'ملغي')">إلغاء</button>` : ""}
+              <button class="btn btn-danger btn-sm" onclick="deleteBookingFromAdmin('${b.id}')">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function handleAddPromo(e) {
@@ -3041,12 +4170,15 @@
     }
 
     function refreshAllViews() {
+      renderFurnishedBanner();
       syncRoomTypeSelects();
       renderPublicStats();
       renderHotelBanners();
       renderServices();
       renderHotelUnits("درة الحفر 1");
       renderHotelUnits("درة الحفر 2");
+      applyDynamicHotelVisibility();
+      renderPublicPhones();
       renderMarquee();
       if (document.getElementById("adminView").classList.contains("active")) {
         renderAdminDashboard();
