@@ -1386,15 +1386,18 @@
     </div>
   </main>
 
-  <!-- ADMIN DASHBOARD VIEW (Auto-locked on exit/blur) -->
+  <!-- ADMIN DASHBOARD VIEW (Auto-locked on exit/blur + Firebase Auth) -->
   <section class="admin-panel" id="adminView">
     <div class="container">
       <div class="admin-header">
         <div>
-          <span class="pill" style="margin-bottom:8px;">🔐 لوحة تحكم درة الحفر للشقق المخدومة • قفل أوتوماتيكي عند الخروج</span>
+          <span class="pill" style="margin-bottom:8px;">🔐 لوحة تحكم درة الحفر للشقق المخدومة • Firebase Auth</span>
           <h2 style="font-size:1.5rem; font-weight:900;">إدارة درة الحفر للشقق المخدومة</h2>
           <p style="color:var(--text-muted); font-size:0.88rem;" id="liveAuditStatusLine">
-            مراجعة لحظية أوتوماتيكية نشطة • ملاحظة: التخزين محلي في هذا المتصفح (لا يُنشر تلقائياً لأجهزة مستخدمين آخرين دون قاعدة بيانات مشتركة).
+            مراجعة لحظية أوتوماتيكية نشطة • مزامنة Firebase Realtime Database مع نسخة محلية احتياطية.
+          </p>
+          <p style="color:var(--gold-light); font-size:0.82rem; margin-top:4px;" id="adminAuthSessionBadge">
+            حالة الجلسة: غير مصادق
           </p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1965,9 +1968,9 @@
       <!-- Tab 7 -->
       <div class="admin-tab-content" id="tabPaymentsServices">
         <div class="admin-card">
-          <h3>🔐 تغيير كلمة مرور لوحة التحكم</h3>
+          <h3>🔐 تغيير كلمة المرور الاحتياطية للوحة التحكم</h3>
           <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">
-            تُحفظ كلمة المرور المحدّثة فوراً وتُستخدم في كل مرة تُفتح فيها لوحة التحكم بعد القفل الأوتوماتيكي.
+            تُستخدم عند العمل في الوضع المحلي بدون Firebase Auth، بينما يعتمد الربط السحابي على حساب البريد الإلكتروني في Firebase Authentication.
           </p>
           <form onsubmit="handleChangeAdminPassword(event)" class="form-grid-3">
             <div class="field-group" style="margin:0;">
@@ -2180,20 +2183,24 @@
     </div>
   </div>
 
-  <!-- Admin Login Modal -->
+  <!-- Admin Login Modal (Firebase Authentication + Local Fallback) -->
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal" style="max-width:440px;">
       <div class="modal-header">
-        <h3>دخول لوحة تحكم درة الحفر للشقق المخدومة</h3>
+        <h3>تسجيل دخول لوحة التحكم</h3>
         <button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button>
       </div>
       <div class="modal-body">
         <form onsubmit="verifyAdminLogin(event)">
+          <div class="field-group" id="adminEmailGroup">
+            <label for="adminEmailInput">البريد الإلكتروني (Firebase Auth)</label>
+            <input type="email" id="adminEmailInput" class="input" placeholder="admin@durralhafar.com" autocomplete="username" />
+          </div>
           <div class="field-group">
             <label for="adminPasswordInput">كلمة المرور</label>
-            <input type="password" id="adminPasswordInput" class="input" placeholder="أدخل كلمة المرور" required />
+            <input type="password" id="adminPasswordInput" class="input" placeholder="أدخل كلمة المرور" autocomplete="current-password" required />
           </div>
-          <button type="submit" class="btn btn-gold" style="width:100%;">دخول إلى لوحة التحكم</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;" id="adminLoginSubmitBtn">دخول إلى لوحة التحكم</button>
         </form>
       </div>
     </div>
@@ -2207,10 +2214,31 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "durrat_al_hafar_serviced_v20_manual_nights_data";
+    const STORAGE_KEY = "durrat_al_hafar_serviced_v22_firebase_auth_data";
     const DEFAULT_ADMIN_PASS = "abdou";
     const BRAND_NAME = "درة الحفر للشقق المخدومة";
     const TARGET_HOTELS = ["درة الحفر 1", "درة الحفر 2"];
+
+    const FIREBASE_CONFIG = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const FIREBASE_STATE_PATH = "durrat_al_hafar/state";
+
+    function isFirebaseConfigured() {
+      return Boolean(
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith("YOUR_") &&
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes("YOUR_PROJECT")
+      );
+    }
 
     function getTodayISO() {
       const now = new Date();
@@ -2446,8 +2474,18 @@
     }
 
     function normalizeCurrencyData(parsed) {
+      if (!parsed || typeof parsed !== "object") return createInitialData();
       parsed.brandName = BRAND_NAME;
       if (!parsed.adminPassword) parsed.adminPassword = DEFAULT_ADMIN_PASS;
+      if (!Array.isArray(parsed.units)) parsed.units = [];
+      if (!Array.isArray(parsed.bookings)) parsed.bookings = [];
+      if (!Array.isArray(parsed.promoCodes)) parsed.promoCodes = [];
+      if (!Array.isArray(parsed.paymentMethods)) parsed.paymentMethods = ["الدفع عند الوصول"];
+      if (!Array.isArray(parsed.services)) parsed.services = [];
+      if (!Array.isArray(parsed.branches)) parsed.branches = createInitialData().branches;
+      if (!parsed.roomLayouts || typeof parsed.roomLayouts !== "object") {
+        parsed.roomLayouts = createInitialData().roomLayouts;
+      }
       parsed.currency = {
         baseCurrency: "SAR",
         code: "SAR",
@@ -2472,6 +2510,32 @@
       if (!Array.isArray(parsed.nazeelIntegration.logs)) {
         parsed.nazeelIntegration.logs = [];
       }
+      if (typeof parsed.showLocationQr !== "boolean") {
+        parsed.showLocationQr = true;
+      }
+      if (!parsed.activeHotelFilter) parsed.activeHotelFilter = "all";
+      if (!parsed.lastSyncAt) parsed.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
+      if (!parsed.checkInOutSettings) {
+        parsed.checkInOutSettings = {
+          checkInTime: "14:00",
+          checkOutTime: "12:00",
+          earlyCheckInEnabled: true,
+          earlyCheckInFeeSAR: 75
+        };
+      }
+      if (!parsed.stayPricing) parsed.stayPricing = { weeklyNights: 6, monthlyNights: 24 };
+      if (!parsed.furnishedBanner) {
+        parsed.furnishedBanner = {
+          enabled: true,
+          phrase: `${BRAND_NAME} — تأجير أسبوعي وشهري وسنوى للاستفسار الاتصال على الرقم`,
+          phone: "0500000000"
+        };
+      }
+      if (!Array.isArray(parsed.contactPhones)) {
+        parsed.contactPhones = [
+          { id: "PH-1", label: "خدمة العملاء والاستفسارات العامة", phone: "0500000000", branch: "خدمة العملاء" }
+        ];
+      }
       return parsed;
     }
 
@@ -2480,49 +2544,27 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) {
           const fresh = createInitialData();
-          saveData(fresh, { skipAutoSync: true });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
           return fresh;
         }
-        const parsed = JSON.parse(raw);
-        normalizeCurrencyData(parsed);
-        if (typeof parsed.showLocationQr !== "boolean") {
-          parsed.showLocationQr = true;
-        }
-        if (!parsed.activeHotelFilter) parsed.activeHotelFilter = "all";
-        if (!parsed.lastSyncAt) parsed.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
-        if (!parsed.checkInOutSettings) {
-          parsed.checkInOutSettings = {
-            checkInTime: "14:00",
-            checkOutTime: "12:00",
-            earlyCheckInEnabled: true,
-            earlyCheckInFeeSAR: 75
-          };
-        }
-        if (!parsed.stayPricing) parsed.stayPricing = { weeklyNights: 6, monthlyNights: 24 };
-        if (!parsed.furnishedBanner) {
-          parsed.furnishedBanner = {
-            enabled: true,
-            phrase: `${BRAND_NAME} — تأجير أسبوعي وشهري وسنوى للاستفسار الاتصال على الرقم`,
-            phone: "0500000000"
-          };
-        }
-        if (!Array.isArray(parsed.contactPhones)) {
-          parsed.contactPhones = [
-            { id: "PH-1", label: "خدمة العملاء والاستفسارات العامة", phone: "0500000000", branch: "خدمة العملاء" }
-          ];
-        }
-        return parsed;
+        return normalizeCurrencyData(JSON.parse(raw));
       } catch (e) {
         const fresh = createInitialData();
-        saveData(fresh, { skipAutoSync: true });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
         return fresh;
       }
     }
 
     function saveData(data, opts = {}) {
-      normalizeCurrencyData(data);
-      data.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      const normalized = normalizeCurrencyData(data);
+      normalized.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
+      window.appData = normalized;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+
+      if (typeof window.syncStateToCloud === "function") {
+        window.syncStateToCloud(normalized).catch(() => {});
+      }
+
       if (!opts.skipAutoSync) {
         autoIntegrateAndRefresh(opts.silentToast !== false);
       }
@@ -2859,9 +2901,13 @@
       appData.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 
+      const syncModeText = isFirebaseConfigured()
+        ? "Firebase Realtime Database + Auth متصل"
+        : "وضع محلي (أدخل بيانات Firebase لتفعيل Auth والمزامنة السحابية)";
+
       const lineEl = document.getElementById("liveAuditStatusLine");
       if (lineEl) {
-        lineEl.textContent = `مراجعة لحظية أوتوماتيكية (${appData.lastSyncAt}) • ${appData.units.length} وحدة • التخزين محلي في هذا المتصفح فقط.`;
+        lineEl.textContent = `مراجعة لحظية (${appData.lastSyncAt}) • ${appData.units.length} وحدة • ${syncModeText}.`;
       }
 
       if (notifyUser) {
@@ -2890,6 +2936,7 @@
 
     let appData = loadData();
     let adminUnlockedInSession = false;
+    let currentFirebaseUser = null;
     let activeBookingDiscountPercent = 0;
     let appliedPromoCode = "";
     let durraTapCount = 0;
@@ -3771,6 +3818,72 @@
       document.getElementById("sumTotal").textContent = formatSAR(calc.totalSAR);
     }
 
+    function buildBookingRecord(unit, bookingDetails) {
+      const bookingId = "DH-" + (1000 + (appData.bookings?.length || 0) + 1);
+      return {
+        id: bookingId,
+        source: bookingDetails.source,
+        unitId: unit.id,
+        branch: unit.branch,
+        unitNumber: unit.number,
+        unitType: unit.type,
+        guestName: bookingDetails.guestName,
+        guestPhone: bookingDetails.guestPhone,
+        checkIn: bookingDetails.checkIn,
+        checkOut: bookingDetails.checkOut,
+        checkInTime: bookingDetails.calc.checkInTime,
+        checkOutTime: bookingDetails.calc.checkOutTime,
+        earlyCheckIn: bookingDetails.calc.earlyCheckIn,
+        earlyCheckInFeeSAR: bookingDetails.calc.earlyCheckInFeeSAR,
+        nights: bookingDetails.calc.nights,
+        stayMode: bookingDetails.calc.stayMode,
+        periodSummary: `${bookingDetails.calc.modeLabel} • ${bookingDetails.calc.durationText}`,
+        paymentMethod: bookingDetails.paymentMethod,
+        paymentCurrencyCode: "SAR",
+        paymentCurrencySymbol: "ر.س",
+        paymentCurrencyName: "الريال السعودي",
+        rateFromSARUsed: 1,
+        totalInPaymentCurrency: bookingDetails.calc.totalSAR,
+        promoCode: bookingDetails.promoCode || "لا يوجد",
+        discountAmountSAR: bookingDetails.calc.discountAmountSAR,
+        totalSAR: bookingDetails.calc.totalSAR,
+        status: bookingDetails.status,
+        createdAt: new Date().toLocaleString("ar-SA")
+      };
+    }
+
+    async function commitBookingWithConcurrencyGuard(unitId, builderFn) {
+      if (typeof window.bookUnitTransaction === "function") {
+        const result = await window.bookUnitTransaction(unitId, (currentCloudState) => {
+          const base = normalizeCurrencyData(currentCloudState || loadData());
+          const targetUnit = base.units.find(u => u.id === unitId);
+          if (!targetUnit || !isUnitAvailableForBooking(targetUnit, base)) {
+            return { abort: true, state: base };
+          }
+          appData = base;
+          const record = builderFn(targetUnit, base);
+          targetUnit.status = record.status === "ملغي" ? "available" : "booked";
+          base.bookings.unshift(record);
+          return { abort: false, state: base, record, unit: targetUnit };
+        });
+        if (!result.ok) {
+          return { ok: false, reason: result.reason || "unavailable" };
+        }
+        return { ok: true, booking: result.record, unit: result.unit };
+      }
+
+      appData = loadData();
+      const targetUnit = appData.units.find(u => u.id === unitId);
+      if (!targetUnit || !isUnitAvailableForBooking(targetUnit)) {
+        return { ok: false, reason: "unavailable" };
+      }
+      const record = builderFn(targetUnit, appData);
+      targetUnit.status = record.status === "ملغي" ? "available" : "booked";
+      appData.bookings.unshift(record);
+      saveData(appData, { silentToast: true });
+      return { ok: true, booking: record, unit: targetUnit };
+    }
+
     async function submitBooking(e) {
       e.preventDefault();
       appData = loadData();
@@ -3795,45 +3908,31 @@
       }
 
       const calc = computeStayCalculation(unit, null, 1, manualNights);
-      const bookingId = "DH-" + (1000 + appData.bookings.length + 1);
-      const newBooking = {
-        id: bookingId,
-        source: "حجز عميل مباشر (نزيل)",
-        unitId: unit.id,
-        branch: unit.branch,
-        unitNumber: unit.number,
-        unitType: unit.type,
-        guestName,
-        guestPhone,
-        checkIn,
-        checkOut,
-        checkInTime: calc.checkInTime,
-        checkOutTime: calc.checkOutTime,
-        earlyCheckIn: calc.earlyCheckIn,
-        earlyCheckInFeeSAR: calc.earlyCheckInFeeSAR,
-        nights: calc.nights,
-        stayMode: calc.stayMode,
-        periodSummary: `${calc.modeLabel} • ${calc.durationText}`,
-        paymentMethod,
-        paymentCurrencyCode: "SAR",
-        paymentCurrencySymbol: "ر.س",
-        paymentCurrencyName: "الريال السعودي",
-        rateFromSARUsed: 1,
-        totalInPaymentCurrency: calc.totalSAR,
-        promoCode: appliedPromoCode || "لا يوجد",
-        discountAmountSAR: calc.discountAmountSAR,
-        totalSAR: calc.totalSAR,
-        status: "مؤكد",
-        createdAt: new Date().toLocaleString("ar-SA")
-      };
+      const committed = await commitBookingWithConcurrencyGuard(unitId, (targetUnit) =>
+        buildBookingRecord(targetUnit, {
+          source: "حجز عميل مباشر (نزيل)",
+          guestName,
+          guestPhone,
+          checkIn,
+          checkOut,
+          calc,
+          paymentMethod,
+          promoCode: appliedPromoCode,
+          status: "مؤكد"
+        })
+      );
 
-      unit.status = "booked";
-      appData.bookings.unshift(newBooking);
-      await pushBookingToNazeel(newBooking, unit);
+      if (!committed.ok) {
+        closeModal("bookingModal");
+        refreshAllViews();
+        return showToast("عذراً، تم حجز هذه الوحدة للتو بواسطة مستخدم آخر. يرجى اختيار وحدة متاحة أخرى.");
+      }
+
+      await pushBookingToNazeel(committed.booking, committed.unit);
       saveData(appData, { silentToast: true });
 
       closeModal("bookingModal");
-      showToast(`تم تأكيد حجزك (${calc.nights} ليلة • ${formatSAR(calc.totalSAR)}) وتحديث حالة الوحدة في نزيل! رقم الحجز: ${bookingId}`);
+      showToast(`تم تأكيد حجزك (${calc.nights} ليلة • ${formatSAR(calc.totalSAR)}) وتحديث حالة الوحدة في نزيل! رقم الحجز: ${committed.booking.id}`);
     }
 
     function formatBookingTotalDisplay(b) {
@@ -3915,48 +4014,29 @@
       const qty = stayMode === "monthly" ? Math.max(1, Math.round(nights / 30)) : stayMode === "weekly" ? Math.max(1, Math.round(nights / 7)) : nights;
       const calc = computeStayCalculation(unit, stayMode, qty, nights);
 
-      const bookingId = "DH-" + (1000 + appData.bookings.length + 1);
-      const newBooking = {
-        id: bookingId,
-        source: "لوحة التحكم (نزيل)",
-        unitId: unit.id,
-        branch: unit.branch,
-        unitNumber: unit.number,
-        unitType: unit.type,
-        guestName,
-        guestPhone,
-        checkIn,
-        checkOut,
-        checkInTime: calc.checkInTime,
-        checkOutTime: calc.checkOutTime,
-        earlyCheckIn: false,
-        earlyCheckInFeeSAR: 0,
-        nights,
-        stayMode,
-        periodSummary: `${calc.modeLabel} • ${calc.durationText}`,
-        paymentMethod: "إدارة الحجز",
-        paymentCurrencyCode: "SAR",
-        paymentCurrencySymbol: "ر.س",
-        paymentCurrencyName: "الريال السعودي",
-        rateFromSARUsed: 1,
-        totalInPaymentCurrency: calc.totalSAR,
-        promoCode: "لا يوجد",
-        discountAmountSAR: 0,
-        totalSAR: calc.totalSAR,
-        status,
-        createdAt: new Date().toLocaleString("ar-SA")
-      };
+      const committed = await commitBookingWithConcurrencyGuard(unitId, (targetUnit) =>
+        buildBookingRecord(targetUnit, {
+          source: "لوحة التحكم (نزيل)",
+          guestName,
+          guestPhone,
+          checkIn,
+          checkOut,
+          calc,
+          paymentMethod: "إدارة الحجز",
+          promoCode: "لا يوجد",
+          status
+        })
+      );
 
-      appData.bookings.unshift(newBooking);
-      if (status === "مؤكد" || status === "معلق") {
-        unit.status = "booked";
+      if (!committed.ok) {
+        return showToast("عذراً، تم حجز هذه الوحدة للتو.");
       }
 
-      await pushBookingToNazeel(newBooking, unit);
+      await pushBookingToNazeel(committed.booking, committed.unit);
       saveData(appData, { silentToast: true });
       e.target.reset();
       document.getElementById("admNewBookingNights").value = 1;
-      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName} (${nights} ليلة)`);
+      showToast(`تم تسجيل الحجز ${committed.booking.id} للعميل ${guestName} (${nights} ليلة)`);
     }
 
     function lookupBookingFromBox(silentIfEmpty = false) {
@@ -4103,16 +4183,65 @@
       saveData(appData, { silentToast: true });
     }
 
+    function updateAuthSessionBadge() {
+      const badge = document.getElementById("adminAuthSessionBadge");
+      if (!badge) return;
+      if (isFirebaseConfigured()) {
+        badge.textContent = currentFirebaseUser
+          ? `حالة الجلسة: مصادق عبر Firebase (${currentFirebaseUser.email || "حساب إداري"})`
+          : "حالة الجلسة: غير مصادق في Firebase";
+      } else {
+        badge.textContent = adminUnlockedInSession
+          ? "حالة الجلسة: وضع محلي مفعّل (أدخل بيانات Firebase لتفعيل Firebase Auth)"
+          : "حالة الجلسة: مقفلة";
+      }
+    }
+
     function openAdminLogin(e) {
       if (e) e.preventDefault();
+      if (isFirebaseConfigured() && currentFirebaseUser) {
+        adminUnlockedInSession = true;
+        showAdminPanel();
+        return;
+      }
+      const emailGroup = document.getElementById("adminEmailGroup");
+      const emailInp = document.getElementById("adminEmailInput");
+      if (emailGroup) {
+        emailGroup.style.display = isFirebaseConfigured() ? "block" : "none";
+      }
+      if (emailInp) {
+        emailInp.required = isFirebaseConfigured();
+      }
       document.getElementById("adminPasswordInput").value = "";
       openModal("adminLoginModal");
     }
 
-    function verifyAdminLogin(e) {
+    async function verifyAdminLogin(e) {
       e.preventDefault();
       appData = loadData();
       const pass = document.getElementById("adminPasswordInput").value;
+      const submitBtn = document.getElementById("adminLoginSubmitBtn");
+
+      if (isFirebaseConfigured() && typeof window.signInAdminWithFirebase === "function") {
+        const email = document.getElementById("adminEmailInput")?.value.trim() || "";
+        if (!email) {
+          return showToast("يرجى إدخال البريد الإلكتروني الخاص بحساب الإدارة");
+        }
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          await window.signInAdminWithFirebase(email, pass);
+          adminUnlockedInSession = true;
+          closeModal("adminLoginModal");
+          showAdminPanel();
+          showToast(`تم تسجيل الدخول بنجاح (${email})`);
+        } catch (err) {
+          showToast("تعذر تسجيل الدخول عبر Firebase Auth: تحقق من البريد الإلكتروني وكلمة المرور");
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
       const expected = appData.adminPassword || DEFAULT_ADMIN_PASS;
       if (pass === expected) {
         adminUnlockedInSession = true;
@@ -4132,14 +4261,19 @@
         document.getElementById("publicView").style.display = "block";
         refreshAllViews();
       }
+      updateAuthSessionBadge();
     }
 
     function showAdminPanel() {
+      if (isFirebaseConfigured() && !currentFirebaseUser) {
+        return openAdminLogin();
+      }
       if (!adminUnlockedInSession) {
         return openAdminLogin();
       }
       appData = loadData();
       runLiveAuditCheck(false);
+      updateAuthSessionBadge();
       document.getElementById("publicView").style.display = "none";
       document.getElementById("adminView").classList.add("active");
       renderAdminDashboard();
@@ -4157,7 +4291,12 @@
       }
     }
 
-    function logoutAdmin() {
+    async function logoutAdmin() {
+      if (isFirebaseConfigured() && typeof window.signOutAdminFromFirebase === "function") {
+        try {
+          await window.signOutAdminFromFirebase();
+        } catch (err) {}
+      }
       lockAdminPanelSilently();
       showToast("تم قفل لوحة التحكم وتسجيل الخروج أوتوماتيكياً");
     }
@@ -4183,7 +4322,7 @@
       appData.adminPassword = next;
       saveData(appData, { silentToast: true });
       e.target.reset();
-      showToast("تم تغيير كلمة مرور لوحة التحكم بنجاح");
+      showToast("تم تغيير كلمة المرور الاحتياطية بنجاح");
     }
 
     function resetSystemToDefault() {
@@ -4372,6 +4511,7 @@
     }
 
     function renderAdminDashboard() {
+      updateAuthSessionBadge();
       renderAdminStatistics();
       syncAdminNewBookingControls();
       syncCheckInOutAdminInputs();
@@ -4787,6 +4927,29 @@
       renderMarquee();
     }
 
+    window.applyRemoteCloudState = function applyRemoteCloudState(cloudState) {
+      if (!cloudState || typeof cloudState !== "object") return;
+      const normalized = normalizeCurrencyData(cloudState);
+      window.appData = normalized;
+      appData = normalized;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      runLiveAuditCheck(false);
+      refreshAllViews();
+      lookupBookingFromBox(true);
+      if (document.getElementById("adminView")?.classList.contains("active")) {
+        renderAdminDashboard();
+      }
+    };
+
+    window.handleFirebaseAuthStateChanged = function handleFirebaseAuthStateChanged(user) {
+      currentFirebaseUser = user || null;
+      if (!currentFirebaseUser && isFirebaseConfigured()) {
+        lockAdminPanelSilently();
+      } else {
+        updateAuthSessionBadge();
+      }
+    };
+
     document.addEventListener("visibilitychange", () => {
       if (document.hidden && adminUnlockedInSession) {
         lockAdminPanelSilently();
@@ -4825,8 +4988,88 @@
 
     runLiveAuditCheck(false);
     refreshAllViews();
+    updateAuthSessionBadge();
     if (window.location.hash === "#admin") {
       openAdminLogin();
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      set,
+      get,
+      onValue,
+      runTransaction
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    if (!isFirebaseConfigured()) {
+      console.info("Firebase Auth & RTDB: استخدم الوضع المحلي حتى إدخال بيانات FIREBASE_CONFIG.");
+    } else {
+      const fbApp = initializeApp(FIREBASE_CONFIG);
+      const auth = getAuth(fbApp);
+      const db = getDatabase(fbApp);
+      const stateRef = ref(db, FIREBASE_STATE_PATH);
+
+      onAuthStateChanged(auth, (user) => {
+        if (typeof window.handleFirebaseAuthStateChanged === "function") {
+          window.handleFirebaseAuthStateChanged(user);
+        }
+      });
+
+      window.signInAdminWithFirebase = async function signInAdminWithFirebase(email, password) {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        return cred.user;
+      };
+
+      window.signOutAdminFromFirebase = async function signOutAdminFromFirebase() {
+        await signOut(auth);
+      };
+
+      get(stateRef).then((snap) => {
+        if (!snap.exists() && auth.currentUser) {
+          const initial = normalizeCurrencyData(loadData());
+          set(stateRef, initial).catch(() => {});
+        }
+      }).catch(() => {});
+
+      onValue(stateRef, (snapshot) => {
+        if (!snapshot.exists()) return;
+        const remoteVal = snapshot.val();
+        if (typeof window.applyRemoteCloudState === "function") {
+          window.applyRemoteCloudState(remoteVal);
+        }
+      });
+
+      window.syncStateToCloud = async function syncStateToCloud(data) {
+        if (!auth.currentUser) return;
+        await set(stateRef, normalizeCurrencyData(data));
+      };
+
+      window.bookUnitTransaction = async function bookUnitTransaction(unitId, mutatorFn) {
+        if (!auth.currentUser) {
+          return { ok: false, reason: "auth_required" };
+        }
+        let outcome = { ok: false, reason: "transaction_failed" };
+        await runTransaction(stateRef, (currentData) => {
+          const res = mutatorFn(currentData);
+          if (res.abort) {
+            outcome = { ok: false, reason: "unavailable" };
+            return currentData;
+          }
+          outcome = { ok: true, record: res.record, unit: res.unit };
+          return normalizeCurrencyData(res.state);
+        });
+        return outcome;
+      };
     }
   </script>
 </body>
