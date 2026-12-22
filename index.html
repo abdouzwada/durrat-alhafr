@@ -85,4 +85,825 @@
       border-radius: 20px; padding: 24px;
     }
     .hero-card h3 { color: var(--gold-light); margin-bottom: 12px; font-size: 18px; }
-    .hero-card ul { list-style: none; dis
+    .hero-card ul { list-style: none; display: grid; gap: 10px; font-size: 14px; color: #EEF2F7; }
+
+    .booking-bar-wrap { margin-top: -48px; margin-bottom: 48px; position: relative; z-index: 20; }
+    .booking-bar {
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); padding: 18px;
+      display: grid; grid-template-columns: repeat(5, 1fr) auto; gap: 12px; align-items: end;
+    }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-family: inherit; font-size: 14px; background: #FCFBF9;
+    }
+
+    section { padding: 56px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+    .section-head h2 { font-size: clamp(24px, 3vw, 34px); color: var(--navy); }
+    .section-head p { color: var(--muted); max-width: 64ch; }
+
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .stat { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px; text-align: center; }
+    .stat strong { display: block; font-size: 30px; color: var(--navy); }
+    .stat span { color: var(--muted); font-size: 14px; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .chip {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--white); color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .chip.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+    .units-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .unit-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column;
+    }
+    .unit-img {
+      height: 148px; position: relative;
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      display: flex; align-items: end; padding: 14px; color: var(--white);
+    }
+    .unit-no { font-size: 28px; font-weight: 800; color: var(--gold-light); line-height: 1.1; }
+    .badge {
+      position: absolute; top: 12px; inset-inline-start: 12px;
+      background: rgba(11,25,44,0.85); color: var(--gold-light);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    }
+    .fav-btn {
+      position: absolute; top: 12px; inset-inline-end: 12px;
+      width: 32px; height: 32px; border-radius: 50%; border: none; cursor: pointer;
+      background: rgba(255,255,255,0.92); color: var(--navy); font-weight: 800;
+    }
+    .unit-body { padding: 16px; display: grid; gap: 10px; flex: 1; }
+    .unit-top { display: flex; justify-content: space-between; align-items: start; gap: 8px; }
+    .unit-price { font-weight: 800; color: var(--navy); font-size: 15px; white-space: nowrap; }
+    .unit-meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+    .unit-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+
+    .table-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--border); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: start; }
+    th { background: var(--navy); color: var(--gold-light); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h3 { color: var(--navy); margin-bottom: 8px; }
+    details { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 700; color: var(--navy); cursor: pointer; }
+    details p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(11,25,44,0.68);
+      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(760px, 100%); max-height: 92vh; overflow-y: auto;
+      background: var(--white); border-radius: 20px; padding: 24px; border: 1px solid var(--border);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .step { padding: 10px; border-radius: 10px; background: #F4F1EA; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+    .step.active { background: var(--navy); color: var(--gold-light); }
+    .pay-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .pay-option {
+      border: 1px solid var(--border); border-radius: 12px; padding: 12px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px;
+      background: var(--white); width: 100%; text-align: start; font-family: inherit;
+    }
+    .pay-option.selected { border-color: var(--navy); background: #F8F4EA; }
+    .summary-box { background: #FAF8F4; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin: 14px 0; }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
+    .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; color: var(--navy); border-top: 1px solid var(--border); padding-top: 10px; }
+    .qr-box {
+      display: inline-grid; place-items: center; width: 108px; height: 108px;
+      border: 2px dashed var(--gold); border-radius: 12px; font-weight: 800; color: var(--navy); font-size: 12px;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; inset-inline-end: 20px; z-index: 200;
+      background: var(--navy); color: var(--white); border-right: 4px solid var(--gold);
+      padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow);
+      transform: translateY(120px); opacity: 0; transition: .25s; font-size: 14px; font-weight: 700;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    footer { background: var(--navy); color: #DCE3EC; padding: 36px 0; margin-top: 48px; }
+    .footer-grid { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+    @media (max-width: 1100px) { .units-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 980px) { .hero-grid, .booking-bar, .stats, .units-grid, .grid-2, .grid-3, .pay-methods { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    @media print {
+      body > *:not(#bookingModal) { display: none !important; }
+      #bookingModal { position: static; background: none; display: block; padding: 0; }
+      #bookingModal .modal-head, #bookingModal .steps, #bookingModal #step1, #bookingModal #step2, .no-print { display: none !important; }
+      #bookingModal .modal { box-shadow: none; border: none; max-height: none; padding: 0; }
+    }
+  </style>
+</head>
+<body dir="rtl">
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <div class="brand-mark">د</div>
+        <div>
+          <strong data-i18n="brandName">درة الحفر للشقق المخدومة</strong>
+          <span data-i18n="brandSub">حفر الباطن • درة الحفر 2 ودرة الحفر 1</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#units" data-i18n="navUnits">الوحدات</a>
+        <a href="#packages" data-i18n="navPackages">الباقات</a>
+        <a href="#branches" data-i18n="navBranches">الفروع</a>
+        <a href="#reviews" data-i18n="navReviews">التقييمات</a>
+        <a href="#faq" data-i18n="navFaq">الأسئلة الشائعة</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="langBtn" type="button" aria-label="Switch language">EN</button>
+        <button class="btn btn-gold" type="button" data-action="book"><span data-i18n="bookNow">احجز الآن</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill" data-i18n="heroPill">إقامة فندقية مخدومة بمعايير راقية</span>
+        <h1 data-i18n="heroTitle">راحة متكاملة في قلب حفر الباطن بفرعي درة الحفر 2 ودرة الحفر 1</h1>
+        <p data-i18n="heroDesc">وحدات سكنية مفروشة بعناية للإقامة اليومية والأسبوعية والشهرية مع أرقام وحدات درة الحفر 2 (17 وحدة) ودرة الحفر 1 (30 وحدة)، حاسبة ليالي فورية، وبوابة دفع إلكتروني متكاملة.</p>
+        <div class="nav-actions">
+          <button class="btn btn-gold" type="button" data-action="book" data-i18n="heroCta">ابدأ الحجز والدفع الإلكتروني</button>
+          <a class="btn btn-outline" href="#units" data-i18n="exploreUnits">استعرض الوحدات</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3 data-i18n="highlightsTitle">مزايا الإقامة</h3>
+        <ul>
+          <li data-i18n="h1">• خصم 10% للإقامة الأسبوعية و20% للشهرية</li>
+          <li data-i18n="h2">• أكواد ترويجية فورية: HAFR10 و DURRA15</li>
+          <li data-i18n="h3">• إيصال رقمي QR قابل للطباعة أو الإرسال عبر واتساب</li>
+          <li data-i18n="h4">• استقبال على مدار الساعة في كلا الفرعين</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="container booking-bar-wrap">
+    <form class="booking-bar" id="quickBar">
+      <div class="field">
+        <label for="barBranch" data-i18n="lblBranch">الفرع</label>
+        <select id="barBranch">
+          <option value="all" data-i18n="optAllBranches">جميع الفروع (47)</option>
+          <option value="branch2" data-i18n="optBranch2">درة الحفر 2 (17)</option>
+          <option value="branch1" data-i18n="optBranch1">درة الحفر 1 (30)</option>
+        </select>
+      </div>
+      <div class="field"><label for="barCheckin" data-i18n="lblCheckin">تاريخ الوصول</label><input type="date" id="barCheckin" /></div>
+      <div class="field"><label for="barCheckout" data-i18n="lblCheckout">تاريخ المغادرة</label><input type="date" id="barCheckout" /></div>
+      <div class="field"><label for="barGuests" data-i18n="lblGuests">النزلاء</label><select id="barGuests"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option></select></div>
+      <div class="field"><label for="barPromo" data-i18n="lblPromo">كود الخصم</label><input type="text" id="barPromo" placeholder="HAFR10 / DURRA15" /></div>
+      <button class="btn btn-dark" type="submit" data-i18n="searchBook">بحث وحجز</button>
+    </form>
+  </div>
+
+  <section>
+    <div class="container stats">
+      <div class="stat"><strong data-count="47">47</strong><span data-i18n="stUnits">إجمالي الوحدات (2 + 1)</span></div>
+      <div class="stat"><strong data-count="96">96</strong><span data-i18n="stRating">نسبة رضا النزلاء %</span></div>
+      <div class="stat"><strong data-count="24">24</strong><span data-i18n="stService">خدمة استقبال يومية (ساعة)</span></div>
+      <div class="stat"><strong data-count="20">20</strong><span data-i18n="stDiscount">أقصى خصم للإقامة الشهرية %</span></div>
+    </div>
+  </section>
+
+  <section id="units">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 data-i18n="unitsTitle">الوحدات السكنية وأرقام الشقق</h2>
+          <p data-i18n="unitsSub">درة الحفر 2 (101–106، 201–204، 301–304، 401–403) ودرة الحفر 1 (101–108، 201–208، 301–308، 401–406) مع فلاتر الفرع والدور.</p>
+        </div>
+        <button class="btn btn-soft" type="button" id="favFilterBtn">
+          <span data-i18n="favoritesOnly">المفضلة</span> (<span id="favCount">0</span>)
+        </button>
+      </div>
+      <div class="filters" id="filterChips">
+        <button class="chip active" type="button" data-filter="all" data-i18n="fAll">الكل (47)</button>
+        <button class="chip" type="button" data-filter="branch2" data-i18n="fBranch2">درة الحفر 2 (17)</button>
+        <button class="chip" type="button" data-filter="branch1" data-i18n="fBranch1">درة الحفر 1 (30)</button>
+        <button class="chip" type="button" data-filter="floor1" data-i18n="fFloor1">الدور 1</button>
+        <button class="chip" type="button" data-filter="floor2" data-i18n="fFloor2">الدور 2</button>
+        <button class="chip" type="button" data-filter="floor3" data-i18n="fFloor3">الدور 3</button>
+        <button class="chip" type="button" data-filter="floor4" data-i18n="fFloor4">الدور 4</button>
+      </div>
+      <div class="units-grid" id="unitsGrid"></div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="container">
+      <div class="section-head"><div><h2 data-i18n="pkgTitle">مقارنة باقات الإقامة</h2><p data-i18n="pkgSub">تُطبق الخصومات تلقائياً في حاسبة الحجز قبل إضافة ضريبة القيمة المضافة 15%.</p></div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th data-i18n="thPkg">الباقة</th><th data-i18n="thDur">المدة</th><th data-i18n="thDisc">الخصم</th><th data-i18n="thFlex">المرونة</th><th data-i18n="thFit">الأنسب لـ</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="pDaily">إقامة يومية</td><td>1 – 6</td><td>0%</td><td data-i18n="pDailyFlex">تعديل مجاني حتى 24 ساعة</td><td data-i18n="pDailyFit">المسافرون والزيارات السريعة</td></tr>
+            <tr><td data-i18n="pWeekly">إقامة أسبوعية</td><td>7 – 29</td><td>10%</td><td data-i18n="pWeeklyFlex">أولوية تسجيل مبكر حسب التوفر</td><td data-i18n="pWeeklyFit">رحلات العمل والمشاريع</td></tr>
+            <tr><td data-i18n="pMonthly">إقامة شهرية</td><td>30+</td><td>20%</td><td data-i18n="pMonthlyFlex">تنظيف دوري وخيارات تعاقد</td><td data-i18n="pMonthlyFit">الإقامات الطويلة والعائلات</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <div class="container">
+      <div class="section-head"><div><h2 data-i18n="branchesTitle">فروعنا في حفر الباطن</h2></div></div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="b2Title">درة الحفر 2 للشقق المخدومة</h3>
+          <p style="color:var(--muted);margin-bottom:12px;" data-i18n="b2Desc">17 وحدة (101–106، 201–204، 301–304، 401–403).</p>
+          <button class="btn btn-gold" type="button" data-book-branch="branch2" data-i18n="b2Btn">احجز في درة الحفر 2</button>
+        </div>
+        <div class="card">
+          <h3 data-i18n="b1Title">درة الحفر 1 للشقق المخدومة</h3>
+          <p style="color:var(--muted);margin-bottom:12px;" data-i18n="b1Desc">30 وحدة (101–108، 201–208، 301–308، 401–406).</p>
+          <button class="btn btn-dark" type="button" data-book-branch="branch1" data-i18n="b1Btn">احجز في درة الحفر 1</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="container">
+      <div class="section-head"><div><h2 data-i18n="reviewsTitle">آراء النزلاء</h2></div></div>
+      <div class="grid-3">
+        <div class="card"><strong>أبو فهد — ★★★★★</strong><p style="color:var(--muted);margin-top:6px;" data-i18n="r1">نظافة ممتازة ووضوح في التسعير، وإتمام الحجز عبر بوابة الدفع كان سريعاً جداً.</p></div>
+        <div class="card"><strong>سارة العتيبي — ★★★★★</strong><p style="color:var(--muted);margin-top:6px;" data-i18n="r2">إقامة أسبوعية مريحة في درة الحفر، والخصم التلقائي وفر علينا بوضوح.</p></div>
+        <div class="card"><strong>م. خالد الشمري — ★★★★☆</strong><p style="color:var(--muted);margin-top:6px;" data-i18n="r3">موقع مناسب لرحلات العمل في حفر الباطن واستقبال متعاون على مدار الساعة.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head"><div><h2 data-i18n="faqTitle">الأسئلة الشائعة</h2></div></div>
+      <details open><summary data-i18n="q1">هل الأسعار شاملة ضريبة القيمة المضافة؟</summary><p data-i18n="a1">تظهر التكلفة الأساسية والخصومات أولاً ثم تُضاف ضريبة القيمة المضافة (15%) بوضوح في ملخص الحجز والفاتورة الرقمية.</p></details>
+      <details><summary data-i18n="q2">ما هي طرق الدفع الإلكتروني المتاحة في النموذج؟</summary><p data-i18n="a2">يدعم النموذج التفاعلي مدى / فيزا / ماستركارد، Apple Pay، التحويل البنكي مع نسخ الآيبان، والدفع عند الوصول.</p></details>
+      <details><summary data-i18n="q3">كيف أستخدم أكواد الخصم؟</summary><p data-i18n="a3">أدخل HAFR10 لخصم 10% أو DURRA15 لخصم 15% في الخطوة الأولى من نافذة الحجز.</p></details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><strong style="color:var(--gold-light)" data-i18n="brandName">درة الحفر للشقق المخدومة</strong><p style="font-size:13px;" data-i18n="footerSub">درة الحفر 2 • درة الحفر 1 — حفر الباطن</p></div>
+      <div style="font-size:13px;">© <span id="yr"></span> <span data-i18n="rights">جميع الحقوق محفوظة</span></div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="bookingModalTitle" style="color:var(--navy)" data-i18n="modalTitle">بوابة الحجز والدفع الإلكتروني</h3>
+        <button class="btn btn-soft" type="button" id="closeBookingBtn" aria-label="Close booking modal">✕</button>
+      </div>
+      <div class="steps">
+        <div class="step active" id="st1" data-i18n="st1">1. التفاصيل والحاسبة</div>
+        <div class="step" id="st2" data-i18n="st2">2. الدفع الإلكتروني</div>
+        <div class="step" id="st3" data-i18n="st3">3. الفاتورة الرقمية</div>
+      </div>
+      <div id="step1">
+        <div class="grid-2" style="gap:12px;">
+          <div class="field"><label for="bkUnit" data-i18n="lblUnit">الوحدة / رقم الشقة</label><select id="bkUnit"></select></div>
+          <div class="field"><label for="bkNights" data-i18n="lblNights">عدد الليالي</label><input type="number" id="bkNights" min="1" max="90" value="3" /></div>
+          <div class="field"><label for="bkName" data-i18n="lblName">اسم النزيل</label><input type="text" id="bkName" placeholder="الاسم الكامل / Full Name" /></div>
+          <div class="field"><label for="bkPhone" data-i18n="lblPhone">رقم الجوال / واتساب</label><input type="tel" id="bkPhone" placeholder="05XXXXXXXX" /></div>
+        </div>
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:14px; font-size:13px;">
+          <label for="addBreakfast"><input type="checkbox" id="addBreakfast" /> <span data-i18n="addBf">إفطار صباحي (+45 SAR/night)</span></label>
+          <label for="addEarly"><input type="checkbox" id="addEarly" /> <span data-i18n="addEarly">تسجيل دخول مبكر (+70 SAR)</span></label>
+        </div>
+        <div class="field" style="margin-top:12px;">
+          <label for="bkPromo" data-i18n="lblPromo">كود الخصم</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="bkPromo" placeholder="HAFR10 / DURRA15" />
+            <button class="btn btn-soft" type="button" id="applyPromoBtn" data-i18n="applyBtn">تطبيق</button>
+          </div>
+        </div>
+        <div class="summary-box" id="summaryBox1"></div>
+        <button class="btn btn-gold" style="width:100%" type="button" id="toPayBtn" data-i18n="toPay">المتابعة إلى الدفع الإلكتروني</button>
+      </div>
+      <div id="step2" style="display:none;">
+        <div class="pay-methods">
+          <button class="pay-option selected" type="button" data-pay="card" data-i18n="payCard">💳 مدى / فيزا / ماستركارد</button>
+          <button class="pay-option" type="button" data-pay="apple" data-i18n="payApple"> Apple Pay</button>
+          <button class="pay-option" type="button" data-pay="bank" data-i18n="payBank">🏦 تحويل بنكي</button>
+          <button class="pay-option" type="button" data-pay="arrival" data-i18n="payArrival">🏨 الدفع عند الوصول</button>
+        </div>
+        <div id="payCardBox" class="summary-box">
+          <p style="font-size:14px;color:var(--muted);" data-i18n="payCardNote">سيتم توجيهك أو تأكيد الدفع عبر بوابة مدى/البطاقات المعتمدة عند الاستقبال أو رابط الدفع الرسمي دون تخزين بيانات البطاقة في المتصفح.</p>
+        </div>
+        <div id="payBankBox" style="display:none;" class="summary-box">
+          <p style="font-size:14px;margin-bottom:8px;" data-i18n="ibanLbl">رقم الآيبان (IBAN):</p>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <code id="ibanVal" style="flex:1;background:#fff;padding:8px;border-radius:8px;border:1px solid var(--border)">SA0000000000000000000000</code>
+            <button class="btn btn-soft" type="button" id="copyIbanBtn" data-i18n="copyIban">نسخ</button>
+          </div>
+        </div>
+        <div class="summary-box" id="summaryBox2"></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-soft" type="button" id="backToStep1Btn" data-i18n="backBtn">رجوع</button>
+          <button class="btn btn-gold" style="flex:1" type="button" id="confirmBookingBtn" data-i18n="confirmBtn">تأكيد وإصدار الفاتورة</button>
+        </div>
+      </div>
+      <div id="step3" style="display:none;">
+        <div class="summary-box" id="receiptBox"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;" class="no-print">
+          <button class="btn btn-dark" type="button" id="printBtn" data-i18n="printBtn">طباعة / حفظ PDF</button>
+          <a class="btn btn-gold" id="waReceiptLink" target="_blank" rel="noopener" data-i18n="waBtn">إرسال عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="viewModal" role="dialog" aria-modal="true" aria-labelledby="viewTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="viewTitle" style="color:var(--navy)"></h3>
+        <button class="btn btn-soft" type="button" id="closeViewBtn" aria-label="Close unit details">✕</button>
+      </div>
+      <p id="viewDesc" style="color:var(--muted);margin-bottom:14px;"></p>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-gold" id="viewBookBtn" type="button" data-i18n="bookUnitBtn">احجز هذه الوحدة</button>
+        <button class="btn btn-soft" type="button" id="closeViewBtn2" data-i18n="closeBtn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const UNITS = [
+        { id: 'dh2-101', code: '101', branch: 'branch2', floor: 'floor1', guests: 2, price: 240, arTitle: 'شقة 101 — درة الحفر 2', enTitle: 'Apt 101 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-102', code: '102', branch: 'branch2', floor: 'floor1', guests: 2, price: 240, arTitle: 'شقة 102 — درة الحفر 2', enTitle: 'Apt 102 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-103', code: '103', branch: 'branch2', floor: 'floor1', guests: 3, price: 280, arTitle: 'شقة 103 — درة الحفر 2', enTitle: 'Apt 103 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-104', code: '104', branch: 'branch2', floor: 'floor1', guests: 3, price: 280, arTitle: 'شقة 104 — درة الحفر 2', enTitle: 'Apt 104 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-105', code: '105', branch: 'branch2', floor: 'floor1', guests: 4, price: 340, arTitle: 'شقة 105 — درة الحفر 2', enTitle: 'Apt 105 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-106', code: '106', branch: 'branch2', floor: 'floor1', guests: 4, price: 340, arTitle: 'شقة 106 — درة الحفر 2', enTitle: 'Apt 106 — Durrat 2', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 2.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-201', code: '201', branch: 'branch2', floor: 'floor2', guests: 3, price: 310, arTitle: 'شقة 201 — درة الحفر 2', enTitle: 'Apt 201 — Durrat 2', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 2.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-202', code: '202', branch: 'branch2', floor: 'floor2', guests: 3, price: 310, arTitle: 'شقة 202 — درة الحفر 2', enTitle: 'Apt 202 — Durrat 2', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 2.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-203', code: '203', branch: 'branch2', floor: 'floor2', guests: 4, price: 360, arTitle: 'شقة 203 — درة الحفر 2', enTitle: 'Apt 203 — Durrat 2', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 2.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-204', code: '204', branch: 'branch2', floor: 'floor2', guests: 4, price: 360, arTitle: 'شقة 204 — درة الحفر 2', enTitle: 'Apt 204 — Durrat 2', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 2.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-301', code: '301', branch: 'branch2', floor: 'floor3', guests: 4, price: 380, arTitle: 'شقة 301 — درة الحفر 2', enTitle: 'Apt 301 — Durrat 2', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 2.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-302', code: '302', branch: 'branch2', floor: 'floor3', guests: 4, price: 380, arTitle: 'شقة 302 — درة الحفر 2', enTitle: 'Apt 302 — Durrat 2', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 2.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-303', code: '303', branch: 'branch2', floor: 'floor3', guests: 5, price: 420, arTitle: 'شقة 303 — درة الحفر 2', enTitle: 'Apt 303 — Durrat 2', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 2.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-304', code: '304', branch: 'branch2', floor: 'floor3', guests: 5, price: 420, arTitle: 'شقة 304 — درة الحفر 2', enTitle: 'Apt 304 — Durrat 2', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 2.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-401', code: '401', branch: 'branch2', floor: 'floor4', guests: 5, price: 460, arTitle: 'شقة 401 — درة الحفر 2', enTitle: 'Apt 401 — Durrat 2', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 2.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-402', code: '402', branch: 'branch2', floor: 'floor4', guests: 5, price: 460, arTitle: 'شقة 402 — درة الحفر 2', enTitle: 'Apt 402 — Durrat 2', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 2.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh2-403', code: '403', branch: 'branch2', floor: 'floor4', guests: 6, price: 520, arTitle: 'شقة 403 — درة الحفر 2', enTitle: 'Apt 403 — Durrat 2', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 2.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 2.' },
+        { id: 'dh1-101', code: '101', branch: 'branch1', floor: 'floor1', guests: 2, price: 240, arTitle: 'شقة 101 — درة الحفر 1', enTitle: 'Apt 101 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-102', code: '102', branch: 'branch1', floor: 'floor1', guests: 2, price: 240, arTitle: 'شقة 102 — درة الحفر 1', enTitle: 'Apt 102 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-103', code: '103', branch: 'branch1', floor: 'floor1', guests: 3, price: 280, arTitle: 'شقة 103 — درة الحفر 1', enTitle: 'Apt 103 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-104', code: '104', branch: 'branch1', floor: 'floor1', guests: 3, price: 280, arTitle: 'شقة 104 — درة الحفر 1', enTitle: 'Apt 104 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-105', code: '105', branch: 'branch1', floor: 'floor1', guests: 4, price: 340, arTitle: 'شقة 105 — درة الحفر 1', enTitle: 'Apt 105 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-106', code: '106', branch: 'branch1', floor: 'floor1', guests: 4, price: 340, arTitle: 'شقة 106 — درة الحفر 1', enTitle: 'Apt 106 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-107', code: '107', branch: 'branch1', floor: 'floor1', guests: 4, price: 350, arTitle: 'شقة 107 — درة الحفر 1', enTitle: 'Apt 107 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-108', code: '108', branch: 'branch1', floor: 'floor1', guests: 4, price: 350, arTitle: 'شقة 108 — درة الحفر 1', enTitle: 'Apt 108 — Durrat 1', arFloor: 'الدور 1', enFloor: 'Floor 1', arDesc: 'وحدة مجهزة في الدور 1 بفرع درة الحفر 1.', enDesc: 'Equipped floor 1 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-201', code: '201', branch: 'branch1', floor: 'floor2', guests: 3, price: 310, arTitle: 'شقة 201 — درة الحفر 1', enTitle: 'Apt 201 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-202', code: '202', branch: 'branch1', floor: 'floor2', guests: 3, price: 310, arTitle: 'شقة 202 — درة الحفر 1', enTitle: 'Apt 202 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-203', code: '203', branch: 'branch1', floor: 'floor2', guests: 3, price: 310, arTitle: 'شقة 203 — درة الحفر 1', enTitle: 'Apt 203 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-204', code: '204', branch: 'branch1', floor: 'floor2', guests: 4, price: 360, arTitle: 'شقة 204 — درة الحفر 1', enTitle: 'Apt 204 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-205', code: '205', branch: 'branch1', floor: 'floor2', guests: 4, price: 360, arTitle: 'شقة 205 — درة الحفر 1', enTitle: 'Apt 205 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-206', code: '206', branch: 'branch1', floor: 'floor2', guests: 4, price: 370, arTitle: 'شقة 206 — درة الحفر 1', enTitle: 'Apt 206 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-207', code: '207', branch: 'branch1', floor: 'floor2', guests: 4, price: 370, arTitle: 'شقة 207 — درة الحفر 1', enTitle: 'Apt 207 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-208', code: '208', branch: 'branch1', floor: 'floor2', guests: 4, price: 370, arTitle: 'شقة 208 — درة الحفر 1', enTitle: 'Apt 208 — Durrat 1', arFloor: 'الدور 2', enFloor: 'Floor 2', arDesc: 'وحدة مجهزة في الدور 2 بفرع درة الحفر 1.', enDesc: 'Equipped floor 2 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-301', code: '301', branch: 'branch1', floor: 'floor3', guests: 4, price: 380, arTitle: 'شقة 301 — درة الحفر 1', enTitle: 'Apt 301 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-302', code: '302', branch: 'branch1', floor: 'floor3', guests: 4, price: 380, arTitle: 'شقة 302 — درة الحفر 1', enTitle: 'Apt 302 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-303', code: '303', branch: 'branch1', floor: 'floor3', guests: 5, price: 420, arTitle: 'شقة 303 — درة الحفر 1', enTitle: 'Apt 303 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-304', code: '304', branch: 'branch1', floor: 'floor3', guests: 5, price: 420, arTitle: 'شقة 304 — درة الحفر 1', enTitle: 'Apt 304 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-305', code: '305', branch: 'branch1', floor: 'floor3', guests: 5, price: 420, arTitle: 'شقة 305 — درة الحفر 1', enTitle: 'Apt 305 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-306', code: '306', branch: 'branch1', floor: 'floor3', guests: 5, price: 430, arTitle: 'شقة 306 — درة الحفر 1', enTitle: 'Apt 306 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-307', code: '307', branch: 'branch1', floor: 'floor3', guests: 5, price: 430, arTitle: 'شقة 307 — درة الحفر 1', enTitle: 'Apt 307 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-308', code: '308', branch: 'branch1', floor: 'floor3', guests: 5, price: 430, arTitle: 'شقة 308 — درة الحفر 1', enTitle: 'Apt 308 — Durrat 1', arFloor: 'الدور 3', enFloor: 'Floor 3', arDesc: 'وحدة مجهزة في الدور 3 بفرع درة الحفر 1.', enDesc: 'Equipped floor 3 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-401', code: '401', branch: 'branch1', floor: 'floor4', guests: 5, price: 460, arTitle: 'شقة 401 — درة الحفر 1', enTitle: 'Apt 401 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-402', code: '402', branch: 'branch1', floor: 'floor4', guests: 5, price: 460, arTitle: 'شقة 402 — درة الحفر 1', enTitle: 'Apt 402 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-403', code: '403', branch: 'branch1', floor: 'floor4', guests: 6, price: 520, arTitle: 'شقة 403 — درة الحفر 1', enTitle: 'Apt 403 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-404', code: '404', branch: 'branch1', floor: 'floor4', guests: 6, price: 520, arTitle: 'شقة 404 — درة الحفر 1', enTitle: 'Apt 404 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-405', code: '405', branch: 'branch1', floor: 'floor4', guests: 6, price: 540, arTitle: 'شقة 405 — درة الحفر 1', enTitle: 'Apt 405 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' },
+        { id: 'dh1-406', code: '406', branch: 'branch1', floor: 'floor4', guests: 6, price: 540, arTitle: 'شقة 406 — درة الحفر 1', enTitle: 'Apt 406 — Durrat 1', arFloor: 'الدور 4', enFloor: 'Floor 4', arDesc: 'وحدة مجهزة في الدور 4 بفرع درة الحفر 1.', enDesc: 'Equipped floor 4 apartment at Durrat Al-Hafr 1.' }
+      ];
+
+      const I18N = {
+        ar: {
+          brandName: 'درة الحفر للشقق المخدومة', brandSub: 'حفر الباطن • درة الحفر 2 ودرة الحفر 1',
+          navUnits: 'الوحدات', navPackages: 'الباقات', navBranches: 'الفروع', navReviews: 'التقييمات', navFaq: 'الأسئلة الشائعة',
+          bookNow: 'احجز الآن', heroPill: 'إقامة فندقية مخدومة بمعايير راقية',
+          heroTitle: 'راحة متكاملة في قلب حفر الباطن بفرعي درة الحفر 2 ودرة الحفر 1',
+          heroDesc: 'وحدات سكنية مفروشة بعناية للإقامة اليومية والأسبوعية والشهرية مع أرقام وحدات درة الحفر 2 (17 وحدة) ودرة الحفر 1 (30 وحدة)، حاسبة ليالي فورية، وبوابة دفع إلكتروني متكاملة.',
+          heroCta: 'ابدأ الحجز والدفع الإلكتروني', exploreUnits: 'استعرض الوحدات',
+          highlightsTitle: 'مزايا الإقامة', h1: '• خصم 10% للإقامة الأسبوعية و20% للشهرية', h2: '• أكواد ترويجية فورية: HAFR10 و DURRA15', h3: '• إيصال رقمي QR قابل للطباعة أو الإرسال عبر واتساب', h4: '• استقبال على مدار الساعة في كلا الفرعين',
+          optAllBranches: 'جميع الفروع (47)', optBranch2: 'درة الحفر 2 (17)', optBranch1: 'درة الحفر 1 (30)',
+          lblBranch: 'الفرع', lblCheckin: 'تاريخ الوصول', lblCheckout: 'تاريخ المغادرة', lblGuests: 'النزلاء', lblPromo: 'كود الخصم', searchBook: 'بحث وحجز',
+          stUnits: 'إجمالي الوحدات (2 + 1)', stRating: 'نسبة رضا النزلاء %', stService: 'خدمة استقبال يومية (ساعة)', stDiscount: 'أقصى خصم للإقامة الشهرية %',
+          unitsTitle: 'الوحدات السكنية وأرقام الشقق', unitsSub: 'درة الحفر 2 (101–106، 201–204، 301–304، 401–403) ودرة الحفر 1 (101–108، 201–208، 301–308، 401–406) مع فلاتر الفرع والدور.',
+          favoritesOnly: 'المفضلة', fAll: 'الكل (47)', fBranch2: 'درة الحفر 2 (17)', fBranch1: 'درة الحفر 1 (30)', fFloor1: 'الدور 1', fFloor2: 'الدور 2', fFloor3: 'الدور 3', fFloor4: 'الدور 4',
+          pkgTitle: 'مقارنة باقات الإقامة', pkgSub: 'تُطبق الخصومات تلقائياً في حاسبة الحجز قبل إضافة ضريبة القيمة المضافة 15%.',
+          thPkg: 'الباقة', thDur: 'المدة', thDisc: 'الخصم', thFlex: 'المرونة', thFit: 'الأنسب لـ',
+          pDaily: 'إقامة يومية', pDailyFlex: 'تعديل مجاني حتى 24 ساعة', pDailyFit: 'المسافرون والزيارات السريعة',
+          pWeekly: 'إقامة أسبوعية', pWeeklyFlex: 'أولوية تسجيل مبكر حسب التوفر', pWeeklyFit: 'رحلات العمل والمشاريع',
+          pMonthly: 'إقامة شهرية', pMonthlyFlex: 'تنظيف دوري وخيارات تعاقد', pMonthlyFit: 'الإقامات الطويلة والعائلات',
+          branchesTitle: 'فروعنا في حفر الباطن', b2Title: 'درة الحفر 2 للشقق المخدومة', b2Desc: '17 وحدة (101–106، 201–204، 301–304، 401–403).', b2Btn: 'احجز في درة الحفر 2',
+          b1Title: 'درة الحفر 1 للشقق المخدومة', b1Desc: '30 وحدة (101–108، 201–208، 301–308، 401–406).', b1Btn: 'احجز في درة الحفر 1',
+          reviewsTitle: 'آراء النزلاء', r1: 'نظافة ممتازة ووضوح في التسعير، وإتمام الحجز عبر بوابة الدفع كان سريعاً جداً.', r2: 'إقامة أسبوعية مريحة في درة الحفر، والخصم التلقائي وفر علينا بوضوح.', r3: 'موقع مناسب لرحلات العمل في حفر الباطن واستقبال متعاون على مدار الساعة.',
+          faqTitle: 'الأسئلة الشائعة', q1: 'هل الأسعار شاملة ضريبة القيمة المضافة؟', a1: 'تظهر التكلفة الأساسية والخصومات أولاً ثم تُضاف ضريبة القيمة المضافة (15%) بوضوح في ملخص الحجز والفاتورة الرقمية.',
+          q2: 'ما هي طرق الدفع الإلكتروني المتاحة في النموذج؟', a2: 'يدعم النموذج التفاعلي مدى / فيزا / ماستركارد، Apple Pay، التحويل البنكي مع نسخ الآيبان، والدفع عند الوصول.',
+          q3: 'كيف أستخدم أكواد الخصم؟', a3: 'أدخل HAFR10 لخصم 10% أو DURRA15 لخصم 15% في الخطوة الأولى من نافذة الحجز.',
+          footerSub: 'درة الحفر 2 • درة الحفر 1 — حفر الباطن', rights: 'جميع الحقوق محفوظة',
+          modalTitle: 'بوابة الحجز والدفع الإلكتروني', st1: '1. التفاصيل والحاسبة', st2: '2. الدفع الإلكتروني', st3: '3. الفاتورة الرقمية',
+          lblUnit: 'الوحدة / رقم الشقة', lblNights: 'عدد الليالي', lblName: 'اسم النزيل', lblPhone: 'رقم الجوال / واتساب',
+          addBf: 'إفطار صباحي (+45 SAR/night)', addEarly: 'تسجيل دخول مبكر (+70 SAR)', applyBtn: 'تطبيق', toPay: 'المتابعة إلى الدفع الإلكتروني',
+          payCard: '💳 مدى / فيزا / ماستركارد', payApple: ' Apple Pay', payBank: '🏦 تحويل بنكي', payArrival: '🏨 الدفع عند الوصول',
+          payCardNote: 'سيتم تأكيد الدفع عبر بوابة مدى/البطاقات المعتمدة عند الاستقبال أو رابط الدفع الرسمي دون تخزين بيانات البطاقة في المتصفح.',
+          ibanLbl: 'رقم الآيبان (IBAN):', copyIban: 'نسخ',
+          backBtn: 'رجوع', confirmBtn: 'تأكيد وإصدار الفاتورة', printBtn: 'طباعة / حفظ PDF', waBtn: 'إرسال عبر واتساب',
+          bookUnitBtn: 'احجز هذه الوحدة', closeBtn: 'إغلاق', currency: 'ر.س', guestsWord: 'نزلاء', detailsBtn: 'التفاصيل', bookBtn: 'احجز'
+        },
+        en: {
+          brandName: 'Durrat Al-Hafr Serviced Apartments', brandSub: 'Hafr Al-Batin • Durrat 2 & Durrat 1',
+          navUnits: 'Units', navPackages: 'Packages', navBranches: 'Branches', navReviews: 'Reviews', navFaq: 'FAQ',
+          bookNow: 'Book Now', heroPill: 'Serviced Hospitality Standards',
+          heroTitle: 'Refined Comfort in Hafr Al-Batin Across Durrat Al-Hafr 2 & 1',
+          heroDesc: 'Furnished apartments for daily, weekly, and monthly stays with Durrat 2 (17 units) and Durrat 1 (30 units), instant calculator, and electronic checkout.',
+          heroCta: 'Start Booking & Payment', exploreUnits: 'Explore Units',
+          highlightsTitle: 'Stay Highlights', h1: '• 10% weekly & 20% monthly stay discounts', h2: '• Instant promo codes: HAFR10 & DURRA15', h3: '• Printable / WhatsApp QR digital receipt', h4: '• 24/7 front desk across both branches',
+          optAllBranches: 'All Branches (47)', optBranch2: 'Durrat 2 (17)', optBranch1: 'Durrat 1 (30)',
+          lblBranch: 'Branch', lblCheckin: 'Check-in', lblCheckout: 'Check-out', lblGuests: 'Guests', lblPromo: 'Promo Code', searchBook: 'Search & Book',
+          stUnits: 'Total Units (2 + 1)', stRating: 'Guest Satisfaction %', stService: 'Daily Reception (hrs)', stDiscount: 'Max Monthly Discount %',
+          unitsTitle: 'Apartments & Unit Numbers', unitsSub: 'Durrat 2 (101–106, 201–204, 301–304, 401–403) & Durrat 1 (101–108, 201–208, 301–308, 401–406).',
+          favoritesOnly: 'Favorites', fAll: 'All (47)', fBranch2: 'Durrat 2 (17)', fBranch1: 'Durrat 1 (30)', fFloor1: 'Floor 1', fFloor2: 'Floor 2', fFloor3: 'Floor 3', fFloor4: 'Floor 4',
+          pkgTitle: 'Stay Packages Comparison', pkgSub: 'Discounts apply automatically before 15% VAT.',
+          thPkg: 'Package', thDur: 'Stay', thDisc: 'Discount', thFlex: 'Flexibility', thFit: 'Best For',
+          pDaily: 'Daily Stay', pDailyFlex: 'Free changes up to 24h', pDailyFit: 'Travelers & short visits',
+          pWeekly: 'Weekly Stay', pWeeklyFlex: 'Early check-in priority', pWeeklyFit: 'Business trips & projects',
+          pMonthly: 'Monthly Stay', pMonthlyFlex: 'Periodic housekeeping & contracts', pMonthlyFit: 'Extended stays & families',
+          branchesTitle: 'Our Branches', b2Title: 'Durrat Al-Hafr 2 Serviced Apartments', b2Desc: '17 units (101–106, 201–204, 301–304, 401–403).', b2Btn: 'Book Durrat 2',
+          b1Title: 'Durrat Al-Hafr 1 Serviced Apartments', b1Desc: '30 units (101–108, 201–208, 301–308, 401–406).', b1Btn: 'Book Durrat 1',
+          reviewsTitle: 'Guest Reviews', r1: 'Spotless rooms, transparent pricing, and fast online checkout.', r2: 'Comfortable weekly stay at Durrat Al-Hafr with automatic savings.', r3: 'Convenient location for work trips with 24/7 reception.',
+          faqTitle: 'FAQ', q1: 'Are rates inclusive of VAT?', a1: 'Base rates and discounts appear first, followed by 15% VAT in the summary and digital invoice.',
+          q2: 'Which payment methods are supported?', a2: 'Mada / Visa / MasterCard, Apple Pay, Bank Transfer with IBAN copy, and Pay at Property.',
+          q3: 'How do I apply promo codes?', a3: 'Enter HAFR10 for 10% off or DURRA15 for 15% off in step 1 of the booking modal.',
+          footerSub: 'Durrat 2 • Durrat 1 — Hafr Al-Batin', rights: 'All rights reserved',
+          modalTitle: 'Booking & Electronic Payment', st1: '1. Details & Calculator', st2: '2. Electronic Payment', st3: '3. Digital Invoice',
+          lblUnit: 'Unit / Apt Number', lblNights: 'Nights', lblName: 'Guest Name', lblPhone: 'Mobile / WhatsApp',
+          addBf: 'Breakfast (+45 SAR/night)', addEarly: 'Early Check-in (+70 SAR)', applyBtn: 'Apply', toPay: 'Continue to Payment',
+          payCard: '💳 Mada / Visa / MasterCard', payApple: ' Apple Pay', payBank: '🏦 Bank Transfer', payArrival: '🏨 Pay at Property',
+          payCardNote: 'Payment is confirmed via approved Mada/card terminals at reception or the official payment link without storing card details in the browser.',
+          ibanLbl: 'IBAN:', copyIban: 'Copy',
+          backBtn: 'Back', confirmBtn: 'Confirm & Issue Invoice', printBtn: 'Print / Save PDF', waBtn: 'Send via WhatsApp',
+          bookUnitBtn: 'Book This Unit', closeBtn: 'Close', currency: 'SAR', guestsWord: 'guests', detailsBtn: 'Details', bookBtn: 'Book'
+        }
+      };
+
+      let activeFilter = 'all';
+      let favOnly = false;
+      let favorites = [];
+      try {
+        favorites = JSON.parse(localStorage.getItem('durrat_favs') || '[]');
+        if (!Array.isArray(favorites)) favorites = [];
+      } catch (_) {
+        favorites = [];
+      }
+      let selectedPay = 'card';
+      let currentLang = 'ar';
+      let lastCalc = null;
+      let activeViewUnitId = null;
+
+      function t(key) { return (I18N[currentLang] && I18N[currentLang][key]) || key; }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function renderUnits() {
+        const grid = document.getElementById('unitsGrid');
+        if (!grid) return;
+        const guestsFilter = parseInt((document.getElementById('barGuests') && document.getElementById('barGuests').value) || '0', 10) || 0;
+        const list = UNITS.filter(u => {
+          const matchFilter = activeFilter === 'all' || u.branch === activeFilter || u.floor === activeFilter;
+          const matchFav = !favOnly || favorites.includes(u.id);
+          const matchGuests = !guestsFilter || u.guests >= guestsFilter;
+          return matchFilter && matchFav && matchGuests;
+        });
+
+        grid.innerHTML = list.map(u => {
+          const isFav = favorites.includes(u.id);
+          const title = currentLang === 'ar' ? u.arTitle : u.enTitle;
+          const floor = currentLang === 'ar' ? u.arFloor : u.enFloor;
+          const desc = currentLang === 'ar' ? u.arDesc : u.enDesc;
+          const branchLabel = u.branch === 'branch2'
+            ? (currentLang === 'ar' ? 'درة الحفر 2' : 'Durrat 2')
+            : (currentLang === 'ar' ? 'درة الحفر 1' : 'Durrat 1');
+          return `
+            <div class="unit-card">
+              <div class="unit-img">
+                <span class="badge">${branchLabel} • ${floor}</span>
+                <button class="fav-btn" type="button" data-fav-id="${u.id}" aria-label="Favorite ${u.code}">${isFav ? '♥' : '♡'}</button>
+                <div><div class="unit-no">#${u.code}</div><div style="font-weight:700;font-size:14px;">${title}</div></div>
+              </div>
+              <div class="unit-body">
+                <div class="unit-top"><div class="unit-meta"><span>${u.guests} ${t('guestsWord')}</span></div><div class="unit-price">${u.price} ${t('currency')}</div></div>
+                <p style="font-size:13px;color:var(--muted);">${desc}</p>
+                <div class="unit-actions">
+                  <button class="btn btn-soft" type="button" data-view-id="${u.id}">${t('detailsBtn')}</button>
+                  <button class="btn btn-dark" type="button" data-book-id="${u.id}">${t('bookBtn')}</button>
+                </div>
+              </div>
+            </div>`;
+        }).join('') || `<p style="color:var(--muted)">${currentLang === 'ar' ? 'لا توجد وحدات مطابقة.' : 'No matching units.'}</p>`;
+
+        const favCountEl = document.getElementById('favCount');
+        if (favCountEl) favCountEl.textContent = String(favorites.length);
+      }
+
+      function toggleFav(id) {
+        favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+        try { localStorage.setItem('durrat_favs', JSON.stringify(favorites)); } catch (_) {}
+        renderUnits();
+        showToast(currentLang === 'ar' ? 'تم تحديث المفضلة' : 'Favorites updated');
+      }
+
+      function populateUnitSelect(selectedId) {
+        const sel = document.getElementById('bkUnit');
+        if (!sel) return;
+        sel.innerHTML = UNITS.map(u => `<option value="${u.id}">${currentLang === 'ar' ? u.arTitle : u.enTitle} (${u.price} ${t('currency')})</option>`).join('');
+        if (selectedId && UNITS.some(u => u.id === selectedId)) sel.value = selectedId;
+      }
+
+      function goStep(n) {
+        [1, 2, 3].forEach(i => {
+          const stepEl = document.getElementById('step' + i);
+          const tabEl = document.getElementById('st' + i);
+          if (stepEl) stepEl.style.display = i === n ? 'block' : 'none';
+          if (tabEl) tabEl.classList.toggle('active', i === n);
+        });
+      }
+
+      function calcSummary() {
+        const unitSel = document.getElementById('bkUnit');
+        const unit = UNITS.find(u => u.id === (unitSel ? unitSel.value : '')) || UNITS[0];
+        const nightsInput = document.getElementById('bkNights');
+        const nights = Math.max(1, parseInt((nightsInput && nightsInput.value) || '1', 10) || 1);
+        const stayRate = nights >= 30 ? 0.20 : nights >= 7 ? 0.10 : 0;
+        const bfChecked = Boolean(document.getElementById('addBreakfast') && document.getElementById('addBreakfast').checked);
+        const earlyChecked = Boolean(document.getElementById('addEarly') && document.getElementById('addEarly').checked);
+        const addons = (bfChecked ? 45 * nights : 0) + (earlyChecked ? 70 : 0);
+        const subtotal = unit.price * nights + addons;
+        const stayDiscount = subtotal * stayRate;
+        const promoInput = document.getElementById('bkPromo');
+        const promoCode = ((promoInput && promoInput.value) || '').trim().toUpperCase();
+        const promoRate = promoCode === 'DURRA15' ? 0.15 : promoCode === 'HAFR10' ? 0.10 : 0;
+        const promoDiscount = (subtotal - stayDiscount) * promoRate;
+        const taxable = Math.max(0, subtotal - stayDiscount - promoDiscount);
+        const vat = taxable * 0.15;
+        const total = taxable + vat;
+        lastCalc = { unit, nights, stayRate, addons, stayDiscount, promoCode, promoDiscount, vat, total };
+        const cur = t('currency');
+        const summaryHtml = `
+          <div class="summary-row"><span>${currentLang === 'ar' ? 'الإقامة والإضافات' : 'Stay & Add-ons'} (${nights})</span><span>${subtotal.toFixed(2)} ${cur}</span></div>
+          <div class="summary-row"><span>${currentLang === 'ar' ? 'خصم الإقامة' : 'Stay Discount'} (${Math.round(stayRate * 100)}%)</span><span>-${stayDiscount.toFixed(2)} ${cur}</span></div>
+          <div class="summary-row"><span>${currentLang === 'ar' ? 'خصم الكود' : 'Promo'} (${promoCode || '—'})</span><span>-${promoDiscount.toFixed(2)} ${cur}</span></div>
+          <div class="summary-row"><span>${currentLang === 'ar' ? 'ضريبة القيمة المضافة (15%)' : 'VAT (15%)'}</span><span>${vat.toFixed(2)} ${cur}</span></div>
+          <div class="summary-total"><span>${currentLang === 'ar' ? 'الإجمالي المستحق' : 'Total Due'}</span><span>${total.toFixed(2)} ${cur}</span></div>`;
+        const b1 = document.getElementById('summaryBox1');
+        const b2 = document.getElementById('summaryBox2');
+        if (b1) b1.innerHTML = summaryHtml;
+        if (b2) b2.innerHTML = summaryHtml;
+      }
+
+      function openBookingModal(unitId) {
+        populateUnitSelect(unitId);
+        const barPromo = document.getElementById('barPromo');
+        const bkPromo = document.getElementById('bkPromo');
+        if (barPromo && bkPromo && barPromo.value.trim()) bkPromo.value = barPromo.value.trim();
+        goStep(1);
+        calcSummary();
+        const modal = document.getElementById('bookingModal');
+        if (modal) modal.classList.add('open');
+      }
+
+      function closeBookingModal() {
+        const modal = document.getElementById('bookingModal');
+        if (modal) modal.classList.remove('open');
+      }
+
+      function openViewModal(id) {
+        const u = UNITS.find(x => x.id === id);
+        if (!u) return;
+        activeViewUnitId = u.id;
+        const vt = document.getElementById('viewTitle');
+        const vd = document.getElementById('viewDesc');
+        if (vt) vt.textContent = currentLang === 'ar' ? u.arTitle : u.enTitle;
+        if (vd) vd.textContent = `${currentLang === 'ar' ? u.arDesc : u.enDesc} (${u.guests} ${t('guestsWord')} — ${u.price} ${t('currency')}/night)`;
+        const modal = document.getElementById('viewModal');
+        if (modal) modal.classList.add('open');
+      }
+
+      function closeViewModal() {
+        const modal = document.getElementById('viewModal');
+        if (modal) modal.classList.remove('open');
+      }
+
+      function confirmBooking() {
+        if (!lastCalc) calcSummary();
+        const nameEl = document.getElementById('bkName');
+        const phoneEl = document.getElementById('bkPhone');
+        const name = (nameEl && nameEl.value.trim()) || (currentLang === 'ar' ? 'نزيل درة الحفر' : 'Guest');
+        const phone = (phoneEl && phoneEl.value.trim()) || '—';
+        const ref = 'DH-' + Math.floor(100000 + Math.random() * 900000);
+        const unitLabel = currentLang === 'ar' ? lastCalc.unit.arTitle : lastCalc.unit.enTitle;
+        const cur = t('currency');
+        const receiptBox = document.getElementById('receiptBox');
+        if (receiptBox) {
+          receiptBox.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+              <div><div style="color:var(--success);font-weight:800;">${currentLang === 'ar' ? 'تم تأكيد طلب الحجز (تجريبي)' : 'Booking Confirmed (Demo)'}</div><div style="font-size:13px;color:var(--muted);">${currentLang === 'ar' ? 'المرجع' : 'Ref'}: <strong>${ref}</strong></div></div>
+              <div class="qr-box">QR<br/>${ref}</div>
+            </div>
+            <div class="summary-row"><span>${currentLang === 'ar' ? 'النزيل' : 'Guest'}</span><span>${name} (${phone})</span></div>
+            <div class="summary-row"><span>${currentLang === 'ar' ? 'الوحدة' : 'Unit'}</span><span>${unitLabel} — ${lastCalc.nights}</span></div>
+            <div class="summary-row"><span>${currentLang === 'ar' ? 'طريقة الدفع' : 'Payment'}</span><span>${selectedPay}</span></div>
+            <div class="summary-total"><span>${currentLang === 'ar' ? 'الإجمالي' : 'Total'}</span><span>${lastCalc.total.toFixed(2)} ${cur}</span></div>`;
+        }
+        const msg = encodeURIComponent(`Durrat Al-Hafr Booking / درة الحفر\nRef: ${ref}\nGuest: ${name}\nUnit: ${unitLabel}\nTotal: ${lastCalc.total.toFixed(2)} SAR`);
+        const waLink = document.getElementById('waReceiptLink');
+        if (waLink) waLink.href = `https://wa.me/?text=${msg}`;
+        goStep(3);
+        showToast(currentLang === 'ar' ? 'تم إصدار الفاتورة الرقمية' : 'Digital invoice issued');
+      }
+
+      document.querySelectorAll('[data-action="book"]').forEach(btn => {
+        btn.addEventListener('click', () => openBookingModal());
+      });
+
+      document.querySelectorAll('[data-book-branch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const br = btn.getAttribute('data-book-branch');
+          const found = UNITS.find(u => u.branch === br) || UNITS[0];
+          openBookingModal(found.id);
+        });
+      });
+
+      const quickBar = document.getElementById('quickBar');
+      if (quickBar) {
+        quickBar.addEventListener('submit', e => {
+          e.preventDefault();
+          const branch = (document.getElementById('barBranch') && document.getElementById('barBranch').value) || 'all';
+          activeFilter = branch;
+          document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.toggle('active', b.dataset.filter === branch));
+          renderUnits();
+          const ci = document.getElementById('barCheckin') && document.getElementById('barCheckin').value;
+          const co = document.getElementById('barCheckout') && document.getElementById('barCheckout').value;
+          if (ci && co) {
+            const diff = Math.round((new Date(co) - new Date(ci)) / 86400000);
+            if (diff > 0 && document.getElementById('bkNights')) document.getElementById('bkNights').value = String(diff);
+          }
+          const guestsFilter = parseInt((document.getElementById('barGuests') && document.getElementById('barGuests').value) || '0', 10) || 0;
+          const found = UNITS.find(u => (branch === 'all' || u.branch === branch) && (!guestsFilter || u.guests >= guestsFilter)) || UNITS[0];
+          openBookingModal(found.id);
+        });
+      }
+
+      const barGuestsEl = document.getElementById('barGuests');
+      if (barGuestsEl) barGuestsEl.addEventListener('change', renderUnits);
+
+      const favFilterBtn = document.getElementById('favFilterBtn');
+      if (favFilterBtn) {
+        favFilterBtn.addEventListener('click', () => {
+          favOnly = !favOnly;
+          favFilterBtn.classList.toggle('active', favOnly);
+          renderUnits();
+        });
+      }
+
+      document.querySelectorAll('#filterChips .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#filterChips .chip').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter || 'all';
+          renderUnits();
+        });
+      });
+
+      const unitsGrid = document.getElementById('unitsGrid');
+      if (unitsGrid) {
+        unitsGrid.addEventListener('click', e => {
+          const favBtn = e.target.closest('[data-fav-id]');
+          if (favBtn) { toggleFav(favBtn.dataset.favId); return; }
+          const viewBtn = e.target.closest('[data-view-id]');
+          if (viewBtn) { openViewModal(viewBtn.dataset.viewId); return; }
+          const bookBtn = e.target.closest('[data-book-id]');
+          if (bookBtn) { openBookingModal(bookBtn.dataset.bookId); }
+        });
+      }
+
+      ['bkUnit', 'bkNights', 'addBreakfast', 'addEarly'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('change', calcSummary);
+          el.addEventListener('input', calcSummary);
+        }
+      });
+      const applyPromoBtn = document.getElementById('applyPromoBtn');
+      if (applyPromoBtn) applyPromoBtn.addEventListener('click', calcSummary);
+
+      const toPayBtn = document.getElementById('toPayBtn');
+      if (toPayBtn) toPayBtn.addEventListener('click', () => goStep(2));
+      const backToStep1Btn = document.getElementById('backToStep1Btn');
+      if (backToStep1Btn) backToStep1Btn.addEventListener('click', () => goStep(1));
+      const confirmBookingBtn = document.getElementById('confirmBookingBtn');
+      if (confirmBookingBtn) confirmBookingBtn.addEventListener('click', confirmBooking);
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
+
+      document.querySelectorAll('.pay-option').forEach(opt => {
+        opt.addEventListener('click', () => {
+          selectedPay = opt.dataset.pay || 'card';
+          document.querySelectorAll('.pay-option').forEach(o => o.classList.remove('selected'));
+          opt.classList.add('selected');
+          const cardBox = document.getElementById('payCardBox');
+          const bankBox = document.getElementById('payBankBox');
+          if (cardBox) cardBox.style.display = (selectedPay === 'card' || selectedPay === 'apple') ? 'block' : 'none';
+          if (bankBox) bankBox.style.display = selectedPay === 'bank' ? 'block' : 'none';
+        });
+      });
+
+      const copyIbanBtn = document.getElementById('copyIbanBtn');
+      if (copyIbanBtn) {
+        copyIbanBtn.addEventListener('click', () => {
+          const iban = document.getElementById('ibanVal');
+          if (iban && navigator.clipboard) navigator.clipboard.writeText(iban.textContent).catch(() => {});
+          showToast(currentLang === 'ar' ? 'تم نسخ الآيبان' : 'IBAN copied');
+        });
+      }
+
+      const closeBookingBtn = document.getElementById('closeBookingBtn');
+      if (closeBookingBtn) closeBookingBtn.addEventListener('click', closeBookingModal);
+      const bookingModal = document.getElementById('bookingModal');
+      if (bookingModal) bookingModal.addEventListener('click', e => { if (e.target === bookingModal) closeBookingModal(); });
+
+      const closeViewBtn = document.getElementById('closeViewBtn');
+      const closeViewBtn2 = document.getElementById('closeViewBtn2');
+      if (closeViewBtn) closeViewBtn.addEventListener('click', closeViewModal);
+      if (closeViewBtn2) closeViewBtn2.addEventListener('click', closeViewModal);
+      const viewBookBtn = document.getElementById('viewBookBtn');
+      if (viewBookBtn) viewBookBtn.addEventListener('click', () => { closeViewModal(); openBookingModal(activeViewUnitId || UNITS[0].id); });
+      const viewModal = document.getElementById('viewModal');
+      if (viewModal) viewModal.addEventListener('click', e => { if (e.target === viewModal) closeViewModal(); });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeBookingModal();
+          closeViewModal();
+        }
+      });
+
+      const langBtn = document.getElementById('langBtn');
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          currentLang = currentLang === 'ar' ? 'en' : 'ar';
+          document.documentElement.lang = currentLang;
+          document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+          document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+          document.body.lang = currentLang;
+          langBtn.textContent = currentLang === 'ar' ? 'EN' : 'AR';
+          const dict = I18N[currentLang];
+          document.querySelectorAll('[data-i18n]').forEach(el => {
+            const k = el.getAttribute('data-i18n');
+            if (dict[k]) el.textContent = dict[k];
+          });
+          const curUnit = document.getElementById('bkUnit') ? document.getElementById('bkUnit').value : UNITS[0].id;
+          renderUnits();
+          populateUnitSelect(curUnit);
+          calcSummary();
+        });
+      }
+
+      const yrEl = document.getElementById('yr');
+      if (yrEl) yrEl.textContent = String(new Date().getFullYear());
+
+      renderUnits();
+      populateUnitSelect(UNITS[0].id);
+      calcSummary();
+    })();
+  </script>
+</body>
+</html>
