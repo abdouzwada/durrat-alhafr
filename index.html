@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>فنادق درة الحفر 1 و 2 | نظام الحجز وإدارة الوحدات</title>
+  <title>درة الحفر للشقق المخدومة | نظام الحجز وإدارة الوحدات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -197,54 +197,6 @@
       font-size: 0.8rem;
     }
 
-    .beta-alert-bar {
-      margin-top: 14px;
-      border-radius: var(--radius-lg);
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      border: 1px solid rgba(245, 158, 11, 0.5);
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(17, 24, 39, 0.96));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
-    }
-
-    .beta-alert-bar.approved {
-      border-color: rgba(16, 185, 129, 0.5);
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(17, 24, 39, 0.96));
-    }
-
-    .beta-alert-bar.warn-issues {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(17, 24, 39, 0.96));
-    }
-
-    .beta-alert-title {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: #fde68a;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .beta-alert-bar.approved .beta-alert-title {
-      color: #6ee7b7;
-    }
-
-    .beta-alert-bar.warn-issues .beta-alert-title {
-      color: #fca5a5;
-    }
-
-    .beta-alert-desc {
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      margin-top: 3px;
-    }
-
     .furnished-banner {
       margin-top: 14px;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(22, 31, 51, 0.95));
@@ -322,7 +274,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
       font-weight: 900;
       line-height: 1.28;
       margin-bottom: 14px;
@@ -429,6 +381,24 @@
       outline: none;
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+    }
+
+    .manual-upload-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .file-input-compact {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px dashed rgba(212, 175, 55, 0.45);
+      border-radius: 8px;
+      padding: 6px 8px;
+      max-width: 100%;
     }
 
     .hotel-switcher-bar {
@@ -1233,17 +1203,17 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-badge" id="durraSecretBadge" onclick="handleDurraTripleClick()" title="درة">درة</div>
+        <div class="brand-badge" id="durraSecretBadge" onclick="handleDurraTripleClick()" title="درة الحفر للشقق المخدومة">درة</div>
         <div>
-          <a href="#top" class="brand-title" onclick="switchToPublic(event)">فنادق درة الحفر 1 و 2</a>
-          <span class="brand-sub" id="headerCurrencySub">تكامل تلقائي سريع • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري</span>
+          <a href="#top" class="brand-title" id="topBrandTitle" onclick="switchToPublic(event)">درة الحفر للشقق المخدومة</a>
+          <span class="brand-sub" id="headerCurrencySub">إقامة مخدومة متكاملة • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري</span>
         </div>
       </div>
 
       <nav class="nav-actions">
         <button class="btn btn-ghost btn-sm" id="navBtnHotel1" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1 (36 وحدة)</button>
         <button class="btn btn-ghost btn-sm" id="navBtnHotel2" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2 (18 وحدة)</button>
-        <button class="btn btn-ghost btn-sm" id="navBtnAllHotels" onclick="selectHotelDynamically('all')">كلا الفندقين</button>
+        <button class="btn btn-ghost btn-sm" id="navBtnAllHotels" onclick="selectHotelDynamically('all')">كلا المجمعين</button>
         <button class="btn btn-ghost btn-sm" onclick="scrollToSection('contactPhonesSection')">خدمة العملاء والاستفسار</button>
         <button class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
@@ -1252,31 +1222,12 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
-  <div class="container" id="betaAlertContainer">
-    <div class="beta-alert-bar" id="betaAlertBar">
-      <div>
-        <div class="beta-alert-title" id="betaAlertTitle">
-          <span>🧪 تنبيه تلقائي: أنت الآن على النسخة التجريبية قبل الاعتماد النهائي</span>
-          <span class="badge badge-maint" id="betaIntegrationBadge">جاري التحقق من التكامل...</span>
-        </div>
-        <div class="beta-alert-desc" id="betaAlertDesc">
-          يتم فحص تكامل الوحدات والحجوزات والعملة الأساسية (الريال السعودي SAR) والمزامنة التلقائية قبل اعتماد النسخة النهائية.
-        </div>
-      </div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;" id="betaAlertActions">
-        <button type="button" class="btn btn-info btn-sm" onclick="runIntegrationDiagnostics(true)">⚡ فحص التكامل الآن</button>
-        <button type="button" class="btn btn-success btn-sm" id="btnApproveRelease" onclick="approveBetaRelease()">✓ اعتماد النسخة النهائية</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="btnReopenBeta" style="display:none;" onclick="reopenBetaMode()">↩ إعادة للنسخة التجريبية</button>
-      </div>
-    </div>
-  </div>
-
   <main id="publicView">
     <div class="container" id="furnishedBannerWrap">
       <div class="furnished-banner" id="furnishedBanner">
         <div class="furnished-banner-text">
           <span>🏢</span>
-          <span id="furnishedBannerTextDisplay">يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم 0500000000</span>
+          <span id="furnishedBannerTextDisplay">يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم 0500000000</span>
         </div>
         <div class="furnished-banner-actions" id="furnishedBannerActions"></div>
       </div>
@@ -1285,15 +1236,15 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-card">
-          <div class="pill">✦ تكامل تلقائي سريع في درة الحفر • الدفع بالريال السعودي (ر.س)</div>
-          <h1>
-            إقامة فندقية مستقلة في
-            <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض محتويات درة الحفر 1">درة الحفر 1</span>
+          <div class="pill" id="heroMainPill">✦ درة الحفر للشقق المخدومة • الدفع بالريال السعودي (ر.س)</div>
+          <h1 id="heroMainHeading">
+            <span onclick="selectHotelDynamically('all')" title="عرض جميع الشقق المخدومة">درة الحفر للشقق المخدومة</span> —
+            <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض درة الحفر 1">فرع 1</span>
             و
-            <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض محتويات درة الحفر 2">درة الحفر 2</span>
+            <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض درة الحفر 2">فرع 2</span>
           </h1>
           <p>
-            اضغط على اسم أي فندق لإظهار محتوياته ووحداته فوراً، أو اضغط مباشرة على <strong>صورة أي غرفة متاحة</strong> لبدء حجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> والدفع بالريال السعودي (ر.س) مع تكامل تلقائي سريع بحجوزات لوحة التحكم وحالة الوحدات.
+            اضغط على اسم أي فرع لإظهار وحداته ورمز QR الخاص بموقعه فوراً، أو اضغط مباشرة على <strong>صورة أي وحدة متاحة</strong> لحجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> والدفع بالريال السعودي (ر.س) مع مراجعة لحظية أوتوماتيكية للتعديلات.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">عرض درة الحفر 1</button>
@@ -1304,7 +1255,7 @@
           <div class="hero-stats" id="publicStats">
             <div class="stat-box">
               <div class="stat-num" id="statTotalUnits">54</div>
-              <div class="stat-label">إجمالي الوحدات (36 فرع 1 + 18 فرع 2)</div>
+              <div class="stat-label">إجمالي الشقق المخدومة (36 فرع 1 + 18 فرع 2)</div>
             </div>
             <div class="stat-box">
               <div class="stat-num" id="statAvailableUnits">54</div>
@@ -1358,12 +1309,12 @@
       <div class="hotel-switcher-bar">
         <div>
           <strong style="color:var(--gold-light); font-size:0.95rem;">المحتوى المعروض حالياً:</strong>
-          <span id="activeHotelIndicator" style="color:#e2e8f0; font-size:0.9rem; margin-right:6px;">كلا الفندقين (درة الحفر 1 ودرة الحفر 2)</span>
+          <span id="activeHotelIndicator" style="color:#e2e8f0; font-size:0.9rem; margin-right:6px;">درة الحفر للشقق المخدومة — كلا الفرعين (1 و 2)</span>
         </div>
         <div class="hotel-switch-btns">
-          <button class="btn btn-gold btn-sm" id="switchBtnH1" onclick="selectHotelDynamically('درة الحفر 1')">فندق درة الحفر 1</button>
-          <button class="btn btn-ghost btn-sm" id="switchBtnH2" onclick="selectHotelDynamically('درة الحفر 2')">فندق درة الحفر 2</button>
-          <button class="btn btn-outline-gold btn-sm" id="switchBtnAll" onclick="selectHotelDynamically('all')">إظهار كلا الفندقين</button>
+          <button class="btn btn-gold btn-sm" id="switchBtnH1" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1</button>
+          <button class="btn btn-ghost btn-sm" id="switchBtnH2" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2</button>
+          <button class="btn btn-outline-gold btn-sm" id="switchBtnAll" onclick="selectHotelDynamically('all')">إظهار كلا الفرعين</button>
         </div>
       </div>
 
@@ -1371,7 +1322,7 @@
         <div id="hotel1Banner" class="hotel-banner"></div>
 
         <div class="section-header">
-          <h2 class="section-title hotel-name-link" id="hotel1Title" onclick="selectHotelDynamically('درة الحفر 1')">وحدات فندق درة الحفر 1</h2>
+          <h2 class="section-title hotel-name-link" id="hotel1Title" onclick="selectHotelDynamically('درة الحفر 1')">وحدات درة الحفر 1</h2>
           <span class="badge badge-gold" id="hotel1CountBadge">36 وحدة</span>
         </div>
 
@@ -1387,7 +1338,7 @@
           </div>
 
           <div class="field-group" style="margin:0;">
-            <label for="h1FilterType">نوع الغرفة / الشقة</label>
+            <label for="h1FilterType">نوع الشقة / الوحدة</label>
             <select id="h1FilterType" class="select" onchange="renderHotelUnits('درة الحفر 1')"></select>
           </div>
 
@@ -1404,7 +1355,7 @@
         <div id="hotel2Banner" class="hotel-banner"></div>
 
         <div class="section-header">
-          <h2 class="section-title hotel-name-link" id="hotel2Title" onclick="selectHotelDynamically('درة الحفر 2')">وحدات فندق درة الحفر 2</h2>
+          <h2 class="section-title hotel-name-link" id="hotel2Title" onclick="selectHotelDynamically('درة الحفر 2')">وحدات درة الحفر 2</h2>
           <span class="badge badge-gold" id="hotel2CountBadge">18 وحدة</span>
         </div>
 
@@ -1420,7 +1371,7 @@
           </div>
 
           <div class="field-group" style="margin:0;">
-            <label for="h2FilterType">نوع الغرفة / الشقة</label>
+            <label for="h2FilterType">نوع الشقة / الوحدة</label>
             <select id="h2FilterType" class="select" onchange="renderHotelUnits('درة الحفر 2')"></select>
           </div>
 
@@ -1435,32 +1386,23 @@
     </div>
   </main>
 
-  <!-- UNIFIED ADMIN DASHBOARD VIEW -->
+  <!-- ADMIN DASHBOARD VIEW (Auto-locked on exit/blur) -->
   <section class="admin-panel" id="adminView">
     <div class="container">
       <div class="admin-header">
         <div>
-          <span class="pill" style="margin-bottom:8px;">🔐 شاشة التحكم الموحدة لفنادق درة الحفر 1 و 2 • الدفع بالريال السعودي (ر.س) فقط</span>
-          <h2 style="font-size:1.5rem; font-weight:900;">إدارة فنادق درة الحفر 1 و 2</h2>
-          <p style="color:var(--text-muted); font-size:0.9rem;">يمكنك تعديل أرقام الشقق وإدارة رموز QR للمواقع وتحديث الأسعار بالريال السعودي (ر.س) مع تكامل فوري مع الحجوزات والواجهة الرئيسية.</p>
+          <span class="pill" style="margin-bottom:8px;">🔐 لوحة تحكم درة الحفر للشقق المخدومة • قفل أوتوماتيكي عند الخروج • الدفع بالريال السعودي (ر.س)</span>
+          <h2 style="font-size:1.5rem; font-weight:900;">إدارة درة الحفر للشقق المخدومة</h2>
+          <p style="color:var(--text-muted); font-size:0.88rem;" id="liveAuditStatusLine">
+            مراجعة لحظية أوتوماتيكية نشطة • ملاحظة: التخزين محلي في هذا المتصفح (لا يُنشر تلقائياً لأجهزة مستخدمين آخرين دون قاعدة بيانات مشتركة).
+          </p>
         </div>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-info btn-sm" onclick="syncDirectBookingsNow(true)">⚡ مزامنة وتكامل فوري</button>
-          <button class="btn btn-ghost btn-sm" onclick="switchToPublic()">العودة للعرض العام</button>
+          <button class="btn btn-info btn-sm" onclick="runLiveAuditCheck(true)">⚡ مراجعة لحظية الآن</button>
+          <button class="btn btn-ghost btn-sm" onclick="switchToPublic()">العودة وقفل اللوحة</button>
           <button class="btn btn-outline-gold btn-sm" onclick="resetSystemToDefault()">استعادة الضبط الافتراضي</button>
-          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">تسجيل الخروج</button>
+          <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">قفل وتسجيل الخروج</button>
         </div>
-      </div>
-
-      <div class="admin-card" id="integrationDiagnosticsCard">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
-          <h3 style="margin:0;">فحص التكامل التلقائي قبل الاعتماد النهائي</h3>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-info btn-sm" onclick="runIntegrationDiagnostics(true)">إعادة فحص التكامل</button>
-            <button type="button" class="btn btn-success btn-sm" onclick="approveBetaRelease()">اعتماد النسخة بعد التحقق</button>
-          </div>
-        </div>
-        <div id="integrationChecksList" class="list-chips"></div>
       </div>
 
       <div class="stats-grid-4" style="margin-bottom:16px;">
@@ -1502,22 +1444,22 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="tab-btn active" onclick="switchAdminTab('tabBookings', this)">التحكم واستعراض الحجوزات (تكامل تلقائي)</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabContactFurnished', this)">أرقام الاستفسار وخدمة العملاء وعبارة الشقق</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabUnits', this)">تعديل أرقام الشقق والوحدات والمواعيد والتسعير (ر.س)</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">الربط الديناميكي بمواقع الحجز وتنبيه الأسعار</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">العملة الأساسية للدفع (الريال السعودي ر.س)</button>
+        <button class="tab-btn active" onclick="switchAdminTab('tabBookings', this)">الحجوزات والعملاء</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabContactFurnished', this)">أرقام الاستفسار وعبارة الشقق</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabUnits', this)">الشقق والصور اليدوية والأسعار (ر.س)</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">مقارنة الأسعار والمنصات</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabCurrency', this)">العملة (الريال السعودي ر.س)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPromo', this)">أكواد الخصم</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabPaymentsServices', this)">طرق الدفع والخدمات</button>
-        <button class="tab-btn" onclick="switchAdminTab('tabBranchesTicker', this)">المواقع ورموز QR والصور والشريط المتحرك</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabPaymentsServices', this)">كلمة المرور والدفع والخدمات</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabBranchesTicker', this)">المواقع ورموز QR والصور اليدوية والشريط</button>
       </div>
 
       <!-- Tab 1 -->
       <div class="admin-tab-content active" id="tabBookings">
         <div class="admin-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <h3 style="margin:0;">إضافة حجز جديد للعميل من لوحة التحكم (بالريال السعودي ر.س)</h3>
-            <span class="badge badge-available" id="liveBookingsSyncBadge">● التكامل التلقائي نشط</span>
+            <h3 style="margin:0;">إضافة حجز جديد للعميل (بالريال السعودي ر.س)</h3>
+            <span class="badge badge-available" id="liveBookingsSyncBadge">● مراجعة لحظية نشطة</span>
           </div>
           <form onsubmit="handleAdminCreateBooking(event)">
             <div class="form-grid-3">
@@ -1561,12 +1503,12 @@
         </div>
 
         <div class="admin-card">
-          <h3>استعراض والتحكم الكامل في حجوزات العملاء (مرتبط تلقائياً بأرقام وحالة الوحدات)</h3>
+          <h3>استعراض والتحكم الكامل في حجوزات العملاء</h3>
           <div class="form-grid-3" style="margin-bottom:14px;">
             <div class="field-group" style="margin:0;">
-              <label for="admBookingFilterHotel">الفندق</label>
+              <label for="admBookingFilterHotel">الفرع</label>
               <select id="admBookingFilterHotel" class="select" onchange="renderAdminBookingsTable()">
-                <option value="all">جميع الفنادق</option>
+                <option value="all">جميع الفروع</option>
                 <option value="درة الحفر 1">درة الحفر 1</option>
                 <option value="درة الحفر 2">درة الحفر 2</option>
               </select>
@@ -1593,7 +1535,7 @@
                   <th>رقم الحجز</th>
                   <th>العميل</th>
                   <th>الجوال / تواصل</th>
-                  <th>الفندق / الوحدة (حالة الوحدة)</th>
+                  <th>الفرع / الوحدة (حالة الوحدة)</th>
                   <th>النظام والفترة والمواعيد</th>
                   <th>الإجمالي (ر.س)</th>
                   <th>حالة الحجز</th>
@@ -1609,13 +1551,10 @@
       <!-- Tab 2 -->
       <div class="admin-tab-content" id="tabContactFurnished">
         <div class="admin-card">
-          <h3>إدارة أرقام الاستفسار وخدمة العملاء (تظهر في الصفحة الرئيسية)</h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
-            أضف أو عدّل أو احذف أرقام الاستفسار وخدمة العملاء والواتساب بسهولة، وستنعكس التغييرات تلقائياً في الصفحة الرئيسية.
-          </p>
+          <h3>إدارة أرقام الاستفسار وخدمة العملاء</h3>
           <form onsubmit="handleAddHotelPhone(event)" class="form-grid-3">
             <div class="field-group">
-              <label for="newPhoneLabel">المسمى / القسم (مثال: خدمة العملاء أو الاستفسار)</label>
+              <label for="newPhoneLabel">المسمى / القسم</label>
               <input type="text" id="newPhoneLabel" class="input" placeholder="مثال: خدمة العملاء - استفسارات الحجز" required />
             </div>
             <div class="field-group">
@@ -1632,7 +1571,7 @@
               </select>
             </div>
             <div class="field-group" style="grid-column: 1 / -1;">
-              <button type="submit" class="btn btn-gold">+ إضافة رقم جديد لخدمة العملاء والاستفسار</button>
+              <button type="submit" class="btn btn-gold">+ إضافة رقم جديد</button>
             </div>
           </form>
 
@@ -1653,7 +1592,7 @@
         </div>
 
         <div class="admin-card">
-          <h3>عبارة الشقق المفروشة (تأجير أسبوعي وشهري وسنوي) ورقم الاستفسار</h3>
+          <h3>عبارة الشقق المخدومة ورقم الاستفسار</h3>
           <div class="form-grid-2">
             <div class="field-group">
               <label for="furnishedPhraseInput">نص العبارة</label>
@@ -1669,7 +1608,7 @@
               <input type="checkbox" id="furnishedVisibleCheckbox" checked />
               <span>إظهار العبارة في الصفحة الرئيسية</span>
             </label>
-            <button type="button" class="btn btn-gold" onclick="saveFurnishedPhraseSettings()">حفظ عبارة الشقق المفروشة</button>
+            <button type="button" class="btn btn-gold" onclick="saveFurnishedPhraseSettings()">حفظ العبارة</button>
           </div>
         </div>
       </div>
@@ -1678,9 +1617,6 @@
       <div class="admin-tab-content" id="tabUnits">
         <div class="admin-card">
           <h3>مواعيد الدخول والخروج والدخول المبكر وتكلفته (بالريال السعودي ر.س)</h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
-            تظهر هذه المواعيد وتكلفة الدخول المبكر للعملاء داخل نافذة الحجز وتُحتسب تلقائياً بالريال السعودي (ر.س) عند اختيار الدخول المبكر.
-          </p>
           <div class="form-grid-3">
             <div class="field-group" style="margin:0;">
               <label for="defaultCheckInTimeInput">موعد الدخول الرسمي</label>
@@ -1691,7 +1627,7 @@
               <input type="time" id="defaultCheckOutTimeInput" class="input" value="12:00" />
             </div>
             <div class="field-group" style="margin:0;">
-              <label for="earlyCheckInFeeInput" id="earlyCheckInFeeLabel">تكلفة الدخول المبكر (ر.س)</label>
+              <label for="earlyCheckInFeeInput">تكلفة الدخول المبكر (ر.س)</label>
               <input type="number" id="earlyCheckInFeeInput" class="input" min="0" step="0.01" value="75" />
             </div>
           </div>
@@ -1700,12 +1636,12 @@
               <input type="checkbox" id="earlyCheckInEnabledCheckbox" checked />
               <span>إتاحة خيار الدخول المبكر للعملاء في خانة الحجز</span>
             </label>
-            <button type="button" class="btn btn-gold" onclick="saveCheckInOutSettings()">حفظ مواعيد الدخول والخروج والدخول المبكر</button>
+            <button type="button" class="btn btn-gold" onclick="saveCheckInOutSettings()">حفظ المواعيد والدخول المبكر</button>
           </div>
         </div>
 
         <div class="admin-card">
-          <h3>إعداد معامل تسعير الحجز الأسبوعي والشهري (بعدد الليالي المحتسبة)</h3>
+          <h3>معامل تسعير الحجز الأسبوعي والشهري (بعدد الليالي المحتسبة)</h3>
           <div class="form-grid-3">
             <div class="field-group" style="margin:0;">
               <label for="weeklyNightsFactorInput">عدد ليالي باقة الأسبوع</label>
@@ -1722,11 +1658,11 @@
         </div>
 
         <div class="admin-card">
-          <h3>إضافة وحدة / شقة جديدة</h3>
+          <h3>إضافة شقة / وحدة جديدة (مع إضافة الصورة يدوياً من الجهاز أو عبر رابط)</h3>
           <form onsubmit="handleAddUnit(event)">
             <div class="form-grid-2">
               <div class="field-group">
-                <label>الفندق / الفرع</label>
+                <label>الفرع</label>
                 <select id="newUnitBranch" class="select" required>
                   <option value="درة الحفر 1">درة الحفر 1</option>
                   <option value="درة الحفر 2">درة الحفر 2</option>
@@ -1737,11 +1673,11 @@
                 <input type="text" id="newUnitNumber" class="input" placeholder="مثال: 137 أو 219" required />
               </div>
               <div class="field-group">
-                <label>نوع الغرفة / الشقة</label>
+                <label>نوع الشقة / الوحدة</label>
                 <select id="newUnitType" class="select" required onchange="renderNewUnitIconPreview()"></select>
               </div>
               <div class="field-group">
-                <label id="newUnitPriceLabel">سعر الليلة (ر.س)</label>
+                <label>سعر الليلة (ر.س)</label>
                 <input type="number" id="newUnitPrice" class="input" min="1" step="0.01" placeholder="350" required />
               </div>
               <div class="field-group">
@@ -1749,8 +1685,12 @@
                 <input type="text" id="newUnitDesc" class="input" placeholder="الدور الثاني - إطلالة مميزة" required />
               </div>
               <div class="field-group">
-                <label>رابط صورة الوحدة (اختياري)</label>
-                <input type="url" id="newUnitImage" class="input" placeholder="https://..." />
+                <label>صورة الوحدة (رفع يدوي من الجهاز أو رابط)</label>
+                <input type="url" id="newUnitImage" class="input" placeholder="https://... أو اختر ملفاً يدوياً" oninput="updateNewUnitManualPreview()" />
+                <div class="manual-upload-row">
+                  <input type="file" id="newUnitImageFile" class="file-input-compact" accept="image/*" onchange="handleManualImageUpload(this, 'newUnitImage', 'newUnitImgThumb')" />
+                  <img id="newUnitImgThumb" src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80" alt="معاينة الصورة" style="width:52px; height:36px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />
+                </div>
               </div>
             </div>
             <div id="newUnitLayoutPreview" class="layout-banner" style="margin-bottom:14px;"></div>
@@ -1759,7 +1699,7 @@
         </div>
 
         <div class="admin-card">
-          <h3>تخصيص أيقونات ومحتويات أنواع الغرف والشقق</h3>
+          <h3>تخصيص أيقونات ومحتويات أنواع الشقق</h3>
           <div class="form-grid-3" style="margin-bottom:14px;">
             <div class="field-group" style="margin:0;">
               <label for="layoutTypeSelect">اختيار النوع للتعديل</label>
@@ -1781,10 +1721,10 @@
         </div>
 
         <div class="admin-card">
-          <h3>تعديل رقم الشقة / الوحدة وصور الغرف والنوع والأيقونة والأسعار (ر.س) وحالة جميع الوحدات</h3>
+          <h3>تعديل أرقام الشقق والصور اليدوية والنوع والأيقونة والأسعار (ر.س) وحالة الوحدات</h3>
           <div class="form-grid-2" style="margin-bottom:14px;">
             <select id="adminUnitFilterBranch" class="select" onchange="renderAdminUnitsTable()">
-              <option value="all">كل الفندقين</option>
+              <option value="all">كل الفرعين</option>
               <option value="درة الحفر 1">درة الحفر 1</option>
               <option value="درة الحفر 2">درة الحفر 2</option>
             </select>
@@ -1794,13 +1734,13 @@
             <table>
               <thead>
                 <tr>
-                  <th>الفندق</th>
-                  <th>تعديل رقم الشقة / الوحدة</th>
-                  <th>صورة الغرفة</th>
-                  <th>رابط صورة الغرفة</th>
-                  <th>النوع (يتغير تلقائياً)</th>
+                  <th>الفرع</th>
+                  <th>رقم الشقة / الوحدة</th>
+                  <th>معاينة الصورة</th>
+                  <th>تعديل الصورة (رابط أو رفع يدوي)</th>
+                  <th>النوع</th>
                   <th>الأيقونة</th>
-                  <th id="adminPriceColHeader">السعر / ليلة (ر.س)</th>
+                  <th>السعر / ليلة (ر.س)</th>
                   <th>الحالة</th>
                   <th>إجراءات</th>
                 </tr>
@@ -1814,18 +1754,14 @@
       <!-- Tab 4 -->
       <div class="admin-tab-content" id="tabPriceCompare">
         <div class="admin-card">
-          <h3>الربط الديناميكي بمواقع الحجز الأخرى مع التنبيه بارتفاع أو انخفاض السعر (بالريال السعودي ر.س)</h3>
-          <p style="color:var(--text-muted); font-size:0.86rem; margin-bottom:14px;">
-            يمكنك تعديل فرق النسبة لكل منصة والضغط على <strong>مزامنة وفحص الأسعار</strong> لتحديث التنبيهات الفورية عند ارتفاع السعر أو انخفاضه مقارنة بسعر الموقع المباشر (بالريال السعودي ر.س).
-          </p>
-
+          <h3>الربط الديناميكي بمواقع الحجز الأخرى مع التنبيه بارتفاع أو انخفاض السعر (ر.س)</h3>
           <div class="stats-grid-4" style="margin-bottom:16px;" id="channelAlertsSummary"></div>
 
           <div class="form-grid-3" style="margin-bottom:16px;">
             <div class="field-group" style="margin:0;">
-              <label for="compareBranchSelect">اختر الفندق للمقارنة</label>
+              <label for="compareBranchSelect">اختر الفرع للمقارنة</label>
               <select id="compareBranchSelect" class="select" onchange="renderPriceComparisonTable()">
-                <option value="all">كلا الفندقين (54 وحدة)</option>
+                <option value="all">كلا الفرعين (54 وحدة)</option>
                 <option value="درة الحفر 1">درة الحفر 1 (36 وحدة)</option>
                 <option value="درة الحفر 2">درة الحفر 2 (18 وحدة)</option>
               </select>
@@ -1847,12 +1783,12 @@
           <div class="summary-box" style="margin-bottom:16px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
               <strong style="color:var(--gold-light);">إعدادات المواقع المرتبطة ديناميكياً (% مقارنة بسعر الريال السعودي المباشر):</strong>
-              <span id="lastChannelSyncTime" style="font-size:0.8rem; color:var(--info);">آخر مزامنة: الآن</span>
+              <span id="lastChannelSyncTime" style="font-size:0.8rem; color:var(--info);">آخر مراجعة: الآن</span>
             </div>
             <div id="channelMultipliersEditor" class="form-grid-2"></div>
             <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
               <button type="button" class="btn btn-gold btn-sm" onclick="saveChannelMultipliers()">حفظ إعدادات الربط</button>
-              <button type="button" class="btn btn-info btn-sm" onclick="syncChannelsNow()">🔄 مزامنة وفحص ارتفاع / انخفاض الأسعار الآن</button>
+              <button type="button" class="btn btn-info btn-sm" onclick="syncChannelsNow()">🔄 مراجعة وفحص الأسعار الآن</button>
             </div>
           </div>
 
@@ -1860,7 +1796,7 @@
             <table>
               <thead>
                 <tr>
-                  <th>الفندق / الوحدة</th>
+                  <th>الفرع / الوحدة</th>
                   <th>السعر المباشر (ر.س)</th>
                   <th>Booking.com</th>
                   <th>Airbnb</th>
@@ -1875,15 +1811,15 @@
         </div>
       </div>
 
-      <!-- Tab 5: SAR Only -->
+      <!-- Tab 5 -->
       <div class="admin-tab-content" id="tabCurrency">
         <div class="admin-card">
           <h3>العملة الأساسية المعتمدة للدفع والأسعار: الريال السعودي (SAR / ر.س) فقط</h3>
           <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:14px;">
-            تم ضبط النظام ليعمل بـ <strong>الريال السعودي (SAR / ر.س)</strong> كعملة أساسية وحيدة لجميع عمليات الدفع والحجز والتسعير دون تحويل لعملات أخرى.
+            النظام مضبوط للعمل بالريال السعودي (SAR / ر.س) كعملة وحيدة للدفع والحجز والتسعير.
           </p>
-          <div class="summary-box" id="currentCurrencyInfo">
-            <strong>العملة المعتمدة للدفع:</strong> الريال السعودي (SAR) — الرمز: <strong>ر.س</strong> — الحالة: <strong>عملة دفع وحيدة ومفعلة</strong>
+          <div class="summary-box">
+            <strong>العملة المعتمدة للدفع:</strong> الريال السعودي (SAR) — الرمز: <strong>ر.س</strong> — الحالة: <strong>مفعلة وحيدة</strong>
           </div>
         </div>
       </div>
@@ -1927,6 +1863,30 @@
 
       <!-- Tab 7 -->
       <div class="admin-tab-content" id="tabPaymentsServices">
+        <div class="admin-card">
+          <h3>🔐 تغيير كلمة مرور لوحة التحكم</h3>
+          <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:14px;">
+            تُحفظ كلمة المرور المحدّثة فوراً وتُستخدم في كل مرة تُفتح فيها لوحة التحكم بعد القفل الأوتوماتيكي.
+          </p>
+          <form onsubmit="handleChangeAdminPassword(event)" class="form-grid-3">
+            <div class="field-group" style="margin:0;">
+              <label for="currentAdminPassInput">كلمة المرور الحالية</label>
+              <input type="password" id="currentAdminPassInput" class="input" required />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="newAdminPassInput">كلمة المرور الجديدة</label>
+              <input type="password" id="newAdminPassInput" class="input" minlength="4" required />
+            </div>
+            <div class="field-group" style="margin:0;">
+              <label for="confirmAdminPassInput">تأكيد كلمة المرور الجديدة</label>
+              <input type="password" id="confirmAdminPassInput" class="input" minlength="4" required />
+            </div>
+            <div class="field-group" style="grid-column: 1 / -1; margin-top:6px; margin-bottom:0;">
+              <button type="submit" class="btn btn-gold btn-sm">حفظ كلمة المرور الجديدة</button>
+            </div>
+          </form>
+        </div>
+
         <div class="form-grid-2">
           <div class="admin-card">
             <h3>إدارة طرق الدفع (بالريال السعودي ر.س)</h3>
@@ -1940,7 +1900,7 @@
           <div class="admin-card">
             <h3>إدارة الخدمات الفندقية</h3>
             <form onsubmit="handleAddService(event)" style="display:flex; flex-direction:column; gap:10px;">
-              <input type="text" id="newServiceTitle" class="input" placeholder="اسم الخدمة (مثال: خدمة غرف 24 ساعة)" required />
+              <input type="text" id="newServiceTitle" class="input" placeholder="اسم الخدمة" required />
               <input type="text" id="newServiceDesc" class="input" placeholder="وصف مختصر للخدمة" required />
               <button type="submit" class="btn btn-gold">إضافة الخدمة</button>
             </form>
@@ -1952,11 +1912,11 @@
       <!-- Tab 8 -->
       <div class="admin-tab-content" id="tabBranchesTicker">
         <div class="admin-card">
-          <h3>تعديل المواقع الجغرافية ورموز QR والصور لفنادق درة الحفر 1 و 2</h3>
+          <h3>تعديل المواقع الجغرافية ورموز QR والصور اليدوية لفروع درة الحفر للشقق المخدومة</h3>
           <div class="early-checkin-box" style="margin-bottom:16px;">
             <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-weight:800; font-size:0.92rem;">
               <input type="checkbox" id="showLocationQrCheckbox" checked onchange="toggleShowLocationQr()" />
-              <span>إظهار رمز QR للموقع في بطاقة كل فندق بالصفحة الرئيسية</span>
+              <span>إظهار رمز QR للموقع في بطاقة كل فرع بالصفحة الرئيسية</span>
             </label>
             <span class="badge badge-gold">مرتبط تلقائياً بالإحداثيات ورابط الخريطة</span>
           </div>
@@ -2119,7 +2079,7 @@
   <div class="modal-backdrop" id="adminLoginModal">
     <div class="modal" style="max-width:440px;">
       <div class="modal-header">
-        <h3>دخول لوحة التحكم الموحدة</h3>
+        <h3>دخول لوحة تحكم درة الحفر للشقق المخدومة</h3>
         <button class="close-btn" onclick="closeModal('adminLoginModal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -2135,16 +2095,16 @@
   </div>
 
   <footer class="marquee-footer">
-    <div class="marquee-tag">✦ عروض درة الحفر</div>
+    <div class="marquee-tag">✦ درة الحفر للشقق المخدومة</div>
     <div class="marquee-track-wrap">
       <div class="marquee-track" id="bottomMarqueeText"></div>
     </div>
   </footer>
 
   <script>
-    const STORAGE_KEY = "durrat_al_hafar_v16_qr_sar_data";
-    const ADMIN_AUTH_KEY = "durrat_al_hafar_admin_auth_v16";
-    const ADMIN_PASS = "abdou";
+    const STORAGE_KEY = "durrat_al_hafar_serviced_v17_data";
+    const DEFAULT_ADMIN_PASS = "abdou";
+    const BRAND_NAME = "درة الحفر للشقق المخدومة";
 
     function getTodayISO() {
       const now = new Date();
@@ -2178,7 +2138,7 @@
       if (branch?.lat && branch?.lng) {
         return `https://maps.google.com/?q=${encodeURIComponent(branch.lat.trim() + "," + branch.lng.trim())}`;
       }
-      return `https://maps.google.com/?q=${encodeURIComponent((branch?.name || "") + " " + (branch?.location || ""))}`;
+      return `https://maps.google.com/?q=${encodeURIComponent(BRAND_NAME + " " + (branch?.name || "") + " " + (branch?.location || ""))}`;
     }
 
     function buildLocationQrUrl(branch, size = 180) {
@@ -2197,7 +2157,7 @@
       }
       win.document.write(`
         <html lang="ar" dir="rtl">
-        <head><title>رمز QR لموقع ${b.name}</title>
+        <head><title>رمز QR لموقع ${b.name} - ${BRAND_NAME}</title>
         <style>
           body { font-family: 'Cairo', sans-serif; text-align: center; padding: 28px; color: #111827; }
           h2 { margin-bottom: 8px; }
@@ -2206,7 +2166,7 @@
           .url { margin-top: 12px; font-size: 12px; word-break: break-all; color: #334155; }
         </style></head>
         <body>
-          <h2>${b.name}</h2>
+          <h2>${BRAND_NAME} — ${b.name}</h2>
           <p>${b.location || ""}</p>
           <img src="${qrSrc}" alt="QR ${b.name}" />
           <div class="url">${targetUrl}</div>
@@ -2220,7 +2180,7 @@
       const roomLayouts = {
         "غرفة+حمام": {
           icon: "🛏️🚿",
-          details: "غرفة نوم مجهزة + حمام مستقل"
+          details: "غرفة مخدومة مجهزة + حمام مستقل"
         },
         "غرفة +صاله +حمام": {
           icon: "🛋️🛏️🚿",
@@ -2253,7 +2213,7 @@
           type,
           price: basePrice + ((i % 4) * 20),
           status: "available",
-          description: `فندق درة الحفر 1 • وحدة رقم ${unitNum} بتشطيب عصري`,
+          description: `${BRAND_NAME} - فرع 1 • شقة رقم ${unitNum}`,
           image: branch1Images[(i - 1) % branch1Images.length],
           services: ["واي فاي فائق السرعة", "تكييف مركزي", "شاشة ذكية", "خدمة تنظيف يومية"]
         });
@@ -2276,18 +2236,15 @@
           type,
           price: basePrice + ((j % 3) * 25),
           status: "available",
-          description: `فندق درة الحفر 2 • وحدة رقم ${unitNum} بإطلالة هادئة`,
+          description: `${BRAND_NAME} - فرع 2 • شقة رقم ${unitNum}`,
           image: branch2Images[(j - 1) % branch2Images.length],
           services: ["واي فاي فائق السرعة", "موقف خاص", "شاشة ذكية", "إفطار اختياري"]
         });
       }
 
       return {
-        releaseState: {
-          mode: "beta",
-          approvedAt: null,
-          lastCheckedAt: new Date().toLocaleTimeString("ar-SA")
-        },
+        brandName: BRAND_NAME,
+        adminPassword: DEFAULT_ADMIN_PASS,
         activeHotelFilter: "all",
         showLocationQr: true,
         lastSyncAt: new Date().toLocaleTimeString("ar-SA"),
@@ -2299,7 +2256,7 @@
         },
         furnishedBanner: {
           enabled: true,
-          phrase: "يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم",
+          phrase: `${BRAND_NAME} — تأجير أسبوعي وشهري وسنوى للاستفسار الاتصال على الرقم`,
           phone: "0500000000"
         },
         contactPhones: [
@@ -2328,7 +2285,7 @@
         branches: [
           {
             name: "درة الحفر 1",
-            location: "حفر الباطن - الموقع الرئيسي لدرة الحفر 1 (قرب الخدمات والطرق الحيوية)",
+            location: "حفر الباطن - درة الحفر للشقق المخدومة (فرع 1)",
             lat: "28.4328",
             lng: "45.9708",
             mapUrl: "https://maps.google.com/?q=28.4328,45.9708",
@@ -2336,7 +2293,7 @@
           },
           {
             name: "درة الحفر 2",
-            location: "حفر الباطن - موقع درة الحفر 2 (هدوء وخصوصية وإقامة عائلية وتنفيذية)",
+            location: "حفر الباطن - درة الحفر للشقق المخدومة (فرع 2)",
             lat: "28.4410",
             lng: "45.9620",
             mapUrl: "https://maps.google.com/?q=28.4410,45.9620",
@@ -2351,16 +2308,18 @@
         ],
         paymentMethods: ["الدفع عند الوصول", "مدى / بطاقة ائتمان", "تحويل بنكي", "Apple Pay"],
         services: [
-          { title: "استقبال على مدار الساعة", desc: "خدمة استقبال وتسجيل دخول سريع 24/7 في الفندقين." },
-          { title: "إنترنت عالي السرعة", desc: "واي فاي مجاني ومستقر في جميع الوحدات والمرافق." },
-          { title: "عناية يومية بالوحدات", desc: "تنظيف وتعقيم دوري وفق أعلى معايير الضيافة." },
-          { title: "مواقف مريحة للنزلاء", desc: "مواقف قريبة وآمنة لضيوف درة الحفر 1 و 2." }
+          { title: "استقبال على مدار الساعة", desc: "خدمة استقبال وتسجيل دخول سريع 24/7 في درة الحفر للشقق المخدومة." },
+          { title: "إنترنت عالي السرعة", desc: "واي فاي مجاني ومستقر في جميع الشقق المخدومة." },
+          { title: "عناية يومية بالشقق", desc: "تنظيف وتعقيم دوري وفق أعلى معايير الضيافة." },
+          { title: "مواقف مريحة للنزلاء", desc: "مواقف قريبة وآمنة لضيوف درة الحفر للشقق المخدومة." }
         ],
-        marqueeText: "مرحباً بكم في فنادق درة الحفر 1 و 2 • الدفع بالريال السعودي (ر.س) • حجز يومي وأسبوعي وشهري • يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم 0500000000"
+        marqueeText: `مرحباً بكم في ${BRAND_NAME} • الدفع بالريال السعودي (ر.س) • حجز يومي وأسبوعي وشهري وسنوي • للاستفسار 0500000000`
       };
     }
 
     function enforceSAROnly(parsed) {
+      parsed.brandName = BRAND_NAME;
+      if (!parsed.adminPassword) parsed.adminPassword = DEFAULT_ADMIN_PASS;
       parsed.currency = {
         baseCurrency: "SAR",
         code: "SAR",
@@ -2384,9 +2343,6 @@
         if (typeof parsed.showLocationQr !== "boolean") {
           parsed.showLocationQr = true;
         }
-        if (!parsed.releaseState) {
-          parsed.releaseState = { mode: "beta", approvedAt: null, lastCheckedAt: new Date().toLocaleTimeString("ar-SA") };
-        }
         if (!parsed.activeHotelFilter) parsed.activeHotelFilter = "all";
         if (!parsed.lastSyncAt) parsed.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
         if (!parsed.checkInOutSettings) {
@@ -2401,7 +2357,7 @@
         if (!parsed.furnishedBanner) {
           parsed.furnishedBanner = {
             enabled: true,
-            phrase: "يوجد شقق مفروشة تأجير اسبوعى وشهرى وسنوى للاستفسار الاتصال على الرقم",
+            phrase: `${BRAND_NAME} — تأجير أسبوعي وشهري وسنوى للاستفسار الاتصال على الرقم`,
             phone: "0500000000"
           };
         }
@@ -2436,191 +2392,89 @@
       return `${formatted} ر.س`;
     }
 
-    function evaluateIntegrationHealth(data) {
-      const checks = [];
-      const units = data.units || [];
-      const bookings = data.bookings || [];
+    function handleManualImageUpload(fileInput, targetInputId, targetThumbId, onLoadedCallback = null) {
+      const file = fileInput?.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        return showToast("يرجى اختيار ملف صورة صالح (JPG, PNG, WEBP)");
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        return showToast("حجم الصورة كبير، يُفضل اختيار صورة أقل من 3 ميجابايت");
+      }
 
-      const totalUnitsOk = units.length > 0;
-      checks.push({
-        ok: totalUnitsOk,
-        label: totalUnitsOk ? `الوحدات متكاملة (${units.length} وحدة)` : "لا توجد وحدات مسجلة"
-      });
-
-      const activeBookedUnitIds = new Set(
-        bookings.filter(b => b.status !== "ملغي").map(b => b.unitId)
-      );
-      const mismatchedUnits = units.filter(u => {
-        if (u.status === "maintenance") return false;
-        const shouldBeBooked = activeBookedUnitIds.has(u.id);
-        return (shouldBeBooked && u.status !== "booked") || (!shouldBeBooked && u.status === "booked");
-      });
-      checks.push({
-        ok: mismatchedUnits.length === 0,
-        label: mismatchedUnits.length === 0
-          ? "تطابق تلقائي 100% بين الحجوزات وحالة وأرقام الوحدات"
-          : `تنبيه: ${mismatchedUnits.length} وحدة بحاجة لمزامنة حالة`
-      });
-
-      const invalidPrices = units.filter(u => !(Number(u.price) > 0));
-      checks.push({
-        ok: invalidPrices.length === 0,
-        label: invalidPrices.length === 0 ? "جميع أسعار الوحدات صالحة بالريال السعودي" : `${invalidPrices.length} وحدة بسعر غير صالح`
-      });
-
-      const sarOnlyOk = data.currency?.code === "SAR" && Number(data.currency?.rateFromSAR) === 1;
-      checks.push({
-        ok: sarOnlyOk,
-        label: sarOnlyOk ? "الريال السعودي (ر.س) هو عملة الدفع الوحيدة المعتمدة" : "تحقق من إعداد الريال السعودي"
-      });
-
-      const qrReady = (data.branches || []).every(b => Boolean(getBranchTargetUrl(b)));
-      checks.push({
-        ok: qrReady,
-        label: qrReady ? "رموز QR لمواقع الفنادق متصلة وجاهزة" : "تحقق من عناوين مواقع الفنادق لرمز QR"
-      });
-
-      const hasPhones = (data.contactPhones || []).length > 0;
-      checks.push({
-        ok: hasPhones,
-        label: hasPhones ? `قنوات التواصل جاهزة (${data.contactPhones.length} أرقام)` : "لا توجد أرقام تواصل مضافة"
-      });
-
-      const allPassed = checks.every(c => c.ok);
-      return { allPassed, checks };
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        const inp = document.getElementById(targetInputId);
+        if (inp) inp.value = dataUrl;
+        const thumb = document.getElementById(targetThumbId);
+        if (thumb) thumb.src = dataUrl;
+        if (typeof onLoadedCallback === "function") onLoadedCallback(dataUrl);
+        showToast("تم تحميل الصورة يدوياً من الجهاز ومعاينتها");
+      };
+      reader.readAsDataURL(file);
     }
 
-    function runIntegrationDiagnostics(notifyUser = false) {
+    function updateNewUnitManualPreview() {
+      const urlVal = document.getElementById("newUnitImage")?.value.trim();
+      const thumb = document.getElementById("newUnitImgThumb");
+      if (thumb && urlVal) thumb.src = urlVal;
+    }
+
+    function runLiveAuditCheck(notifyUser = false) {
       appData = loadData();
-      const health = evaluateIntegrationHealth(appData);
-      appData.releaseState = appData.releaseState || {};
-      appData.releaseState.lastCheckedAt = new Date().toLocaleTimeString("ar-SA");
+      const activeBookedIds = new Set(
+        (appData.bookings || []).filter(b => b.status !== "ملغي").map(b => b.unitId)
+      );
+
+      let fixedCount = 0;
+      (appData.units || []).forEach(u => {
+        if (u.status === "maintenance") return;
+        const shouldBeBooked = activeBookedIds.has(u.id);
+        if (shouldBeBooked && u.status !== "booked") {
+          u.status = "booked";
+          fixedCount++;
+        } else if (!shouldBeBooked && u.status === "booked") {
+          u.status = "available";
+          fixedCount++;
+        }
+      });
+
+      enforceSAROnly(appData);
+      appData.lastSyncAt = new Date().toLocaleTimeString("ar-SA");
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
 
-      renderBetaAlertBanner(health);
-      renderIntegrationChecksList(health);
+      const lineEl = document.getElementById("liveAuditStatusLine");
+      if (lineEl) {
+        lineEl.textContent = `مراجعة لحظية أوتوماتيكية (${appData.lastSyncAt}) • ${appData.units.length} وحدة • الريال السعودي (ر.س) مفعل • التخزين محلي في هذا المتصفح فقط.`;
+      }
 
       if (notifyUser) {
         showToast(
-          health.allPassed
-            ? "اكتمل الفحص التلقائي: جميع عناصر التكامل والريال السعودي ورموز QR سليمة"
-            : "تم رصد ملاحظة في التكامل — راجع تفاصيل الفحص قبل الاعتماد"
+          fixedCount > 0
+            ? `تمت المراجعة اللحظية وتصحيح حالة ${fixedCount} وحدة تلقائياً`
+            : `اكتملت المراجعة اللحظية (${appData.lastSyncAt}): جميع التعديلات متطابقة`
         );
       }
-      return health;
-    }
-
-    function renderBetaAlertBanner(health) {
-      const bar = document.getElementById("betaAlertBar");
-      const titleEl = document.getElementById("betaAlertTitle");
-      const descEl = document.getElementById("betaAlertDesc");
-      const badgeEl = document.getElementById("betaIntegrationBadge");
-      const btnApprove = document.getElementById("btnApproveRelease");
-      const btnReopen = document.getElementById("btnReopenBeta");
-      if (!bar || !titleEl || !descEl || !badgeEl) return;
-
-      const mode = appData.releaseState?.mode || "beta";
-      const passedCount = health.checks.filter(c => c.ok).length;
-      const totalCount = health.checks.length;
-
-      bar.classList.remove("approved", "warn-issues");
-      if (!health.allPassed) {
-        bar.classList.add("warn-issues");
-      } else if (mode === "approved") {
-        bar.classList.add("approved");
-      }
-
-      if (mode === "approved" && health.allPassed) {
-        titleEl.innerHTML = `
-          <span>✅ النسخة معتمدة نهائياً — الدفع بالريال السعودي (ر.س) ورموز QR والتكامل التلقائي فعال</span>
-          <span class="badge badge-available">معتمدة (${passedCount}/${totalCount})</span>
-        `;
-        descEl.textContent = `تم اعتماد النسخة بتاريخ (${appData.releaseState.approvedAt || "الآن"}) مع مزامنة فورية للوحدات والحجوزات بالريال السعودي.`;
-        if (btnApprove) btnApprove.style.display = "none";
-        if (btnReopen) btnReopen.style.display = "inline-flex";
-      } else {
-        titleEl.innerHTML = `
-          <span>🧪 تنبيه تلقائي: النسخة التجريبية قيد المعاينة قبل الاعتماد النهائي</span>
-          <span class="badge ${health.allPassed ? "badge-maint" : "badge-booked"}">${health.allPassed ? `جاهز للاعتماد (${passedCount}/${totalCount})` : `يتطلب مراجعة (${passedCount}/${totalCount})`}</span>
-        `;
-        descEl.textContent = health.allPassed
-          ? "تم التحقق التلقائي من تكامل الوحدات والحجوزات والعملة الأساسية (الريال السعودي SAR) ورموز QR. راجع اختباراتك ثم اعتمد النسخة النهائية."
-          : "يوجد عنصر يحتاج إلى مراجعة قبل الاعتماد النهائي — افتح لوحة التحكم لفحص التفاصيل.";
-        if (btnApprove) btnApprove.style.display = "inline-flex";
-        if (btnReopen) btnReopen.style.display = "none";
-      }
-
-      badgeEl.textContent = `${passedCount}/${totalCount} مكتمل`;
-    }
-
-    function renderIntegrationChecksList(health) {
-      const wrap = document.getElementById("integrationChecksList");
-      if (!wrap) return;
-      wrap.innerHTML = health.checks.map(c => `
-        <span class="removable-chip" style="border-color:${c.ok ? "rgba(16,185,129,0.4)" : "rgba(239,68,68,0.45)"};">
-          <span>${c.ok ? "✅" : "⚠️"}</span>
-          <span>${c.label}</span>
-        </span>
-      `).join("");
-    }
-
-    function approveBetaRelease() {
-      const health = runIntegrationDiagnostics(false);
-      if (!health.allPassed) {
-        showToast("لا يُنصح بالاعتماد قبل معالجة الملاحظات الظاهرة في فحص التكامل");
-        return;
-      }
-      appData = loadData();
-      appData.releaseState = {
-        mode: "approved",
-        approvedAt: new Date().toLocaleString("ar-SA"),
-        lastCheckedAt: new Date().toLocaleTimeString("ar-SA")
-      };
-      saveData(appData, { silentToast: true });
-      showToast("تم اعتماد النسخة بنجاح بعد التحقق التلقائي من التكامل");
-    }
-
-    function reopenBetaMode() {
-      appData = loadData();
-      appData.releaseState = {
-        mode: "beta",
-        approvedAt: null,
-        lastCheckedAt: new Date().toLocaleTimeString("ar-SA")
-      };
-      saveData(appData, { silentToast: true });
-      showToast("تمت إعادة النظام إلى وضع النسخة التجريبية");
     }
 
     let autoSyncTimer = null;
     function autoIntegrateAndRefresh(showSyncToast = false) {
       if (autoSyncTimer) clearTimeout(autoSyncTimer);
       autoSyncTimer = setTimeout(() => {
+        runLiveAuditCheck(false);
         refreshAllViews();
-        const health = evaluateIntegrationHealth(appData);
-        renderBetaAlertBanner(health);
-        renderIntegrationChecksList(health);
         if (document.getElementById("adminView").classList.contains("active")) {
           renderAdminDashboard();
         }
         if (showSyncToast) {
-          showToast("تم التكامل والتحديث التلقائي الفوري");
+          showToast("تم حفظ التعديل ومراجعته لحظياً");
         }
       }, 30);
     }
 
-    function syncDirectBookingsNow(notify = true) {
-      appData = loadData();
-      refreshAllViews();
-      const health = runIntegrationDiagnostics(false);
-      if (document.getElementById("adminView").classList.contains("active")) {
-        renderAdminDashboard();
-      }
-      if (notify) {
-        showToast(`تمت المزامنة والتكامل السريع (${new Date().toLocaleTimeString("ar-SA")}) • الحالة: ${health.allPassed ? "متكامل" : "يحتاج مراجعة"}`);
-      }
-    }
-
     let appData = loadData();
+    let adminUnlockedInSession = false;
     let activeBookingDiscountPercent = 0;
     let appliedPromoCode = "";
     let durraTapCount = 0;
@@ -2636,13 +2490,11 @@
       const inInp = document.getElementById("defaultCheckInTimeInput");
       const outInp = document.getElementById("defaultCheckOutTimeInput");
       const feeInp = document.getElementById("earlyCheckInFeeInput");
-      const feeLbl = document.getElementById("earlyCheckInFeeLabel");
       const chk = document.getElementById("earlyCheckInEnabledCheckbox");
 
       if (inInp) inInp.value = cfg.checkInTime || "14:00";
       if (outInp) outInp.value = cfg.checkOutTime || "12:00";
       if (feeInp) feeInp.value = cfg.earlyCheckInFeeSAR ?? 75;
-      if (feeLbl) feeLbl.textContent = "تكلفة الدخول المبكر (ر.س)";
       if (chk) chk.checked = cfg.earlyCheckInEnabled !== false;
     }
 
@@ -2659,7 +2511,6 @@
         earlyCheckInFeeSAR: feeSAR
       };
       saveData(appData);
-      showToast("تم حفظ مواعيد الدخول والخروج وتكلفة الدخول المبكر (ر.س) وتحديثها تلقائياً");
     }
 
     function selectHotelDynamically(hotelChoice) {
@@ -2693,10 +2544,10 @@
       if (ind) {
         ind.textContent =
           choice === "درة الحفر 1"
-            ? "فندق درة الحفر 1 (الوحدات والموقع ورمز QR والتفاصيل)"
+            ? `${BRAND_NAME} — فرع 1 (درة الحفر 1)`
             : choice === "درة الحفر 2"
-            ? "فندق درة الحفر 2 (الوحدات والموقع ورمز QR والتفاصيل)"
-            : "كلا الفندقين (درة الحفر 1 ودرة الحفر 2)";
+            ? `${BRAND_NAME} — فرع 2 (درة الحفر 2)`
+            : `${BRAND_NAME} — كلا الفرعين (درة الحفر 1 ودرة الحفر 2)`;
       }
 
       const setBtnActive = (id, active) => {
@@ -2764,7 +2615,7 @@
         btns += `<a href="tel:${telNum}" class="btn btn-gold btn-sm">📞 اتصال مباشر (${rawPhone})</a>`;
       }
       if (waNum) {
-        const msg = encodeURIComponent(`مرحباً، أود الاستفسار عن الشقق المفروشة (أسبوعي / شهري / سنوي) - ${rawPhone}`);
+        const msg = encodeURIComponent(`مرحباً، أود الاستفسار عن ${BRAND_NAME} - ${rawPhone}`);
         btns += `<a href="https://wa.me/${waNum}?text=${msg}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm">💬 واتساب مباشر</a>`;
       }
       actionsEl.innerHTML = btns;
@@ -2785,7 +2636,6 @@
 
       appData.furnishedBanner = { phrase, phone, enabled };
       saveData(appData);
-      showToast("تم حفظ عبارة الشقق المفروشة ورقم الاستفسار وتحديثها تلقائياً");
     }
 
     function renderPublicPhones() {
@@ -2803,7 +2653,7 @@
       grid.innerHTML = list.map(item => {
         const tel = sanitizePhoneForTel(item.phone);
         const wa = sanitizePhoneForWa(item.phone);
-        const waText = encodeURIComponent(`مرحباً (${item.label})، أود الاستفسار بخصوص الحجز في فنادق درة الحفر.`);
+        const waText = encodeURIComponent(`مرحباً (${item.label})، أود الاستفسار بخصوص الحجز في ${BRAND_NAME}.`);
         return `
           <div class="service-card" style="border-color: rgba(212, 175, 55, 0.25);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -2835,7 +2685,6 @@
       });
       saveData(appData);
       e.target.reset();
-      showToast("تمت إضافة رقم الاستفسار وخدمة العملاء وتحديث الصفحة تلقائياً");
     }
 
     function updateHotelPhoneFromAdmin(phoneId) {
@@ -2850,13 +2699,11 @@
       item.phone = phoneVal;
       item.branch = branchVal || item.branch;
       saveData(appData);
-      showToast("تم حفظ تعديل رقم الاستفسار وخدمة العملاء تلقائياً");
     }
 
     function deleteHotelPhone(phoneId) {
       appData.contactPhones = (appData.contactPhones || []).filter(p => p.id !== phoneId);
       saveData(appData);
-      showToast("تم حذف الرقم وتحديث الصفحة تلقائياً");
     }
 
     function renderAdminPhonesTable() {
@@ -2873,7 +2720,7 @@
       tbody.innerHTML = list.map(p => {
         const tel = sanitizePhoneForTel(p.phone);
         const wa = sanitizePhoneForWa(p.phone);
-        const waMsg = encodeURIComponent(`مرحباً ${p.label} - فنادق درة الحفر`);
+        const waMsg = encodeURIComponent(`مرحباً ${p.label} - ${BRAND_NAME}`);
         const branchOpts = branches.map(b =>
           `<option value="${b}" ${p.branch === b ? "selected" : ""}>${b}</option>`
         ).join("");
@@ -2921,7 +2768,7 @@
     function getLayoutInfo(typeName) {
       const map = appData.roomLayouts || {};
       if (map[typeName]) return map[typeName];
-      return { icon: "🛏️🚿", details: typeName || "وحدة فندقية مجهزة" };
+      return { icon: "🛏️🚿", details: typeName || "شقة مخدومة مجهزة" };
     }
 
     function showToast(msg) {
@@ -2960,7 +2807,6 @@
       if (!val) return showToast("يرجى إدخال نص صحيح للشريط المتحرك");
       appData.marqueeText = val;
       saveData(appData);
-      showToast("تم تحديث النص المتحرك أسفل الصفحة تلقائياً");
     }
 
     function syncRoomTypeSelects() {
@@ -3026,7 +2872,6 @@
       if (!typeName || !icon) return showToast("يرجى إدخال الأيقونة المخصصة");
       appData.roomLayouts[typeName] = { icon, details: details || typeName };
       saveData(appData);
-      showToast(`تم تحديث أيقونة ومحتويات (${typeName}) تلقائياً`);
     }
 
     function addCustomLayoutPreset() {
@@ -3036,7 +2881,6 @@
       if (!typeName || !icon) return showToast("أدخل اسم النوع والأيقونة");
       appData.roomLayouts[typeName] = { icon, details: details || typeName };
       saveData(appData);
-      showToast(`تم حفظ النوع (${typeName}) وأيقونته تلقائياً`);
     }
 
     function renderPublicStats() {
@@ -3046,13 +2890,22 @@
       const available = appData.units.filter(u => u.status === "available").length;
       const booked = appData.units.filter(u => u.status === "booked").length;
 
+      document.title = `${BRAND_NAME} | نظام الحجز وإدارة الوحدات`;
+      document.getElementById("topBrandTitle").textContent = BRAND_NAME;
+      document.getElementById("heroMainPill").textContent = `✦ ${BRAND_NAME} • الدفع بالريال السعودي (ر.س)`;
+      document.getElementById("heroMainHeading").innerHTML = `
+        <span onclick="selectHotelDynamically('all')" title="عرض جميع الشقق المخدومة">${BRAND_NAME}</span> —
+        <span onclick="selectHotelDynamically('درة الحفر 1')" title="اضغط لعرض درة الحفر 1">فرع 1</span>
+        و
+        <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض درة الحفر 2">فرع 2</span>
+      `;
       document.getElementById("statTotalUnits").textContent = total;
       document.getElementById("statAvailableUnits").textContent = available;
       document.getElementById("statBookedUnits").textContent = booked;
-      document.getElementById("hotel1Title").textContent = `فندق درة الحفر 1 (${b1Count} وحدة)`;
-      document.getElementById("hotel2Title").textContent = `فندق درة الحفر 2 (${b2Count} وحدة)`;
+      document.getElementById("hotel1Title").textContent = `درة الحفر 1 (${b1Count} وحدة)`;
+      document.getElementById("hotel2Title").textContent = `درة الحفر 2 (${b2Count} وحدة)`;
       document.getElementById("headerCurrencySub").textContent =
-        "تكامل تلقائي سريع • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري";
+        `${BRAND_NAME} • الدفع بالريال السعودي (ر.س) فقط • حجز يومي وأسبوعي وشهري`;
     }
 
     function renderHotelBanners() {
@@ -3076,13 +2929,13 @@
           <img class="hotel-cover-img" src="${b.image}" alt="${b.name}" onerror="this.src='https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1000&q=80'" />
           <div class="hotel-banner-info">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-              <h3 class="hotel-name-link" style="font-size:1.3rem; font-weight:900; color:var(--gold-light);" onclick="selectHotelDynamically('${b.name}')">${b.name}</h3>
+              <h3 class="hotel-name-link" style="font-size:1.25rem; font-weight:900; color:var(--gold-light);" onclick="selectHotelDynamically('${b.name}')">${BRAND_NAME} — ${b.name}</h3>
               <span class="badge badge-gold">${totalInHotel} وحدة (${availInHotel} متاحة)</span>
             </div>
             <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:8px;">📍 ${b.location}</p>
             ${coordsText ? `<div class="geo-coords">${coordsText}</div>` : ""}
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold btn-sm" onclick="selectHotelDynamically('${b.name}')">تصفية وعرض محتويات ${b.name}</button>
+              <button type="button" class="btn btn-gold btn-sm" onclick="selectHotelDynamically('${b.name}')">تصفية وعرض وحدات ${b.name}</button>
               <a href="${targetUrl}" target="_blank" rel="noopener" class="btn btn-outline-gold btn-sm">فتح الموقع الجغرافي</a>
             </div>
           </div>
@@ -3152,7 +3005,7 @@
         const layout = getLayoutInfo(u.type);
         return `
           <div class="unit-card">
-            <div class="unit-img-wrap ${isAvailable ? "clickable-img" : ""}" onclick="handleRoomImageClick('${u.id}')" title="${isAvailable ? "اضغط على الصورة لحجز الغرفة مباشرة" : ""}">
+            <div class="unit-img-wrap ${isAvailable ? "clickable-img" : ""}" onclick="handleRoomImageClick('${u.id}')" title="${isAvailable ? "اضغط على الصورة لحجز الوحدة مباشرة" : ""}">
               <img src="${u.image}" alt="وحدة ${u.number}" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
               <span class="unit-branch-tag">${u.branch}</span>
               <span class="unit-status-tag">${getStatusBadge(u.status)}</span>
@@ -3523,7 +3376,7 @@
       saveData(appData, { silentToast: true });
 
       closeModal("bookingModal");
-      showToast(`تم تأكيد حجزك (${formatSAR(calc.totalSAR)}) وتكامله تلقائياً! رقم الحجز: ${bookingId}`);
+      showToast(`تم تأكيد حجزك (${formatSAR(calc.totalSAR)})! رقم الحجز: ${bookingId}`);
     }
 
     function formatBookingTotalDisplay(b) {
@@ -3609,7 +3462,7 @@
 
       saveData(appData, { silentToast: true });
       e.target.reset();
-      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName} وتكامله تلقائياً`);
+      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName}`);
     }
 
     function lookupBookingFromBox(silentIfEmpty = false) {
@@ -3685,9 +3538,9 @@
           </div>
           <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
             العميل: <strong>${b.guestName}</strong> (${b.guestPhone})<br/>
-            الفندق والوحدة: <strong>${b.branch} - وحدة ${b.unitNumber}</strong> (${b.unitType})<br/>
-            النظام والفترة: ${b.periodSummary || `${b.nights} ليالي`} (${b.checkIn} إلى ${b.checkOut} • دخول ${b.checkInTime || "14:00"} / خروج ${b.checkOutTime || "12:00"})<br/>
-            ${b.earlyCheckIn ? `دخول مبكر • ` : ""}الإجمالي: <strong>${formatBookingTotalDisplay(b)}</strong> • الدفع: ${b.paymentMethod}
+            الفرع والوحدة: <strong>${b.branch} - وحدة ${b.unitNumber}</strong> (${b.unitType})<br/>
+            النظام والفترة: ${b.periodSummary || `${b.nights} ليالي`} (${b.checkIn} إلى ${b.checkOut})<br/>
+            الإجمالي: <strong>${formatBookingTotalDisplay(b)}</strong> • الدفع: ${b.paymentMethod}
           </p>
           ${
             b.status !== "ملغي"
@@ -3713,7 +3566,7 @@
       saveData(appData, { silentToast: true });
       lookupBookingFromBox(true);
       searchBookingsForCancel();
-      showToast(`تم إلغاء الحجز ${bookingId} وإتاحة الوحدة ${booking.unitNumber} تلقائياً`);
+      showToast(`تم إلغاء الحجز ${bookingId} وإتاحة الوحدة ${booking.unitNumber}`);
     }
 
     function setBookingStatusFromAdmin(bookingId, newStatus) {
@@ -3733,7 +3586,6 @@
       }
 
       saveData(appData, { silentToast: true });
-      showToast(`تم تحديث حالة الحجز ${bookingId} إلى: ${newStatus} وتكامله تلقائياً`);
     }
 
     function deleteBookingFromAdmin(bookingId) {
@@ -3749,38 +3601,45 @@
       }
 
       saveData(appData, { silentToast: true });
-      showToast(`تم حذف سجل الحجز ${bookingId} وتحديث حالة الوحدة تلقائياً`);
-    }
-
-    function isAdminAuthenticated() {
-      return sessionStorage.getItem(ADMIN_AUTH_KEY) === "true";
     }
 
     function openAdminLogin(e) {
       if (e) e.preventDefault();
-      if (isAdminAuthenticated()) {
-        showAdminPanel();
-      } else {
-        document.getElementById("adminPasswordInput").value = "";
-        openModal("adminLoginModal");
-      }
+      document.getElementById("adminPasswordInput").value = "";
+      openModal("adminLoginModal");
     }
 
     function verifyAdminLogin(e) {
       e.preventDefault();
+      appData = loadData();
       const pass = document.getElementById("adminPasswordInput").value;
-      if (pass === ADMIN_PASS) {
-        sessionStorage.setItem(ADMIN_AUTH_KEY, "true");
+      const expected = appData.adminPassword || DEFAULT_ADMIN_PASS;
+      if (pass === expected) {
+        adminUnlockedInSession = true;
         closeModal("adminLoginModal");
         showAdminPanel();
-        showToast("مرحباً بك في شاشة التحكم الموحدة لفنادق درة الحفر 1 و 2");
+        showToast(`مرحباً بك في لوحة تحكم ${BRAND_NAME}`);
       } else {
         showToast("كلمة المرور غير صحيحة");
       }
     }
 
+    function lockAdminPanelSilently() {
+      adminUnlockedInSession = false;
+      const adminEl = document.getElementById("adminView");
+      if (adminEl && adminEl.classList.contains("active")) {
+        adminEl.classList.remove("active");
+        document.getElementById("publicView").style.display = "block";
+        refreshAllViews();
+      }
+    }
+
     function showAdminPanel() {
+      if (!adminUnlockedInSession) {
+        return openAdminLogin();
+      }
       appData = loadData();
+      runLiveAuditCheck(false);
       document.getElementById("publicView").style.display = "none";
       document.getElementById("adminView").classList.add("active");
       renderAdminDashboard();
@@ -3791,21 +3650,48 @@
       if (window.location.hash === "#admin") {
         history.replaceState(null, "", window.location.pathname + window.location.search);
       }
-      document.getElementById("adminView").classList.remove("active");
-      document.getElementById("publicView").style.display = "block";
-      refreshAllViews();
+      const wasAdminOpen = document.getElementById("adminView").classList.contains("active");
+      lockAdminPanelSilently();
+      if (wasAdminOpen) {
+        showToast("تم قفل لوحة التحكم أوتوماتيكياً عند الخروج");
+      }
     }
 
     function logoutAdmin() {
-      sessionStorage.removeItem(ADMIN_AUTH_KEY);
-      switchToPublic();
-      showToast("تم تسجيل الخروج من لوحة التحكم");
+      lockAdminPanelSilently();
+      showToast("تم قفل لوحة التحكم وتسجيل الخروج أوتوماتيكياً");
+    }
+
+    function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      appData = loadData();
+      const cur = document.getElementById("currentAdminPassInput").value;
+      const next = document.getElementById("newAdminPassInput").value;
+      const conf = document.getElementById("confirmAdminPassInput").value;
+      const currentStored = appData.adminPassword || DEFAULT_ADMIN_PASS;
+
+      if (cur !== currentStored) {
+        return showToast("كلمة المرور الحالية غير صحيحة");
+      }
+      if (next.length < 4) {
+        return showToast("يجب أن تكون كلمة المرور الجديدة 4 أحرف أو أكثر");
+      }
+      if (next !== conf) {
+        return showToast("تأكيد كلمة المرور الجديدة غير متطابق");
+      }
+
+      appData.adminPassword = next;
+      saveData(appData, { silentToast: true });
+      e.target.reset();
+      showToast("تم تغيير كلمة مرور لوحة التحكم بنجاح");
     }
 
     function resetSystemToDefault() {
+      const currentPass = appData.adminPassword || DEFAULT_ADMIN_PASS;
       appData = createInitialData();
+      appData.adminPassword = currentPass;
       saveData(appData, { silentToast: true });
-      showToast("تمت استعادة البيانات الافتراضية وتحديث التكامل تلقائياً");
+      showToast("تمت استعادة البيانات الافتراضية");
     }
 
     function switchAdminTab(tabId, btnEl) {
@@ -3823,7 +3709,6 @@
       }
       appData.stayPricing = { weeklyNights: w, monthlyNights: m };
       saveData(appData);
-      showToast(`تم حفظ معاملات التسعير وتحديثها تلقائياً: الأسبوع = ${w} ليالٍ ، الشهر = ${m} ليلة`);
     }
 
     function renderPriceComparisonEditor() {
@@ -3850,7 +3735,7 @@
       }).join("");
 
       const syncEl = document.getElementById("lastChannelSyncTime");
-      if (syncEl) syncEl.textContent = `آخر مزامنة: ${appData.lastSyncAt || "الآن"}`;
+      if (syncEl) syncEl.textContent = `آخر مراجعة: ${appData.lastSyncAt || "الآن"}`;
     }
 
     function saveChannelMultipliers() {
@@ -3861,7 +3746,6 @@
         }
       });
       saveData(appData);
-      showToast("تم حفظ إعدادات الربط الديناميكي وتحديث تنبيهات الأسعار تلقائياً");
     }
 
     function syncChannelsNow() {
@@ -3870,7 +3754,6 @@
         if (!Number.isNaN(inputVal)) ch.diffPercent = inputVal;
       });
       saveData(appData);
-      showToast("تمت مزامنة الأسعار عبر منصات الحجز وتحديث تنبيهات الارتفاع والانخفاض تلقائياً");
     }
 
     function renderChannelAlertsSummary() {
@@ -3984,14 +3867,11 @@
 
       const liveBadge = document.getElementById("liveBookingsSyncBadge");
       if (liveBadge) {
-        liveBadge.textContent = `● التكامل التلقائي نشط (مزامنة: ${appData.lastSyncAt || "الآن"})`;
+        liveBadge.textContent = `● مراجعة لحظية نشطة (${appData.lastSyncAt || "الآن"})`;
       }
     }
 
     function renderAdminDashboard() {
-      const health = evaluateIntegrationHealth(appData);
-      renderBetaAlertBanner(health);
-      renderIntegrationChecksList(health);
       renderAdminStatistics();
       syncAdminNewBookingControls();
       syncCheckInOutAdminInputs();
@@ -4038,10 +3918,13 @@
               <input type="text" class="input" style="width:105px; padding:6px 10px; font-weight:800; color:var(--gold-light);" id="num-${u.id}" value="${u.number}" placeholder="رقم الشقة" />
             </td>
             <td>
-              <img src="${u.image}" alt="وحدة ${u.number}" id="rowImgThumb-${u.id}" style="width:54px; height:38px; object-fit:cover; border-radius:6px; border:1px solid var(--border); display:block;" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
+              <img src="${u.image}" alt="وحدة ${u.number}" id="rowImgThumb-${u.id}" style="width:56px; height:40px; object-fit:cover; border-radius:6px; border:1px solid var(--border); display:block;" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
             </td>
             <td>
-              <input type="url" class="input" style="width:185px; padding:6px 10px;" id="img-${u.id}" value="${u.image || ""}" placeholder="https://..." oninput="previewRowRoomImage('${u.id}')" />
+              <input type="url" class="input" style="width:190px; padding:6px 10px;" id="img-${u.id}" value="${u.image || ""}" placeholder="https://..." oninput="previewRowRoomImage('${u.id}')" />
+              <div class="manual-upload-row">
+                <input type="file" class="file-input-compact" accept="image/*" onchange="handleManualImageUpload(this, 'img-${u.id}', 'rowImgThumb-${u.id}')" />
+              </div>
             </td>
             <td>
               <select class="select" style="width:190px; padding:6px 10px;" id="type-${u.id}" onchange="previewRowLayoutIcon('${u.id}')">
@@ -4106,7 +3989,7 @@
       unit.type = newType;
       unit.price = inputVal;
       unit.status = newStatus;
-      unit.description = `فندق ${unit.branch} • وحدة رقم ${newNumber}`;
+      unit.description = `${BRAND_NAME} • وحدة رقم ${newNumber}`;
 
       if (oldNumber !== newNumber) {
         (appData.bookings || []).forEach(b => {
@@ -4117,14 +4000,14 @@
       }
 
       saveData(appData, { silentToast: true });
-      showToast(`تم تحديث رقم الشقة إلى (${newNumber}) وبيانات الوحدة وتكاملها تلقائياً`);
+      showToast(`تم حفظ وتحديث الشقة (${newNumber}) ومراجعتها لحظياً`);
     }
 
     function deleteUnitFromAdmin(unitId) {
       appData = loadData();
       appData.units = appData.units.filter(u => u.id !== unitId);
       saveData(appData, { silentToast: true });
-      showToast("تم حذف الوحدة وتحديث التكامل تلقائياً");
+      showToast("تم حذف الوحدة ومراجعتها لحظياً");
     }
 
     function handleAddUnit(e) {
@@ -4151,7 +4034,8 @@
 
       saveData(appData, { silentToast: true });
       e.target.reset();
-      showToast(`تمت إضافة الوحدة ${number} في ${branch} وتحديثها تلقائياً`);
+      updateNewUnitManualPreview();
+      showToast(`تمت إضافة الوحدة ${number} في ${branch} ومراجعتها لحظياً`);
     }
 
     function renderAdminBookingsTable() {
@@ -4232,7 +4116,6 @@
 
       saveData(appData);
       e.target.reset();
-      showToast(`تم حفظ كود الخصم ${code} بنسبة ${discount}% وتحديثه تلقائياً`);
     }
 
     function renderAdminPromoTable() {
@@ -4270,7 +4153,6 @@
       appData.paymentMethods.push(val);
       saveData(appData);
       e.target.reset();
-      showToast("تمت إضافة طريقة الدفع وتحديثها تلقائياً");
     }
 
     function handleAddService(e) {
@@ -4281,7 +4163,6 @@
       appData.services.push({ title, desc });
       saveData(appData);
       e.target.reset();
-      showToast("تمت إضافة الخدمة الفندقية وتحديثها تلقائياً");
     }
 
     function renderAdminPaymentsAndServices() {
@@ -4314,7 +4195,6 @@
       const chk = document.getElementById("showLocationQrCheckbox");
       appData.showLocationQr = chk ? chk.checked : true;
       saveData(appData);
-      showToast(appData.showLocationQr ? "تم تفعيل عرض رموز QR لمواقع الفنادق" : "تم إخفاء رموز QR لمواقع الفنادق من الواجهة العامة");
     }
 
     function renderAdminBranchesEditor() {
@@ -4327,7 +4207,7 @@
         const targetUrl = getBranchTargetUrl(b);
         return `
         <div class="summary-box" style="margin:0;">
-          <h4 style="color:var(--gold-light); margin-bottom:10px;">${b.name}</h4>
+          <h4 style="color:var(--gold-light); margin-bottom:10px;">${BRAND_NAME} — ${b.name}</h4>
           <div class="field-group">
             <label>وصف الموقع والعنوان</label>
             <input type="text" class="input" id="bLoc-${idx}" value="${b.location}" />
@@ -4347,8 +4227,12 @@
             <input type="url" class="input" id="bMap-${idx}" value="${b.mapUrl}" />
           </div>
           <div class="field-group">
-            <label>رابط صورة الفرع</label>
-            <input type="url" class="input" id="bImg-${idx}" value="${b.image}" />
+            <label>صورة الفرع (رفع يدوي من الجهاز أو رابط)</label>
+            <input type="url" class="input" id="bImg-${idx}" value="${b.image}" oninput="previewBranchManualImg(${idx})" />
+            <div class="manual-upload-row">
+              <input type="file" class="file-input-compact" accept="image/*" onchange="handleManualImageUpload(this, 'bImg-${idx}', 'bThumb-${idx}')" />
+              <img id="bThumb-${idx}" src="${b.image}" alt="${b.name}" style="width:54px; height:38px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />
+            </div>
           </div>
           <div class="layout-banner" style="margin-bottom:12px;">
             <img src="${qrSrc}" alt="QR ${b.name}" style="width:74px; height:74px; background:#fff; padding:4px; border-radius:8px; flex-shrink:0;" />
@@ -4358,12 +4242,18 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold btn-sm" onclick="saveBranchEdit(${idx})">حفظ بيانات وموقع و QR ${b.name}</button>
+            <button type="button" class="btn btn-gold btn-sm" onclick="saveBranchEdit(${idx})">حفظ الموقع و QR وصورة ${b.name}</button>
             <button type="button" class="btn btn-info btn-sm" onclick="printBranchQr(${idx})">🖨️ طباعة QR</button>
           </div>
         </div>
       `;
       }).join("");
+    }
+
+    function previewBranchManualImg(idx) {
+      const val = document.getElementById(`bImg-${idx}`)?.value.trim();
+      const thumb = document.getElementById(`bThumb-${idx}`);
+      if (thumb && val) thumb.src = val;
     }
 
     function saveBranchEdit(idx) {
@@ -4379,7 +4269,6 @@
       appData.branches[idx].mapUrl = mapUrl;
       appData.branches[idx].image = document.getElementById(`bImg-${idx}`).value.trim();
       saveData(appData);
-      showToast(`تم حفظ الموقع الجغرافي ورمز QR وصورة ${appData.branches[idx].name} وتحديثها تلقائياً`);
     }
 
     function refreshAllViews() {
@@ -4393,10 +4282,20 @@
       applyDynamicHotelVisibility();
       renderPublicPhones();
       renderMarquee();
-      const health = evaluateIntegrationHealth(appData);
-      renderBetaAlertBanner(health);
-      renderIntegrationChecksList(health);
     }
+
+    // قفل لوحة التحكم أوتوماتيكياً عند مغادرة التبويب أو النافذة
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && adminUnlockedInSession) {
+        lockAdminPanelSilently();
+      }
+    });
+
+    window.addEventListener("blur", () => {
+      if (adminUnlockedInSession && !document.getElementById("adminLoginModal").classList.contains("active")) {
+        lockAdminPanelSilently();
+      }
+    });
 
     window.addEventListener("storage", (ev) => {
       if (ev.key === STORAGE_KEY) {
@@ -4422,6 +4321,7 @@
       }
     });
 
+    runLiveAuditCheck(false);
     refreshAllViews();
     if (window.location.hash === "#admin") {
       openAdminLogin();
