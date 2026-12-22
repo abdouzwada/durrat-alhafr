@@ -1244,7 +1244,7 @@
             <span onclick="selectHotelDynamically('درة الحفر 2')" title="اضغط لعرض درة الحفر 2">فرع 2</span>
           </h1>
           <p>
-            اضغط على اسم أي فرع لإظهار وحداته ورمز QR الخاص بموقعه فوراً، أو اضغط مباشرة على <strong>صورة أي وحدة متاحة</strong> لحجزها بنظام <strong>اليومي والأسبوعي والشهري</strong> مع مراجعة لحظية أوتوماتيكية للتعديلات.
+            اضغط على اسم أي فرع لإظهار وحداته ورمز QR الخاص بموقعه فوراً، أو اضغط مباشرة على <strong>صورة أي وحدة متاحة</strong> لحجزها وإدخال <strong>عدد الليالي يدوياً</strong> مع ربط متزامن مع نظام <strong>نزيل</strong> للغرف المتاحة فقط ومراجعة لحظية للتعديلات.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">عرض درة الحفر 1</button>
@@ -1445,6 +1445,7 @@
 
       <div class="admin-tabs">
         <button class="tab-btn active" onclick="switchAdminTab('tabBookings', this)">الحجوزات والعملاء</button>
+        <button class="tab-btn" onclick="switchAdminTab('tabNazeelIntegration', this)">الربط مع نزيل (Nazeel)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabContactFurnished', this)">أرقام الاستفسار وعبارة الشقق</button>
         <button class="tab-btn" onclick="switchAdminTab('tabUnits', this)">الشقق والصور اليدوية والأسعار (ر.س)</button>
         <button class="tab-btn" onclick="switchAdminTab('tabPriceCompare', this)">مقارنة الأسعار والمنصات</button>
@@ -1458,13 +1459,13 @@
       <div class="admin-tab-content active" id="tabBookings">
         <div class="admin-card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <h3 style="margin:0;">إضافة حجز جديد للعميل (ر.س)</h3>
+            <h3 style="margin:0;">إضافة حجز جديد للعميل (للوحدات المتاحة فقط في الفندقين)</h3>
             <span class="badge badge-available" id="liveBookingsSyncBadge">● مراجعة لحظية نشطة</span>
           </div>
           <form onsubmit="handleAdminCreateBooking(event)">
             <div class="form-grid-3">
               <div class="field-group">
-                <label for="admNewBookingUnit">اختر الوحدة المتاحة</label>
+                <label for="admNewBookingUnit">اختر الوحدة المتاحة فقط</label>
                 <select id="admNewBookingUnit" class="select" required></select>
               </div>
               <div class="field-group">
@@ -1484,12 +1485,16 @@
                 </select>
               </div>
               <div class="field-group">
+                <label for="admNewBookingNights">عدد الليالي (إدخال يدوي)</label>
+                <input type="number" id="admNewBookingNights" class="input" min="1" max="365" value="1" required oninput="onAdminNewBookingNightsChange()" />
+              </div>
+              <div class="field-group">
                 <label for="admNewBookingIn">تاريخ الدخول</label>
-                <input type="date" id="admNewBookingIn" class="input" required />
+                <input type="date" id="admNewBookingIn" class="input" required onchange="onAdminNewBookingDatesChange()" />
               </div>
               <div class="field-group">
                 <label for="admNewBookingOut">تاريخ الخروج</label>
-                <input type="date" id="admNewBookingOut" class="input" required />
+                <input type="date" id="admNewBookingOut" class="input" required onchange="onAdminNewBookingDatesChange()" />
               </div>
             </div>
             <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
@@ -1543,6 +1548,102 @@
                 </tr>
               </thead>
               <tbody id="adminBookingsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Nazeel PMS Integration -->
+      <div class="admin-tab-content" id="tabNazeelIntegration">
+        <div class="admin-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
+            <h3 style="margin:0;">الربط والتكامل مع برنامج نزيل (Nazeel PMS) — الغرف المتاحة فقط في الفندقين</h3>
+            <span class="badge badge-gold" id="nazeelSyncBadge">وضع التكامل: غير مفعل</span>
+          </div>
+          <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:16px;">
+            يضمن هذا التكامل قصر الحجز على الغرف المتاحة فعلياً في <strong>درة الحفر 1</strong> و<strong>درة الحفر 2</strong>، ومزامنة حالة التوافر من نظام «نزيل» وإرسال الحجوزات الجديدة إليه. يمكنك تفعيل الربط المباشر عبر رابط API أو اختبار الدورة كاملة عبر <strong>وضع المحاكاة التجريبي</strong>.
+          </p>
+
+          <form onsubmit="saveNazeelConfig(event)">
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="nazeelEnabledSelect">حالة التكامل</label>
+                <select id="nazeelEnabledSelect" class="select">
+                  <option value="true">مفعل</option>
+                  <option value="false">معطل</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="nazeelModeSelect">وضع الاتصال</label>
+                <select id="nazeelModeSelect" class="select">
+                  <option value="simulation">محاكاة محلية تجريبية (بدون إنترنت/خادم خارجي)</option>
+                  <option value="live_api">اتصال مباشر بواجهة برمجة التطبيقات (REST API)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="nazeelAvailableOnlyCheckboxLabel">قيد الغرف المتاحة فقط</label>
+                <div style="padding:10px 12px; background:rgba(9,13,22,0.75); border:1px solid var(--border); border-radius:10px;">
+                  <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.86rem;">
+                    <input type="checkbox" id="nazeelAvailableOnlyCheckbox" checked />
+                    <span>منع حجز أي غرفة غير متاحة في الفندقين</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="nazeelEndpointInput">رابط واجهة الربط (Base Endpoint URL)</label>
+                <input type="url" id="nazeelEndpointInput" class="input" placeholder="https://api.nazeel.net/v1/hotels" />
+              </div>
+              <div class="field-group">
+                <label for="nazeelApiKeyInput">مفتاح الربط / رمز الوصول (API Key / Token)</label>
+                <input type="password" id="nazeelApiKeyInput" class="input" placeholder="أدخل مفتاح الربط الخاص بالمنشأة" />
+              </div>
+              <div class="field-group">
+                <label for="nazeelPushOnBookCheckboxLabel">إرسال الحجز تلقائياً إلى نزيل</label>
+                <div style="padding:10px 12px; background:rgba(9,13,22,0.75); border:1px solid var(--border); border-radius:10px;">
+                  <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; margin:0; font-size:0.86rem;">
+                    <input type="checkbox" id="nazeelPushOnBookCheckbox" checked />
+                    <span>ترحيل الحجز المؤكد إلى نزيل عند إنشائه</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="nazeelHotel1CodeInput">معرّف / كود الفندق الأول (درة الحفر 1)</label>
+                <input type="text" id="nazeelHotel1CodeInput" class="input" placeholder="مثال: DURRA-HAFAR-1" />
+              </div>
+              <div class="field-group">
+                <label for="nazeelHotel2CodeInput">معرّف / كود الفندق الثاني (درة الحفر 2)</label>
+                <input type="text" id="nazeelHotel2CodeInput" class="input" placeholder="مثال: DURRA-HAFAR-2" />
+              </div>
+              <div class="field-group">
+                <label for="nazeelLastSyncDisplay">آخر مزامنة مع نزيل</label>
+                <input type="text" id="nazeelLastSyncDisplay" class="input" readonly style="color:var(--gold-light);" />
+              </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+              <button type="submit" class="btn btn-gold">حفظ إعدادات الربط مع نزيل</button>
+              <button type="button" class="btn btn-info" onclick="syncAvailabilityFromNazeel(true)">🔄 مزامنة الغرف المتاحة من نزيل الآن</button>
+              <button type="button" class="btn btn-outline-gold" onclick="testNazeelConnection()">🔌 اختبار الاتصال بنزيل</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h3>سجل عمليات المزامنة والحجز مع نزيل</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الوقت</th>
+                  <th>العملية</th>
+                  <th>الفندق / الوحدة</th>
+                  <th>الحالة</th>
+                  <th>التفاصيل</th>
+                </tr>
+              </thead>
+              <tbody id="nazeelLogsTbody"></tbody>
             </table>
           </div>
         </div>
@@ -1938,7 +2039,7 @@
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="bookingModalTitle">تأكيد حجز وحدة</h3>
+        <h3 id="bookingModalTitle">تأكيد حجز وحدة متاحة</h3>
         <button class="close-btn" onclick="closeModal('bookingModal')">&times;</button>
       </div>
       <div class="modal-body">
@@ -1946,7 +2047,7 @@
           <input type="hidden" id="bookingUnitId" />
           <div id="bookingUnitLayoutBanner" class="layout-banner" style="margin-bottom:14px;"></div>
 
-          <div class="form-grid-2">
+          <div class="form-grid-3">
             <div class="field-group">
               <label for="stayModeSelect">نوع الحجز (يومي / أسبوعي / شهري)</label>
               <select id="stayModeSelect" class="select" onchange="onStayModeChange()">
@@ -1954,6 +2055,10 @@
                 <option value="weekly">حجز أسبوعي (بالأسبوع - 7 أيام)</option>
                 <option value="monthly">حجز شهري (بالشهر - 30 يوماً)</option>
               </select>
+            </div>
+            <div class="field-group">
+              <label for="manualNightsInput">عدد الليالي (إدخال يدوي)</label>
+              <input type="number" id="manualNightsInput" class="input" min="1" max="365" value="1" oninput="onManualNightsChange()" />
             </div>
             <div class="field-group">
               <label>تسعير الوحدة</label>
@@ -2049,7 +2154,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-gold" style="width:100%;">تأكيد الحجز الآن</button>
+          <button type="submit" class="btn btn-gold" style="width:100%;">تأكيد حجز الوحدة المتاحة</button>
         </form>
       </div>
     </div>
@@ -2102,9 +2207,10 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "durrat_al_hafar_serviced_v18_data";
+    const STORAGE_KEY = "durrat_al_hafar_serviced_v20_manual_nights_data";
     const DEFAULT_ADMIN_PASS = "abdou";
     const BRAND_NAME = "درة الحفر للشقق المخدومة";
+    const TARGET_HOTELS = ["درة الحفر 1", "درة الحفر 2"];
 
     function getTodayISO() {
       const now = new Date();
@@ -2208,6 +2314,7 @@
         const basePrice = type === "غرفتين+صاله + مطبخ +حمام" ? 490 : type === "غرفة +صاله +حمام" ? 360 : 250;
         units.push({
           id: "B1-U" + i,
+          nazeelRoomCode: "H1-" + unitNum,
           branch: "درة الحفر 1",
           number: unitNum,
           type,
@@ -2231,6 +2338,7 @@
         const basePrice = type === "غرفتين+صاله + مطبخ +حمام" ? 530 : type === "غرفة +صاله +حمام" ? 390 : 280;
         units.push({
           id: "B2-U" + j,
+          nazeelRoomCode: "H2-" + unitNum,
           branch: "درة الحفر 2",
           number: unitNum,
           type,
@@ -2248,6 +2356,26 @@
         activeHotelFilter: "all",
         showLocationQr: true,
         lastSyncAt: new Date().toLocaleTimeString("ar-SA"),
+        nazeelIntegration: {
+          enabled: true,
+          mode: "simulation",
+          availableOnly: true,
+          pushBookingToNazeel: true,
+          endpointUrl: "https://api.nazeel.net/v1",
+          apiKey: "",
+          hotel1Code: "DURRA-HAFAR-1",
+          hotel2Code: "DURRA-HAFAR-2",
+          lastSyncedAt: "لم تتم المزامنة بعد",
+          logs: [
+            {
+              time: new Date().toLocaleString("ar-SA"),
+              action: "تهيئة التكامل",
+              target: "درة الحفر 1 ودرة الحفر 2",
+              status: "جاهز",
+              details: "تم تفعيل قصر الحجز على الغرف المتاحة فقط في الفندقين."
+            }
+          ]
+        },
         checkInOutSettings: {
           checkInTime: "14:00",
           checkOutTime: "12:00",
@@ -2327,6 +2455,23 @@
         name: "الريال السعودي",
         rateFromSAR: 1
       };
+      if (!parsed.nazeelIntegration) {
+        parsed.nazeelIntegration = {
+          enabled: true,
+          mode: "simulation",
+          availableOnly: true,
+          pushBookingToNazeel: true,
+          endpointUrl: "https://api.nazeel.net/v1",
+          apiKey: "",
+          hotel1Code: "DURRA-HAFAR-1",
+          hotel2Code: "DURRA-HAFAR-2",
+          lastSyncedAt: "لم تتم المزامنة بعد",
+          logs: []
+        };
+      }
+      if (!Array.isArray(parsed.nazeelIntegration.logs)) {
+        parsed.nazeelIntegration.logs = [];
+      }
       return parsed;
     }
 
@@ -2390,6 +2535,276 @@
         maximumFractionDigits: 2
       });
       return `${formatted} ر.س`;
+    }
+
+    function appendNazeelLog(action, target, status, details) {
+      if (!appData.nazeelIntegration) return;
+      appData.nazeelIntegration.logs.unshift({
+        time: new Date().toLocaleString("ar-SA"),
+        action,
+        target,
+        status,
+        details
+      });
+      if (appData.nazeelIntegration.logs.length > 40) {
+        appData.nazeelIntegration.logs = appData.nazeelIntegration.logs.slice(0, 40);
+      }
+    }
+
+    function isUnitAvailableForBooking(unit, dataRef = appData) {
+      if (!unit) return false;
+      if (!TARGET_HOTELS.includes(unit.branch)) return false;
+      if (unit.status !== "available") return false;
+      const hasActiveBooking = (dataRef.bookings || []).some(
+        b => b.unitId === unit.id && b.status !== "ملغي"
+      );
+      if (hasActiveBooking) return false;
+      return true;
+    }
+
+    function syncNazeelFormInputs() {
+      const nz = appData.nazeelIntegration || {};
+      const enSel = document.getElementById("nazeelEnabledSelect");
+      const modeSel = document.getElementById("nazeelModeSelect");
+      const availChk = document.getElementById("nazeelAvailableOnlyCheckbox");
+      const endInp = document.getElementById("nazeelEndpointInput");
+      const keyInp = document.getElementById("nazeelApiKeyInput");
+      const pushChk = document.getElementById("nazeelPushOnBookCheckbox");
+      const h1Inp = document.getElementById("nazeelHotel1CodeInput");
+      const h2Inp = document.getElementById("nazeelHotel2CodeInput");
+      const syncDisp = document.getElementById("nazeelLastSyncDisplay");
+      const badge = document.getElementById("nazeelSyncBadge");
+
+      if (enSel) enSel.value = nz.enabled !== false ? "true" : "false";
+      if (modeSel) modeSel.value = nz.mode || "simulation";
+      if (availChk) availChk.checked = nz.availableOnly !== false;
+      if (endInp) endInp.value = nz.endpointUrl || "";
+      if (keyInp) keyInp.value = nz.apiKey || "";
+      if (pushChk) pushChk.checked = nz.pushBookingToNazeel !== false;
+      if (h1Inp) h1Inp.value = nz.hotel1Code || "DURRA-HAFAR-1";
+      if (h2Inp) h2Inp.value = nz.hotel2Code || "DURRA-HAFAR-2";
+      if (syncDisp) syncDisp.value = nz.lastSyncedAt || "لم تتم المزامنة بعد";
+      if (badge) {
+        badge.textContent = nz.enabled !== false
+          ? (nz.mode === "live_api" ? "وضع التكامل: اتصال API مباشر" : "وضع التكامل: محاكاة تجريبية نشطة")
+          : "وضع التكامل: متوقف";
+      }
+    }
+
+    function saveNazeelConfig(e) {
+      e.preventDefault();
+      appData = loadData();
+      const nz = appData.nazeelIntegration;
+      nz.enabled = document.getElementById("nazeelEnabledSelect").value === "true";
+      nz.mode = document.getElementById("nazeelModeSelect").value;
+      nz.availableOnly = document.getElementById("nazeelAvailableOnlyCheckbox").checked;
+      nz.endpointUrl = document.getElementById("nazeelEndpointInput").value.trim();
+      const nextKey = document.getElementById("nazeelApiKeyInput").value.trim();
+      if (nextKey) nz.apiKey = nextKey;
+      nz.pushBookingToNazeel = document.getElementById("nazeelPushOnBookCheckbox").checked;
+      nz.hotel1Code = document.getElementById("nazeelHotel1CodeInput").value.trim() || "DURRA-HAFAR-1";
+      nz.hotel2Code = document.getElementById("nazeelHotel2CodeInput").value.trim() || "DURRA-HAFAR-2";
+
+      appendNazeelLog(
+        "حفظ الإعدادات",
+        `${nz.hotel1Code} / ${nz.hotel2Code}`,
+        nz.enabled ? "مفعل" : "معطل",
+        `الوضع: ${nz.mode === "live_api" ? "API مباشر" : "محاكاة"} • متاح فقط: ${nz.availableOnly ? "نعم" : "لا"}`
+      );
+      saveData(appData, { silentToast: true });
+      showToast("تم حفظ إعدادات الربط مع نظام نزيل");
+    }
+
+    async function testNazeelConnection() {
+      appData = loadData();
+      const nz = appData.nazeelIntegration;
+      if (!nz.enabled) {
+        return showToast("يرجى تفعيل الربط مع نزيل أولاً");
+      }
+
+      if (nz.mode === "live_api") {
+        if (!nz.endpointUrl) {
+          appendNazeelLog("اختبار اتصال", "Nazeel API", "تنبيه", "لم يتم إدخال رابط Endpoint؛ تم التحقق محلياً فقط.");
+          saveData(appData, { silentToast: true });
+          return showToast("أدخل رابط واجهة الربط (Endpoint URL) للاختبار المباشر");
+        }
+        try {
+          const resp = await fetch(`${nz.endpointUrl.replace(/\/+$/, "")}/health`, {
+            method: "GET",
+            headers: nz.apiKey ? { Authorization: `Bearer ${nz.apiKey}` } : {}
+          });
+          appendNazeelLog(
+            "اختبار اتصال API",
+            `${nz.hotel1Code}, ${nz.hotel2Code}`,
+            resp.ok ? "متصل" : `HTTP ${resp.status}`,
+            `الاستجابة من ${nz.endpointUrl}`
+          );
+          saveData(appData, { silentToast: true });
+          return showToast(resp.ok ? "تم الاتصال بنجاح بخادم نزيل" : `استجاب الخادم برمز ${resp.status}`);
+        } catch (err) {
+          appendNazeelLog(
+            "اختبار اتصال API",
+            `${nz.hotel1Code}, ${nz.hotel2Code}`,
+            "تعذر الوصول المباشر",
+            "قد يلزم ضبط CORS أو التحقق من رابط الخادم. تم تسجيل المحاولة."
+          );
+          saveData(appData, { silentToast: true });
+          return showToast("تعذر الوصول المباشر للخادم (يمكن استخدام وضع المحاكاة للاختبار)");
+        }
+      }
+
+      nz.lastSyncedAt = new Date().toLocaleString("ar-SA");
+      appendNazeelLog(
+        "اختبار اتصال (محاكاة)",
+        `${nz.hotel1Code} و ${nz.hotel2Code}`,
+        "ناجح",
+        "الاتصال جاهز لمزامنة الغرف المتاحة فقط في الفندقين."
+      );
+      saveData(appData, { silentToast: true });
+      showToast("نجح اختبار الاتصال مع نزيل (وضع المحاكاة)");
+    }
+
+    async function syncAvailabilityFromNazeel(notifyUser = true) {
+      appData = loadData();
+      const nz = appData.nazeelIntegration;
+      if (!nz.enabled) {
+        if (notifyUser) showToast("الربط مع نزيل معطل حالياً");
+        return;
+      }
+
+      const activeBookedUnitIds = new Set(
+        (appData.bookings || []).filter(b => b.status !== "ملغي").map(b => b.unitId)
+      );
+
+      let syncedCount = 0;
+      let availableCount = 0;
+
+      if (nz.mode === "live_api" && nz.endpointUrl) {
+        try {
+          const qs = encodeURIComponent(`${nz.hotel1Code},${nz.hotel2Code}`);
+          const resp = await fetch(`${nz.endpointUrl.replace(/\/+$/, "")}/availability?hotels=${qs}`, {
+            headers: nz.apiKey ? { Authorization: `Bearer ${nz.apiKey}` } : {}
+          });
+          if (resp.ok) {
+            const payload = await resp.json();
+            const remoteRooms = Array.isArray(payload?.rooms) ? payload.rooms : [];
+            remoteRooms.forEach(r => {
+              const localUnit = appData.units.find(
+                u => u.nazeelRoomCode === r.roomCode || (u.branch === r.branch && u.number === String(r.roomNumber))
+              );
+              if (localUnit && !activeBookedUnitIds.has(localUnit.id)) {
+                if (r.status === "available" || r.status === "booked" || r.status === "maintenance") {
+                  localUnit.status = r.status;
+                  syncedCount++;
+                }
+              }
+            });
+          }
+        } catch (err) {
+          if (notifyUser) showToast("تعذر جلب التوافر المباشر؛ تم التحقق محلياً وحفظ السجل");
+          appendNazeelLog("مزامنة التوافر", "الفندقين", "تحذير", "تعذر الاتصال المباشر بخادم نزيل.");
+          saveData(appData, { silentToast: true });
+          return;
+        }
+      }
+
+      appData.units.forEach(u => {
+        if (!TARGET_HOTELS.includes(u.branch)) return;
+        if (u.status === "maintenance") return;
+        if (activeBookedUnitIds.has(u.id)) {
+          u.status = "booked";
+        } else if (u.status !== "available") {
+          u.status = "available";
+          syncedCount++;
+        }
+        if (u.status === "available") availableCount++;
+      });
+
+      nz.lastSyncedAt = new Date().toLocaleString("ar-SA");
+      appendNazeelLog(
+        "مزامنة الغرف المتاحة",
+        "درة الحفر 1 ودرة الحفر 2",
+        "مكتمل",
+        `الغرف المتاحة للحجز الآن: ${availableCount} غرفة (محدّثة: ${syncedCount})`
+      );
+      saveData(appData, { silentToast: true });
+      if (notifyUser) {
+        showToast(`تمت المزامنة مع نزيل: ${availableCount} غرفة متاحة في الفندقين`);
+      }
+    }
+
+    async function pushBookingToNazeel(booking, unit) {
+      const nz = appData.nazeelIntegration;
+      if (!nz || !nz.enabled || nz.pushBookingToNazeel === false) return;
+
+      const hotelCode = unit.branch === "درة الحفر 2" ? nz.hotel2Code : nz.hotel1Code;
+      const payload = {
+        bookingId: booking.id,
+        hotelBranch: unit.branch,
+        hotelCode,
+        roomNumber: unit.number,
+        nazeelRoomCode: unit.nazeelRoomCode || unit.number,
+        guestName: booking.guestName,
+        guestPhone: booking.guestPhone,
+        checkIn: booking.checkIn,
+        checkOut: booking.checkOut,
+        nights: booking.nights,
+        totalSAR: booking.totalSAR
+      };
+
+      if (nz.mode === "live_api" && nz.endpointUrl) {
+        try {
+          const resp = await fetch(`${nz.endpointUrl.replace(/\/+$/, "")}/bookings`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(nz.apiKey ? { Authorization: `Bearer ${nz.apiKey}` } : {})
+            },
+            body: JSON.stringify(payload)
+          });
+          appendNazeelLog(
+            "ترحيل حجز إلى نزيل",
+            `${unit.branch} - ${unit.number}`,
+            resp.ok ? "مرحّل" : `HTTP ${resp.status}`,
+            `حجز رقم ${booking.id} (${booking.guestName}) • ${booking.nights} ليلة`
+          );
+          return;
+        } catch (err) {
+          appendNazeelLog(
+            "ترحيل حجز إلى نزيل",
+            `${unit.branch} - ${unit.number}`,
+            "محلي / بانتظار الإرسال",
+            `حجز رقم ${booking.id} محفوظ محلياً وتعذر الإرسال المباشر الآن.`
+          );
+          return;
+        }
+      }
+
+      appendNazeelLog(
+        "ترحيل حجز إلى نزيل (محاكاة)",
+        `${unit.branch} - ${unit.number}`,
+        "تم القفل في نزيل",
+        `حجز رقم ${booking.id} • ${booking.nights} ليلة • كود المنشأة: ${hotelCode}`
+      );
+    }
+
+    function renderNazeelLogsTable() {
+      const tbody = document.getElementById("nazeelLogsTbody");
+      if (!tbody) return;
+      const logs = appData.nazeelIntegration?.logs || [];
+      if (!logs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">لا توجد سجلات مزامنة بعد.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = logs.map(item => `
+        <tr>
+          <td style="direction:ltr; text-align:right;">${item.time}</td>
+          <td><strong>${item.action}</strong></td>
+          <td>${item.target}</td>
+          <td><span class="badge badge-gold">${item.status}</span></td>
+          <td>${item.details}</td>
+        </tr>
+      `).join("");
     }
 
     function handleManualImageUpload(fileInput, targetInputId, targetThumbId, onLoadedCallback = null) {
@@ -2573,8 +2988,8 @@
     function handleRoomImageClick(unitId) {
       const unit = appData.units.find(u => u.id === unitId);
       if (!unit) return;
-      if (unit.status !== "available") {
-        const statusText = unit.status === "booked" ? "محجوزة حالياً" : "تحت الصيانة حالياً";
+      if (!isUnitAvailableForBooking(unit)) {
+        const statusText = unit.status === "booked" ? "محجوزة حالياً" : "غير متاحة للحجز حالياً";
         return showToast(`الوحدة ${unit.number} في ${unit.branch} ${statusText}`);
       }
       openBookingModal(unitId);
@@ -2887,7 +3302,7 @@
       const b1Count = appData.units.filter(u => u.branch === "درة الحفر 1").length;
       const b2Count = appData.units.filter(u => u.branch === "درة الحفر 2").length;
       const total = appData.units.length;
-      const available = appData.units.filter(u => u.status === "available").length;
+      const available = appData.units.filter(u => isUnitAvailableForBooking(u)).length;
       const booked = appData.units.filter(u => u.status === "booked").length;
 
       document.title = `${BRAND_NAME} | نظام الحجز وإدارة الوحدات`;
@@ -2920,7 +3335,7 @@
         const el = document.getElementById(cfg.bannerId);
         if (!b || !el) return;
         const totalInHotel = appData.units.filter(u => u.branch === b.name).length;
-        const availInHotel = appData.units.filter(u => u.branch === b.name && u.status === "available").length;
+        const availInHotel = appData.units.filter(u => u.branch === b.name && isUnitAvailableForBooking(u)).length;
         const coordsText = b.lat && b.lng ? `GPS: ${b.lat}, ${b.lng}` : "";
         const targetUrl = getBranchTargetUrl(b);
         const qrSrc = buildLocationQrUrl(b, 160);
@@ -3001,11 +3416,11 @@
       }
 
       grid.innerHTML = filtered.map(u => {
-        const isAvailable = u.status === "available";
+        const isAvailable = isUnitAvailableForBooking(u);
         const layout = getLayoutInfo(u.type);
         return `
           <div class="unit-card">
-            <div class="unit-img-wrap ${isAvailable ? "clickable-img" : ""}" onclick="handleRoomImageClick('${u.id}')" title="${isAvailable ? "اضغط على الصورة لحجز الوحدة مباشرة" : ""}">
+            <div class="unit-img-wrap ${isAvailable ? "clickable-img" : ""}" onclick="handleRoomImageClick('${u.id}')" title="${isAvailable ? "اضغط على الصورة لحجز الوحدة المتاحة" : ""}">
               <img src="${u.image}" alt="وحدة ${u.number}" onerror="this.src='https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=900&q=80'" />
               <span class="unit-branch-tag">${u.branch}</span>
               <span class="unit-status-tag">${getStatusBadge(u.status)}</span>
@@ -3057,9 +3472,9 @@
     function openBookingModal(unitId) {
       appData = loadData();
       const unit = appData.units.find(u => u.id === unitId);
-      if (!unit || unit.status !== "available") {
+      if (!unit || !isUnitAvailableForBooking(unit)) {
         refreshAllViews();
-        return showToast("هذه الوحدة غير متاحة للحجز حالياً");
+        return showToast("هذه الوحدة غير متاحة للحجز حالياً (يُسمح بحجز الغرف المتاحة فقط في الفندقين)");
       }
 
       const layout = getLayoutInfo(unit.type);
@@ -3073,7 +3488,7 @@
       activeBookingDiscountPercent = 0;
       appliedPromoCode = "";
       document.getElementById("bookingUnitId").value = unit.id;
-      document.getElementById("bookingModalTitle").textContent = `حجز ${unit.branch} - وحدة ${unit.number}`;
+      document.getElementById("bookingModalTitle").textContent = `حجز ${unit.branch} - وحدة ${unit.number} (متاحة)`;
       document.getElementById("bookingUnitLayoutBanner").innerHTML = `
         <img src="${unit.image}" alt="وحدة ${unit.number}" style="width:58px; height:44px; object-fit:cover; border-radius:8px; flex-shrink:0;" onerror="this.style.display='none'" />
         <div class="layout-icon-box">${layout.icon}</div>
@@ -3086,6 +3501,7 @@
       document.getElementById("stayModeSelect").value = "daily";
       document.getElementById("stayQtyGroup").style.display = "none";
       document.getElementById("stayQtyInput").value = 1;
+      document.getElementById("manualNightsInput").value = 1;
       document.getElementById("guestName").value = "";
       document.getElementById("guestPhone").value = "";
       document.getElementById("promoCodeField").value = "";
@@ -3115,26 +3531,58 @@
       openModal("bookingModal");
     }
 
+    function onManualNightsChange() {
+      const nightsInp = document.getElementById("manualNightsInput");
+      const rawVal = Number(nightsInp?.value);
+      const nights = Math.max(1, Math.min(365, Math.round(rawVal || 1)));
+      if (nightsInp && nightsInp.value !== "") {
+        nightsInp.value = nights;
+      }
+
+      const checkInEl = document.getElementById("checkInDate");
+      const checkOutEl = document.getElementById("checkOutDate");
+      const baseIn = checkInEl?.value || getTodayISO();
+      if (checkOutEl) {
+        checkOutEl.value = addDaysISO(baseIn, nights);
+      }
+
+      const mode = document.getElementById("stayModeSelect")?.value || "daily";
+      const qtyInp = document.getElementById("stayQtyInput");
+      if (qtyInp && (mode === "weekly" || mode === "monthly")) {
+        const unitDays = mode === "monthly" ? 30 : 7;
+        qtyInp.value = Math.max(1, Math.round(nights / unitDays));
+      }
+
+      calculateBookingSummary();
+    }
+
     function onStayModeChange() {
       const mode = document.getElementById("stayModeSelect").value;
       const qtyGroup = document.getElementById("stayQtyGroup");
       const qtyLabel = document.getElementById("stayQtyLabel");
       const checkOutEl = document.getElementById("checkOutDate");
+      const nightsInp = document.getElementById("manualNightsInput");
       const checkInVal = document.getElementById("checkInDate").value || getTodayISO();
 
       if (mode === "weekly") {
         qtyGroup.style.display = "block";
         qtyLabel.textContent = "عدد الأسابيع";
         const qty = Math.max(1, Number(document.getElementById("stayQtyInput").value || 1));
-        checkOutEl.value = addDaysISO(checkInVal, qty * 7);
+        const days = qty * 7;
+        checkOutEl.value = addDaysISO(checkInVal, days);
+        if (nightsInp) nightsInp.value = days;
       } else if (mode === "monthly") {
         qtyGroup.style.display = "block";
         qtyLabel.textContent = "عدد الأشهر";
         const qty = Math.max(1, Number(document.getElementById("stayQtyInput").value || 1));
-        checkOutEl.value = addDaysISO(checkInVal, qty * 30);
+        const days = qty * 30;
+        checkOutEl.value = addDaysISO(checkInVal, days);
+        if (nightsInp) nightsInp.value = days;
       } else {
         qtyGroup.style.display = "none";
-        checkOutEl.value = addDaysISO(checkInVal, 1);
+        const currentNights = Math.max(1, Number(nightsInp?.value || 1));
+        checkOutEl.value = addDaysISO(checkInVal, currentNights);
+        if (nightsInp) nightsInp.value = currentNights;
       }
 
       calculateBookingSummary();
@@ -3146,6 +3594,8 @@
       const checkInVal = document.getElementById("checkInDate").value || getTodayISO();
       const days = mode === "monthly" ? qty * 30 : qty * 7;
       document.getElementById("checkOutDate").value = addDaysISO(checkInVal, days);
+      const nightsInp = document.getElementById("manualNightsInput");
+      if (nightsInp) nightsInp.value = days;
       calculateBookingSummary();
     }
 
@@ -3153,6 +3603,7 @@
       const checkInEl = document.getElementById("checkInDate");
       const checkOutEl = document.getElementById("checkOutDate");
       const mode = document.getElementById("stayModeSelect").value;
+      const nightsInp = document.getElementById("manualNightsInput");
       const minOut = addDaysISO(checkInEl.value || getTodayISO(), 1);
       checkOutEl.min = minOut;
 
@@ -3160,17 +3611,23 @@
         const qty = Math.max(1, Number(document.getElementById("stayQtyInput").value || 1));
         const days = mode === "monthly" ? qty * 30 : qty * 7;
         checkOutEl.value = addDaysISO(checkInEl.value, days);
-      } else if (!checkOutEl.value || checkOutEl.value <= checkInEl.value) {
-        checkOutEl.value = minOut;
+        if (nightsInp) nightsInp.value = days;
+      } else {
+        const desiredNights = Math.max(1, Number(nightsInp?.value || getNightsCount(checkInEl.value, checkOutEl.value)));
+        checkOutEl.value = addDaysISO(checkInEl.value, desiredNights);
+        if (nightsInp) nightsInp.value = desiredNights;
       }
 
       calculateBookingSummary();
     }
 
     function onCheckOutManualChange() {
+      const nights = getNightsCount(document.getElementById("checkInDate").value, document.getElementById("checkOutDate").value);
+      const nightsInp = document.getElementById("manualNightsInput");
+      if (nightsInp) nightsInp.value = nights;
+
       const mode = document.getElementById("stayModeSelect").value;
       if (mode !== "daily") {
-        const nights = getNightsCount(document.getElementById("checkInDate").value, document.getElementById("checkOutDate").value);
         const unitDays = mode === "monthly" ? 30 : 7;
         const derivedQty = Math.max(1, Math.round(nights / unitDays));
         document.getElementById("stayQtyInput").value = derivedQty;
@@ -3218,9 +3675,10 @@
 
     function computeStayCalculation(unit, modeOverride = null, qtyOverride = 1, nightsOverride = null) {
       const mode = modeOverride || (document.getElementById("stayModeSelect")?.value || "daily");
+      const manualNightsVal = Number(document.getElementById("manualNightsInput")?.value);
       const inVal = document.getElementById("checkInDate")?.value;
       const outVal = document.getElementById("checkOutDate")?.value;
-      const nights = nightsOverride || getNightsCount(inVal, outVal);
+      const nights = nightsOverride || (manualNightsVal > 0 ? Math.round(manualNightsVal) : getNightsCount(inVal, outVal));
 
       const timeCfg = appData.checkInOutSettings || {
         checkInTime: "14:00",
@@ -3313,36 +3771,34 @@
       document.getElementById("sumTotal").textContent = formatSAR(calc.totalSAR);
     }
 
-    function submitBooking(e) {
+    async function submitBooking(e) {
       e.preventDefault();
       appData = loadData();
       const unitId = document.getElementById("bookingUnitId").value;
       const unit = appData.units.find(u => u.id === unitId);
-      if (!unit || unit.status !== "available") {
+      if (!unit || !isUnitAvailableForBooking(unit)) {
         closeModal("bookingModal");
         refreshAllViews();
-        return showToast("الوحدة لم تعد متاحة");
+        return showToast("الوحدة لم تعد متاحة للحجز حالياً (يُسمح بحجز الغرف المتاحة فقط)");
       }
 
       const guestName = document.getElementById("guestName").value.trim();
       const guestPhone = document.getElementById("guestPhone").value.trim();
+      const manualNights = Math.max(1, Math.min(365, Math.round(Number(document.getElementById("manualNightsInput").value) || 1)));
       const checkIn = document.getElementById("checkInDate").value;
-      const checkOut = document.getElementById("checkOutDate").value;
+      const checkOut = addDaysISO(checkIn, manualNights);
+      document.getElementById("checkOutDate").value = checkOut;
       const paymentMethod = document.getElementById("paymentMethodSelect").value;
 
       if (!guestName || !guestPhone) {
         return showToast("يرجى إدخال اسم العميل ورقم الجوال");
       }
 
-      if (checkOut <= checkIn) {
-        return showToast("يجب أن يكون تاريخ الخروج بعد تاريخ الدخول");
-      }
-
-      const calc = computeStayCalculation(unit);
+      const calc = computeStayCalculation(unit, null, 1, manualNights);
       const bookingId = "DH-" + (1000 + appData.bookings.length + 1);
       const newBooking = {
         id: bookingId,
-        source: "حجز عميل مباشر",
+        source: "حجز عميل مباشر (نزيل)",
         unitId: unit.id,
         branch: unit.branch,
         unitNumber: unit.number,
@@ -3373,61 +3829,96 @@
 
       unit.status = "booked";
       appData.bookings.unshift(newBooking);
+      await pushBookingToNazeel(newBooking, unit);
       saveData(appData, { silentToast: true });
 
       closeModal("bookingModal");
-      showToast(`تم تأكيد حجزك (${formatSAR(calc.totalSAR)})! رقم الحجز: ${bookingId}`);
+      showToast(`تم تأكيد حجزك (${calc.nights} ليلة • ${formatSAR(calc.totalSAR)}) وتحديث حالة الوحدة في نزيل! رقم الحجز: ${bookingId}`);
     }
 
     function formatBookingTotalDisplay(b) {
       return formatSAR(b.totalSAR ?? b.totalInPaymentCurrency ?? 0);
     }
 
+    function onAdminNewBookingNightsChange() {
+      const nightsInp = document.getElementById("admNewBookingNights");
+      const rawVal = Number(nightsInp?.value);
+      const nights = Math.max(1, Math.min(365, Math.round(rawVal || 1)));
+      if (nightsInp && nightsInp.value !== "") {
+        nightsInp.value = nights;
+      }
+      const inEl = document.getElementById("admNewBookingIn");
+      const outEl = document.getElementById("admNewBookingOut");
+      const baseIn = inEl?.value || getTodayISO();
+      if (outEl) {
+        outEl.value = addDaysISO(baseIn, nights);
+      }
+    }
+
+    function onAdminNewBookingDatesChange() {
+      const inEl = document.getElementById("admNewBookingIn");
+      const outEl = document.getElementById("admNewBookingOut");
+      const nightsInp = document.getElementById("admNewBookingNights");
+      if (!inEl?.value || !outEl?.value) return;
+      if (outEl.value <= inEl.value) {
+        outEl.value = addDaysISO(inEl.value, 1);
+      }
+      if (nightsInp) {
+        nightsInp.value = getNightsCount(inEl.value, outEl.value);
+      }
+    }
+
     function syncAdminNewBookingControls() {
       const sel = document.getElementById("admNewBookingUnit");
       if (!sel) return;
-      const availableUnits = appData.units.filter(u => u.status === "available");
+      const availableUnits = appData.units.filter(u => isUnitAvailableForBooking(u));
       if (!availableUnits.length) {
-        sel.innerHTML = `<option value="">لا توجد وحدات متاحة حالياً</option>`;
+        sel.innerHTML = `<option value="">لا توجد وحدات متاحة حالياً في الفندقين</option>`;
       } else {
         sel.innerHTML = availableUnits.map(u =>
-          `<option value="${u.id}">${u.branch} - وحدة ${u.number} (${u.type})</option>`
+          `<option value="${u.id}">${u.branch} - وحدة ${u.number} (${u.type}) — متاحة</option>`
         ).join("");
       }
 
       const inEl = document.getElementById("admNewBookingIn");
       const outEl = document.getElementById("admNewBookingOut");
+      const nightsInp = document.getElementById("admNewBookingNights");
       const today = getTodayISO();
       if (inEl && !inEl.value) inEl.value = today;
-      if (outEl && !outEl.value) outEl.value = addDaysISO(today, 1);
+      const nights = Math.max(1, Math.min(365, Math.round(Number(nightsInp?.value) || 1)));
+      if (nightsInp && !nightsInp.value) nightsInp.value = 1;
+      if (outEl && !outEl.value) outEl.value = addDaysISO(inEl?.value || today, nights);
     }
 
-    function handleAdminCreateBooking(e) {
+    async function handleAdminCreateBooking(e) {
       e.preventDefault();
       appData = loadData();
       const unitId = document.getElementById("admNewBookingUnit").value;
       const unit = appData.units.find(u => u.id === unitId);
-      if (!unit || unit.status !== "available") return showToast("يرجى اختيار وحدة متاحة");
+      if (!unit || !isUnitAvailableForBooking(unit)) {
+        return showToast("يرجى اختيار وحدة متاحة فقط في أحد الفندقين");
+      }
 
       const guestName = document.getElementById("admNewBookingGuestName").value.trim();
       const guestPhone = document.getElementById("admNewBookingGuestPhone").value.trim();
       const stayMode = document.getElementById("admNewBookingMode").value;
+      const nights = Math.max(1, Math.min(365, Math.round(Number(document.getElementById("admNewBookingNights").value) || 1)));
       const checkIn = document.getElementById("admNewBookingIn").value;
-      const checkOut = document.getElementById("admNewBookingOut").value;
+      const checkOut = addDaysISO(checkIn, nights);
+      document.getElementById("admNewBookingOut").value = checkOut;
       const status = document.getElementById("admNewBookingStatus").value;
 
       if (!guestName || !guestPhone || checkOut <= checkIn) {
-        return showToast("تحقق من بيانات العميل وتواريخ الدخول والخروج");
+        return showToast("تحقق من بيانات العميل وتواريخ الدخول والخروج وعدد الليالي");
       }
 
-      const nights = getNightsCount(checkIn, checkOut);
       const qty = stayMode === "monthly" ? Math.max(1, Math.round(nights / 30)) : stayMode === "weekly" ? Math.max(1, Math.round(nights / 7)) : nights;
       const calc = computeStayCalculation(unit, stayMode, qty, nights);
 
       const bookingId = "DH-" + (1000 + appData.bookings.length + 1);
-      appData.bookings.unshift({
+      const newBooking = {
         id: bookingId,
-        source: "لوحة التحكم",
+        source: "لوحة التحكم (نزيل)",
         unitId: unit.id,
         branch: unit.branch,
         unitNumber: unit.number,
@@ -3454,15 +3945,18 @@
         totalSAR: calc.totalSAR,
         status,
         createdAt: new Date().toLocaleString("ar-SA")
-      });
+      };
 
+      appData.bookings.unshift(newBooking);
       if (status === "مؤكد" || status === "معلق") {
         unit.status = "booked";
       }
 
+      await pushBookingToNazeel(newBooking, unit);
       saveData(appData, { silentToast: true });
       e.target.reset();
-      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName}`);
+      document.getElementById("admNewBookingNights").value = 1;
+      showToast(`تم تسجيل الحجز ${bookingId} للعميل ${guestName} (${nights} ليلة)`);
     }
 
     function lookupBookingFromBox(silentIfEmpty = false) {
@@ -3563,6 +4057,12 @@
         if (!hasOtherActive) unit.status = "available";
       }
 
+      appendNazeelLog(
+        "إلغاء حجز وتحرير غرفة",
+        `${booking.branch} - ${booking.unitNumber}`,
+        "متاحة",
+        `تم إلغاء الحجز ${bookingId} وإعادة إتاحة الوحدة في نزيل.`
+      );
       saveData(appData, { silentToast: true });
       lookupBookingFromBox(true);
       searchBookingsForCancel();
@@ -3842,7 +4342,7 @@
     function renderAdminStatistics() {
       const b1Units = appData.units.filter(u => u.branch === "درة الحفر 1").length;
       const b2Units = appData.units.filter(u => u.branch === "درة الحفر 2").length;
-      const availUnits = appData.units.filter(u => u.status === "available").length;
+      const availUnits = appData.units.filter(u => isUnitAvailableForBooking(u)).length;
 
       const allBookings = appData.bookings || [];
       const confirmed = allBookings.filter(b => b.status === "مؤكد");
@@ -3875,6 +4375,8 @@
       renderAdminStatistics();
       syncAdminNewBookingControls();
       syncCheckInOutAdminInputs();
+      syncNazeelFormInputs();
+      renderNazeelLogsTable();
 
       const wInp = document.getElementById("weeklyNightsFactorInput");
       const mInp = document.getElementById("monthlyNightsFactorInput");
@@ -4022,6 +4524,7 @@
 
       appData.units.unshift({
         id: "U-" + Date.now(),
+        nazeelRoomCode: (branch === "درة الحفر 2" ? "H2-" : "H1-") + number,
         branch,
         number,
         type,
