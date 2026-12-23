@@ -295,23 +295,6 @@
     .badge-sql { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
     .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
-    /* طرق الحجز المتاحة للعملاء */
-    .booking-methods-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
-    .method-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.2s ease;
-    }
-    .method-card:hover { border-color: var(--border-gold); }
-    .method-title { font-size: 0.98rem; font-weight: 800; color: var(--gold-bright); }
-    .method-desc { font-size: 0.82rem; color: var(--text-muted); }
-
     .branches-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
 
     .branch-info-card {
@@ -462,7 +445,43 @@
     .unit-desc { font-size: 0.86rem; color: var(--text-secondary); }
     .unit-footer { padding: 0 18px 18px; }
 
-    /* المحادثة المباشرة العائمة والنافذة */
+    /* خيارات طرق الحجز داخل المرحلة النهائية للدفع */
+    .checkout-methods-box {
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .checkout-methods-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+    .checkout-methods-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+    }
+    .checkout-method-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .checkout-method-option.selected {
+      border-color: var(--gold-bright);
+      background: rgba(212, 175, 55, 0.14);
+      color: var(--gold-bright);
+    }
+
     .chat-fab {
       position: fixed;
       bottom: 60px;
@@ -557,7 +576,7 @@
 
     .modal {
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-gold);
       border-radius: var(--radius-xl);
@@ -753,7 +772,6 @@
       <nav class="nav-actions">
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1 (36)</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2 (18)</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToSection('bookingMethodsSection')">طرق الحجز</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToSection('mapsSection')">الخرائط</button>
         <button type="button" class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
@@ -799,7 +817,7 @@
           <div class="pill">✦ إقامة فندقية مخدومة بمعايير عصرية</div>
           <h1><span>درة الحفر للشقق المخدومة</span> — أرقام الشقق والأسعار</h1>
           <p>
-            احجز وحدتك مباشرة أو اختر طريقة الحجز المناسبة لك في درة الحفر 1 أو درة الحفر 2، وتواصل فوراً عبر المحادثة المباشرة أو الجوال أو الواتساب، مع ربط تلقائي دائم بقاعدة البيانات.
+            احجز وحدتك مباشرة وتظهر طرق الحجز المتاحة في المرحلة النهائية عند الدفع، مع إمكانية التواصل عبر المحادثة المباشرة أو الجوال أو الواتساب وربط تلقائي دائم بقاعدة البيانات.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">شقق درة الحفر 1</button>
@@ -838,18 +856,6 @@
       </div>
     </section>
 
-    <!-- طرق الحجز المتاحة -->
-    <section class="section-block" id="bookingMethodsSection">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">طرق الحجز المتاحة</h2>
-          <span class="badge badge-gold">✓ يتم التحكم بها من لوحة التحكم</span>
-        </div>
-        <div class="booking-methods-grid" id="bookingMethodsGrid"></div>
-      </div>
-    </section>
-
-    <!-- بيانات الفنادق وشعاراتها وأرقام التواصل -->
     <section class="section-block" id="branchesSection">
       <div class="container">
         <div class="section-header">
@@ -979,7 +985,6 @@
     </section>
   </main>
 
-  <!-- المحادثة المباشرة للعملاء -->
   <button type="button" class="btn btn-gold chat-fab" onclick="toggleChatDrawer()">
     <span>💭</span>
     <span>محادثة مباشرة</span>
@@ -1015,7 +1020,6 @@
     </div>
   </div>
 
-  <!-- نافذة دخول لوحة التحكم بكلمة مرور abdou -->
   <div class="modal-backdrop" id="adminGateModal">
     <div class="modal" style="max-width:420px;">
       <div class="modal-header">
@@ -1038,7 +1042,6 @@
     </div>
   </div>
 
-  <!-- لوحة التحكم الكاملة -->
   <div class="modal-backdrop" id="adminControlModal">
     <div class="modal modal-admin">
       <div class="modal-header">
@@ -1046,19 +1049,16 @@
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
-        <!-- التحكم بالحجوزات -->
         <div class="admin-panel-box">
           <h4>إدارة الحجوزات القائمة</h4>
           <div class="admin-bookings-list" id="adminBookingsList"></div>
         </div>
 
-        <!-- التحكم بطرق الحجز المتاحة -->
         <div class="admin-panel-box">
-          <h4>التحكم بطرق الحجز المتاحة للعملاء</h4>
+          <h4>التحكم بطرق الحجز المتاحة (تظهر في المرحلة النهائية عند الدفع)</h4>
           <div class="admin-methods-list" id="adminMethodsList"></div>
         </div>
 
-        <!-- إضافة شقة جديدة مع صورة -->
         <div class="admin-panel-box">
           <h4>إضافة شقة جديدة (مع إمكانية إضافة صورة)</h4>
           <form onsubmit="addApartmentFromAdmin(event)">
@@ -1112,7 +1112,6 @@
           </form>
         </div>
 
-        <!-- بيانات الفنادق والشعارات والتواصل والخرائط -->
         <div class="admin-panel-box">
           <h4>شعارات الفنادق، أرقام التواصل والواتساب، خدمة العملاء، والخرائط</h4>
           <form onsubmit="saveHotelsAndBannerFromAdmin(event)">
@@ -1205,7 +1204,6 @@
           </form>
         </div>
 
-        <!-- التحكم المباشر بالشقق وصورها -->
         <div class="admin-panel-box">
           <h4>التحكم المباشر بأرقام الشقق، أسعارها، صورها، وحذف الشقق</h4>
           <div class="admin-units-list" id="adminUnitsList"></div>
@@ -1214,11 +1212,11 @@
     </div>
   </div>
 
-  <!-- نافذة حجز وحدة -->
+  <!-- نافذة حجز وحدة والمرحلة النهائية للدفع وطرق الحجز -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
-        <h3 id="bookingModalTitle">حجز وحدة سكنية</h3>
+        <h3 id="bookingModalTitle">إتمام الحجز والدفع</h3>
         <button type="button" class="close-btn" onclick="closeBookingModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -1234,11 +1232,7 @@
               <input type="text" id="guestPhone" class="input" required placeholder="05xxxxxxxx" />
             </div>
           </div>
-          <div class="form-grid-3">
-            <div class="field-group">
-              <label for="bookingMethodSelect">طريقة الحجز</label>
-              <select id="bookingMethodSelect" class="select"></select>
-            </div>
+          <div class="form-grid-2">
             <div class="field-group">
               <label for="nightsCount">عدد الليالي</label>
               <input type="number" id="nightsCount" class="input" min="1" value="1" required oninput="updateBookingTotal()" />
@@ -1248,30 +1242,41 @@
               <input type="date" id="checkInDate" class="input" required />
             </div>
           </div>
+
+          <!-- طرق الحجز المتاحة في المرحلة النهائية عند الدفع -->
+          <div class="checkout-methods-box">
+            <div class="checkout-methods-title">المرحلة النهائية عند الدفع — اختر طريقة الحجز والدفع:</div>
+            <div class="checkout-methods-options" id="checkoutMethodsOptions"></div>
+            <input type="hidden" id="selectedCheckoutMethod" />
+          </div>
+
           <div class="summary-box">
             <div class="summary-row">
               <span>رقم الوحدة والفرع:</span>
               <strong id="summaryAptNumber">-</strong>
             </div>
             <div class="summary-row">
+              <span>طريقة الحجز المختارة:</span>
+              <strong id="summaryBookingMethod">-</strong>
+            </div>
+            <div class="summary-row">
               <span>سعر الليلة:</span>
               <strong id="summaryNightPrice">0 ر.س</strong>
             </div>
             <div class="summary-row">
-              <span>الإجمالي التقديري:</span>
+              <span>الإجمالي النهائي للدفع:</span>
               <strong id="summaryTotalPrice">0 ر.س</strong>
             </div>
           </div>
           <div style="display:flex; gap:10px; justify-content:flex-end;">
             <button type="button" class="btn btn-ghost" onclick="closeBookingModal()">إلغاء</button>
-            <button type="submit" class="btn btn-gold">تأكيد الحجز ومزامنته</button>
+            <button type="submit" class="btn btn-gold">إتمام الدفع وتأكيد الحجز</button>
           </div>
         </form>
       </div>
     </div>
   </div>
 
-  <!-- نافذة إلغاء حجز -->
   <div class="modal-backdrop" id="cancelModal">
     <div class="modal">
       <div class="modal-header">
@@ -1294,9 +1299,9 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v8";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v8";
-    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v8";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v9";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v9";
+    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v9";
     const ADMIN_SECRET_PASS = "abdou";
     const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -1324,11 +1329,11 @@
 
     function getDefaultBookingMethods() {
       return [
-        { id: "direct_web", label: "الحجز الفوري عبر الموقع", desc: "تأكيد فوري ورقم حجز مباشر مع تحديث حالة الشقة.", enabled: true },
-        { id: "whatsapp_instant", label: "الحجز عبر الواتساب", desc: "تواصل مباشر مع الفرع لإتمام الحجز والاستفسار.", enabled: true },
-        { id: "phone_call", label: "الحجز بالاتصال الهاتفي", desc: "اتصال مباشر بمكتب الاستقبال في الفندق.", enabled: true },
-        { id: "walk_in", label: "الحجز المباشر في الاستقبال", desc: "حضور مباشر إلى الفندق واختيار الوحدة.", enabled: true },
-        { id: "monthly_yearly", label: "عقود أسبوعية وشهرية وسنوية", desc: "باقات مرنة للإقامة الطويلة بأسعار خاصة.", enabled: true }
+        { id: "direct_web", label: "دفع وحجز مباشر عبر الموقع", desc: "تأكيد فوري ورقم حجز مباشر.", enabled: true },
+        { id: "whatsapp_instant", label: "تأكيد عبر الواتساب", desc: "إتمام الحجز وتأكيده عبر واتساب الفرع.", enabled: true },
+        { id: "phone_call", label: "تأكيد بالاتصال الهاتفي", desc: "تأكيد الحجز عبر مكتب الاستقبال.", enabled: true },
+        { id: "walk_in", label: "الدفع عند الوصول في الاستقبال", desc: "الدفع المباشر عند تسجيل الدخول.", enabled: true },
+        { id: "monthly_yearly", label: "عقد أسبوعي / شهري / سنوي", desc: "فواتير مرنة للإقامة الطويلة.", enabled: true }
       ];
     }
 
@@ -1565,34 +1570,9 @@
       }
     }
 
-    function renderBookingMethods() {
-      const grid = document.getElementById("bookingMethodsGrid");
-      const methods = (currentState.bookingMethods || []).filter((m) => m.enabled !== false);
-      grid.innerHTML = "";
-
-      if (!methods.length) {
-        grid.innerHTML = `<div class="method-card"><div class="method-desc">لا توجد طرق حجز مفعّلة حالياً.</div></div>`;
-        return;
-      }
-
-      methods.forEach((m) => {
-        const card = document.createElement("div");
-        card.className = "method-card";
-        card.innerHTML = `
-          <div>
-            <div class="method-title">${m.label}</div>
-            <div class="method-desc">${m.desc || ""}</div>
-          </div>
-          <div><span class="badge badge-available">متاحة</span></div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
     function renderHotelContactsAndMaps(state) {
       const h1 = state.hotels?.branch1 || getDefaultState().hotels.branch1;
       const h2 = state.hotels?.branch2 || getDefaultState().hotels.branch2;
-      const ql = state.quickLinks || getDefaultState().quickLinks;
 
       applyLogoToElement(
         document.getElementById("branch1LogoImg"),
@@ -1905,11 +1885,14 @@
         if (text) marqueeEl.textContent = `✦ ${text} ✦`;
       }
 
-      renderBookingMethods();
       renderHotelContactsAndMaps(currentState);
       const apartments = Array.isArray(currentState.apartments) ? currentState.apartments : [];
       updateStats(apartments);
       renderFilteredUnits();
+
+      if (document.getElementById("bookingModal")?.classList.contains("active")) {
+        renderCheckoutMethodsInModal();
+      }
 
       if (notifyChange && prevSig !== nextSig) {
         showToast("تمت مزامنة التحديثات تلقائياً.");
@@ -2009,7 +1992,6 @@
       }
     }
 
-    // المحادثة المباشرة
     function toggleChatDrawer(forceOpen) {
       const drawer = document.getElementById("chatDrawer");
       if (typeof forceOpen === "boolean") {
@@ -2084,7 +2066,6 @@
       }).catch(() => {});
     }
 
-    // إدارة لوحة التحكم
     function openAdminGateModal() {
       document.getElementById("adminPassInput").value = "";
       document.getElementById("adminGateError").textContent = "";
@@ -2122,7 +2103,7 @@
         row.innerHTML = `
           <div>
             <strong>${b.booking_code}</strong> • شقة <strong>${b.apartment_number}</strong> (${b.branch})<br/>
-            <span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span>
+            <span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الطريقة: ${b.booking_method || "-"} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span>
           </div>
         `;
 
@@ -2389,25 +2370,44 @@
       await commitAndAutoExit(nextState, "تم حفظ ومزامنة الشعارات وأرقام التواصل والخرائط والخروج تلقائياً.");
     }
 
+    function selectCheckoutMethod(label) {
+      document.getElementById("selectedCheckoutMethod").value = label;
+      document.getElementById("summaryBookingMethod").textContent = label;
+      document.querySelectorAll(".checkout-method-option").forEach((el) => {
+        el.classList.toggle("selected", el.dataset.method === label);
+      });
+    }
+
+    function renderCheckoutMethodsInModal() {
+      const container = document.getElementById("checkoutMethodsOptions");
+      if (!container) return;
+      const activeMethods = (currentState.bookingMethods || getDefaultBookingMethods()).filter((m) => m.enabled !== false);
+      const list = activeMethods.length ? activeMethods : getDefaultBookingMethods();
+      const currentSelected = document.getElementById("selectedCheckoutMethod").value;
+      const chosen = list.some((m) => m.label === currentSelected) ? currentSelected : list[0].label;
+
+      container.innerHTML = "";
+      list.forEach((m) => {
+        const option = document.createElement("div");
+        option.className = `checkout-method-option ${m.label === chosen ? "selected" : ""}`;
+        option.dataset.method = m.label;
+        option.innerHTML = `<span>●</span><span>${m.label}</span>`;
+        option.onclick = () => selectCheckoutMethod(m.label);
+        container.appendChild(option);
+      });
+
+      selectCheckoutMethod(chosen);
+    }
+
     function openBookingModal(apt) {
       selectedApartmentForBooking = apt;
       document.getElementById("bookingAptId").value = apt.id;
-      document.getElementById("bookingModalTitle").textContent = `حجز شقة رقم ${apt.apartmentNumber}`;
+      document.getElementById("bookingModalTitle").textContent = `إتمام حجز شقة رقم ${apt.apartmentNumber}`;
       document.getElementById("summaryAptNumber").textContent = `شقة ${apt.apartmentNumber} — ${apt.branch || "درة الحفر 1"}`;
       document.getElementById("summaryNightPrice").textContent = formatSar(apt.price);
       document.getElementById("nightsCount").value = 1;
       document.getElementById("checkInDate").valueAsDate = new Date();
-
-      const selectEl = document.getElementById("bookingMethodSelect");
-      const activeMethods = (currentState.bookingMethods || getDefaultBookingMethods()).filter((m) => m.enabled !== false);
-      selectEl.innerHTML = "";
-      (activeMethods.length ? activeMethods : getDefaultBookingMethods()).forEach((m) => {
-        const opt = document.createElement("option");
-        opt.value = m.label;
-        opt.textContent = m.label;
-        selectEl.appendChild(opt);
-      });
-
+      renderCheckoutMethodsInModal();
       updateBookingTotal();
       document.getElementById("bookingModal").classList.add("active");
     }
@@ -2427,7 +2427,7 @@
       if (!selectedApartmentForBooking) return;
 
       const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1));
-      const bookingMethod = document.getElementById("bookingMethodSelect").value;
+      const bookingMethod = document.getElementById("selectedCheckoutMethod").value || "دفع وحجز مباشر عبر الموقع";
       const payload = {
         apartmentId: selectedApartmentForBooking.id,
         guestName: document.getElementById("guestName").value.trim(),
@@ -2567,6 +2567,7 @@
                 <div class="summary-row"><span>رقم الحجز:</span><strong>${found.booking_code}</strong></div>
                 <div class="summary-row"><span>الشقة:</span><strong>${found.apartment_number} (${found.branch})</strong></div>
                 <div class="summary-row"><span>العميل:</span><strong>${found.guest_name}</strong></div>
+                <div class="summary-row"><span>الطريقة:</span><strong>${found.booking_method || "-"}</strong></div>
                 <div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(found.total_price)}</strong></div>
                 <div class="summary-row"><span>الحالة:</span><strong>${found.status}</strong></div>
               </div>
@@ -2587,6 +2588,7 @@
             <div class="summary-row"><span>رقم الحجز:</span><strong>${localFound.booking_code}</strong></div>
             <div class="summary-row"><span>الشقة:</span><strong>${localFound.apartment_number} (${localFound.branch})</strong></div>
             <div class="summary-row"><span>العميل:</span><strong>${localFound.guest_name}</strong></div>
+            <div class="summary-row"><span>الطريقة:</span><strong>${localFound.booking_method || "-"}</strong></div>
             <div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(localFound.total_price)}</strong></div>
             <div class="summary-row"><span>الحالة:</span><strong>${localFound.status}</strong></div>
           </div>
