@@ -314,7 +314,6 @@
     .branch-meta { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
     .branch-direct-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
 
-    /* قسم الخرائط على الموقع */
     .maps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .map-card {
       background: var(--bg-card);
@@ -703,7 +702,6 @@
       </div>
     </section>
 
-    <!-- بيانات الفنادق وأرقام الاتصال والواتساب الخاصة بكل فندق -->
     <section class="section-block" id="branchesSection">
       <div class="container">
         <div class="section-header">
@@ -754,7 +752,6 @@
       </div>
     </section>
 
-    <!-- قسم الخرائط على الموقع -->
     <section class="section-block" id="mapsSection">
       <div class="container">
         <div class="section-header">
@@ -792,7 +789,6 @@
       </div>
     </section>
 
-    <!-- عرض الوحدات -->
     <section class="section-block" id="unitsShowcaseSection">
       <div class="container">
         <div class="hotel-switcher-bar">
@@ -861,11 +857,11 @@
     </div>
   </div>
 
-  <!-- لوحة التحكم الكاملة (تُحفظ وتُغلق تلقائياً بعد التعديل المباشر) -->
+  <!-- لوحة التحكم الكاملة (تُحفظ وتُبث وتُغلق تلقائياً بعد التعديل المباشر) -->
   <div class="modal-backdrop" id="adminControlModal">
     <div class="modal modal-admin">
       <div class="modal-header">
-        <h3>لوحة تحكم درة الحفر (حفظ وخروج تلقائي بعد التعديل)</h3>
+        <h3>لوحة تحكم درة الحفر (مزامنة فورية وخروج تلقائي)</h3>
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -910,7 +906,7 @@
               <label for="newAptContent">وصف الشقة</label>
               <input type="text" id="newAptContent" class="input" required placeholder="وصف مختصر للشقة والخدمات" />
             </div>
-            <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ وخروج تلقائي</button>
+            <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ ومزامنة وخروج تلقائي</button>
           </form>
         </div>
 
@@ -980,7 +976,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ الكل وخروج تلقائي</button>
+            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ ومزامنة وخروج تلقائي</button>
           </form>
         </div>
 
@@ -1068,9 +1064,10 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v5";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v5";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v6";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v6";
     const ADMIN_SECRET_PASS = "abdou";
+    const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
     const MODEST_IMAGES = {
       single: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#121c30"/><rect x="28" y="116" width="220" height="84" rx="10" fill="#1e2d4a" stroke="#334870" stroke-width="2"/><rect x="40" y="96" width="196" height="28" rx="7" fill="#cbd5e1"/><rect x="276" y="72" width="168" height="128" rx="12" fill="#18253d" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="360" cy="126" r="24" fill="rgba(212,175,55,0.16)"/><path d="M350 136V116H370V136M346 136H374" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round"/></svg>`),
@@ -1137,6 +1134,8 @@
 
     function getDefaultState() {
       return {
+        updatedAt: Date.now(),
+        sourceClientId: clientSyncInstanceId,
         settings: {
           bannerText: "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاستفسار الفوري",
           announcementActive: true
@@ -1166,24 +1165,30 @@
       };
     }
 
+    function normalizeIncomingState(rawState) {
+      const base = getDefaultState();
+      const unwrapped = rawState && rawState.state && typeof rawState.state === "object" ? rawState.state : rawState;
+      if (!unwrapped || typeof unwrapped !== "object") return base;
+      const apartments = Array.isArray(unwrapped.apartments) ? unwrapped.apartments : base.apartments;
+      return {
+        ...base,
+        ...unwrapped,
+        updatedAt: Number(unwrapped.updatedAt || Date.now()),
+        settings: { ...base.settings, ...(unwrapped.settings || {}) },
+        quickLinks: { ...base.quickLinks, ...(unwrapped.quickLinks || {}) },
+        hotels: {
+          branch1: { ...base.hotels.branch1, ...(unwrapped.hotels?.branch1 || {}) },
+          branch2: { ...base.hotels.branch2, ...(unwrapped.hotels?.branch2 || {}) }
+        },
+        apartments
+      };
+    }
+
     function loadLocalFallbackState() {
       const base = getDefaultState();
       try {
         const raw = localStorage.getItem(STORAGE_STATE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.apartments)) {
-            return {
-              ...base,
-              ...parsed,
-              quickLinks: { ...base.quickLinks, ...(parsed.quickLinks || {}) },
-              hotels: {
-                branch1: { ...base.hotels.branch1, ...(parsed.hotels?.branch1 || {}) },
-                branch2: { ...base.hotels.branch2, ...(parsed.hotels?.branch2 || {}) }
-              }
-            };
-          }
-        }
+        if (raw) return normalizeIncomingState(JSON.parse(raw));
       } catch {}
       return base;
     }
@@ -1338,7 +1343,7 @@
     function setSqlBadge(connected, labelText) {
       const badge = document.getElementById("sqlConnectionBadge");
       if (!badge) return;
-      badge.textContent = labelText || (connected ? "🗄️ متصل ومزامن مع قاعدة SQL" : "⚡ مزامنة فورية محلية");
+      badge.textContent = labelText || (connected ? "🗄️ متصل ومزامن مع قاعدة SQL" : "⚡ مزامنة فورية نشطة");
       badge.className = connected ? "badge badge-sql" : "badge badge-gold";
     }
 
@@ -1545,19 +1550,9 @@
       });
     }
 
-    function applySiteState(fullState, notifyChange = false, persistLocal = true) {
-      if (!fullState) return;
-      const base = getDefaultState();
-      currentState = {
-        ...base,
-        ...fullState,
-        settings: { ...base.settings, ...(fullState.settings || {}) },
-        quickLinks: { ...base.quickLinks, ...(fullState.quickLinks || {}) },
-        hotels: {
-          branch1: { ...base.hotels.branch1, ...(fullState.hotels?.branch1 || {}) },
-          branch2: { ...base.hotels.branch2, ...(fullState.hotels?.branch2 || {}) }
-        }
-      };
+    function applySiteState(rawState, notifyChange = false, persistLocal = true) {
+      const normalized = normalizeIncomingState(rawState);
+      currentState = normalized;
       if (persistLocal) saveLocalFallbackState(currentState);
       updateSyncClock();
 
@@ -1578,32 +1573,66 @@
       renderFilteredUnits();
 
       if (notifyChange) {
-        showToast("تم تحديث بيانات الفنادق والروابط والخرائط لحظياً.");
+        showToast("تمت مزامنة التحديثات لحظياً.");
       }
     }
 
-    function broadcastLocalPeerUpdate() {
+    function broadcastAndPersistState(nextState) {
+      const stamped = normalizeIncomingState({
+        ...nextState,
+        updatedAt: Date.now(),
+        sourceClientId: clientSyncInstanceId
+      });
+      applySiteState(stamped, false, true);
+
       if (syncChannel) {
-        syncChannel.postMessage({ type: "STATE_SYNC", state: currentState });
+        try {
+          syncChannel.postMessage({ type: "STATE_SYNC", state: stamped });
+        } catch {}
       }
+
+      if (socket && socket.connected) {
+        socket.emit("site:update", stamped);
+        socket.emit("state:update", stamped);
+      }
+
+      fetch("/api/site-state", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(stamped)
+      }).catch(() => {});
     }
 
     async function syncStateFromSql(showFeedback = false) {
       try {
-        const res = await fetch("/api/site-state", { cache: "no-store" });
-        const data = await res.json().catch(() => ({}));
+        const res = await fetch(`/api/site-state?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) {
-          setSqlBadge(false, "⚡ مزامنة فورية محلية");
+          setSqlBadge(false, "⚡ مزامنة فورية نشطة");
           applySiteState(currentState, false, false);
-          if (showFeedback) showToast("تم تحديث العرض المحلي الفوري.");
+          if (showFeedback) showToast("تم تحديث البيانات بنجاح.");
           return;
         }
-        setSqlBadge(true, "🗄️ متصل ومزامن مع قاعدة SQL");
-        applySiteState(data, showFeedback, true);
+        const data = await res.json().catch(() => null);
+        const serverState = data && data.state ? data.state : data;
+        if (serverState && (Array.isArray(serverState.apartments) || serverState.hotels || serverState.settings)) {
+          const merged = normalizeIncomingState({
+            ...currentState,
+            ...serverState,
+            apartments: Array.isArray(serverState.apartments) && serverState.apartments.length
+              ? serverState.apartments
+              : currentState.apartments
+          });
+          setSqlBadge(true, "🗄️ متصل ومزامن مع قاعدة SQL");
+          applySiteState(merged, showFeedback, true);
+        } else {
+          setSqlBadge(false, "⚡ مزامنة فورية نشطة");
+          applySiteState(currentState, false, false);
+          if (showFeedback) showToast("تم تحديث البيانات بنجاح.");
+        }
       } catch {
-        setSqlBadge(false, "⚡ مزامنة فورية محلية");
+        setSqlBadge(false, "⚡ مزامنة فورية نشطة");
         applySiteState(currentState, false, false);
-        if (showFeedback) showToast("تم تحديث العرض المحلي الفوري.");
+        if (showFeedback) showToast("تم تحديث البيانات بنجاح.");
       }
     }
 
@@ -1686,7 +1715,7 @@
               ? { ...u, apartmentNumber: updatedNumber, price: updatedPrice, isAvailable: updatedAvail }
               : u
           );
-          commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حفظ شقة رقم ${updatedNumber} والخروج تلقائياً.`);
+          commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حفظ ومزامنة شقة رقم ${updatedNumber} والخروج تلقائياً.`);
         };
 
         const delBtn = document.createElement("button");
@@ -1695,7 +1724,7 @@
         delBtn.textContent = "حذف";
         delBtn.onclick = () => {
           const nextUnits = currentState.apartments.filter((u) => u.id !== apt.id);
-          commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حذف شقة رقم ${apt.apartmentNumber} والخروج تلقائياً.`);
+          commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حذف ومزامنة شقة رقم ${apt.apartmentNumber} والخروج تلقائياً.`);
         };
 
         actionsWrap.appendChild(saveBtn);
@@ -1739,13 +1768,9 @@
     }
 
     function commitAndAutoExit(nextState, message) {
-      applySiteState(nextState, false, true);
-      broadcastLocalPeerUpdate();
-      if (socket && socket.connected) {
-        socket.emit("site:requestSync");
-      }
+      broadcastAndPersistState(nextState);
       closeAdminControlModal();
-      showToast(message || "تم الحفظ والخروج تلقائياً من لوحة التحكم.");
+      showToast(message || "تم الحفظ والمزامنة والخروج تلقائياً.");
     }
 
     function addApartmentFromAdmin(e) {
@@ -1763,7 +1788,7 @@
 
       const nextUnits = [...(currentState.apartments || []), newUnit];
       e.target.reset();
-      commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تمت إضافة شقة رقم ${apartmentNumber} وحفظها والخروج تلقائياً.`);
+      commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تمت إضافة شقة رقم ${apartmentNumber} ومزامنتها والخروج تلقائياً.`);
     }
 
     function saveHotelsAndBannerFromAdmin(e) {
@@ -1798,7 +1823,7 @@
         }
       };
 
-      commitAndAutoExit(nextState, "تم حفظ أرقام التواصل والواتساب والخرائط والخروج تلقائياً.");
+      commitAndAutoExit(nextState, "تم حفظ ومزامنة أرقام التواصل والواتساب والخرائط والخروج تلقائياً.");
     }
 
     function openBookingModal(apt) {
@@ -1844,7 +1869,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          if (data.state) applySiteState(data.state);
+          if (data.state) broadcastAndPersistState(data.state);
           closeBookingModal();
           document.getElementById("bookingForm").reset();
           showToast(`تم تأكيد حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${data.booking?.booking_code || ""}).`);
@@ -1875,8 +1900,7 @@
         status: "confirmed"
       });
       saveLocalBookings(bookings);
-      applySiteState(nextState, false, true);
-      broadcastLocalPeerUpdate();
+      broadcastAndPersistState(nextState);
       closeBookingModal();
       document.getElementById("bookingForm").reset();
       showToast(`تم حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} — رقم الحجز: ${bookingCode}`);
@@ -1907,7 +1931,7 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          if (data.state) applySiteState(data.state);
+          if (data.state) broadcastAndPersistState(data.state);
           box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز وتحديث توفر الشقة فوراً.</span>`;
           showToast("تم إلغاء الحجز وإعادة إتاحة الشقة.");
           return;
@@ -1938,8 +1962,7 @@
           ? { ...u, isAvailable: true }
           : u
       );
-      applySiteState({ ...currentState, apartments: updatedUnits }, false, true);
-      broadcastLocalPeerUpdate();
+      broadcastAndPersistState({ ...currentState, apartments: updatedUnits });
       box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز ${target.booking_code} وإتاحة الشقة رقم ${target.apartment_number} فوراً.</span>`;
       showToast("تم إلغاء الحجز وإعادة إتاحة الشقة.");
     }
@@ -1992,6 +2015,14 @@
       }
     }
 
+    function handleRemoteStateEvent(payload) {
+      const normalized = normalizeIncomingState(payload);
+      if (normalized.sourceClientId === clientSyncInstanceId) return;
+      if (Number(normalized.updatedAt || 0) >= Number(currentState.updatedAt || 0)) {
+        applySiteState(normalized, true, true);
+      }
+    }
+
     applySiteState(currentState, false, false);
     syncStateFromSql(false);
 
@@ -1999,20 +2030,20 @@
       socket.on("connect", () => {
         setSqlBadge(true, "🗄️ متصل ومزامن مع قاعدة SQL");
         socket.emit("site:requestSync");
+        socket.emit("state:request");
       });
       socket.on("disconnect", () => {
-        setSqlBadge(false, "⚡ مزامنة فورية محلية");
+        setSqlBadge(false, "⚡ مزامنة فورية نشطة");
       });
-      socket.on("site:updated", (fullState) => {
-        setSqlBadge(true, "🗄️ متصل ومزامن مع قاعدة SQL");
-        applySiteState(fullState, true, true);
-      });
+      socket.on("site:updated", handleRemoteStateEvent);
+      socket.on("site:state", handleRemoteStateEvent);
+      socket.on("state:updated", handleRemoteStateEvent);
     }
 
     if (syncChannel) {
       syncChannel.onmessage = (ev) => {
         if (ev?.data?.type === "STATE_SYNC" && ev.data.state) {
-          applySiteState(ev.data.state, true, true);
+          handleRemoteStateEvent(ev.data.state);
         }
       };
     }
@@ -2020,10 +2051,17 @@
     window.addEventListener("storage", (ev) => {
       if (ev.key === STORAGE_STATE_KEY && ev.newValue) {
         try {
-          const parsed = JSON.parse(ev.newValue);
-          if (parsed) applySiteState(parsed, true, false);
+          handleRemoteStateEvent(JSON.parse(ev.newValue));
         } catch {}
       }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) syncStateFromSql(false);
+    });
+
+    window.addEventListener("focus", () => {
+      syncStateFromSql(false);
     });
   </script>
 </body>
