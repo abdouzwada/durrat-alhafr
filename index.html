@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>درة الحفر للشقق المخدومة | إقامة فندقية مخدومة</title>
+  <title>درة الحفر للشقق المخدومة | تجربة إقامة فندقية عصرية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-obsidian: #070b14;
-      --bg-elevated: #0e1526;
-      --bg-card: rgba(17, 25, 45, 0.86);
+      --bg-elevated: #0d1424;
+      --bg-card: rgba(17, 26, 46, 0.88);
       --gold: #d4af37;
-      --gold-bright: #f6e29c;
+      --gold-bright: #f7e49e;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(212, 175, 55, 0.34);
+      --border-gold: rgba(212, 175, 55, 0.36);
       --emerald: #10b981;
       --rose: #ef4444;
       --sky: #38bdf8;
@@ -35,8 +35,8 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(ellipse 80% 50% at 85% 0%, rgba(212, 175, 55, 0.13), transparent 60%),
-        radial-gradient(ellipse 70% 45% at 15% 15%, rgba(56, 189, 248, 0.07), transparent 55%),
+        radial-gradient(ellipse 85% 50% at 85% 0%, rgba(212, 175, 55, 0.14), transparent 60%),
+        radial-gradient(ellipse 75% 45% at 15% 15%, rgba(56, 189, 248, 0.08), transparent 55%),
         linear-gradient(180deg, #0b1120 0%, var(--bg-obsidian) 65%, #05080f 100%);
       color: var(--text-primary);
       min-height: 100vh;
@@ -49,13 +49,12 @@
 
     .container { max-width: 1380px; margin: 0 auto; padding: 0 22px; }
 
-    /* الشريط العلوي */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 90;
       backdrop-filter: blur(20px);
-      background: rgba(7, 11, 20, 0.86);
+      background: rgba(7, 11, 20, 0.88);
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -85,28 +84,19 @@
       user-select: none;
     }
 
-    .brand-title {
-      font-size: 1.22rem;
-      font-weight: 900;
-      color: var(--text-primary);
-      letter-spacing: -0.2px;
-    }
+    .brand-title { font-size: 1.2rem; font-weight: 900; color: var(--text-primary); }
 
     .durra-triple-word {
       color: var(--gold-bright);
       cursor: pointer;
       user-select: none;
       padding: 0 2px;
-      border-bottom: 1px dashed rgba(246, 226, 156, 0.45);
+      border-bottom: 1px dashed rgba(247, 228, 158, 0.45);
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .durra-triple-word:hover {
-      color: #ffffff;
-      border-bottom-color: var(--gold-bright);
-    }
-
-    .brand-sub { font-size: 0.8rem; color: var(--gold-bright); display: block; font-weight: 600; }
+    .durra-triple-word:hover { color: #ffffff; border-bottom-color: var(--gold-bright); }
+    .brand-sub { font-size: 0.79rem; color: var(--gold-bright); display: block; font-weight: 600; }
 
     .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
@@ -126,11 +116,11 @@
 
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-sm { padding: 8px 14px; font-size: 0.82rem; }
+    .btn-sm { padding: 8px 13px; font-size: 0.8rem; }
     .btn-gold {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold), #a97e18);
       color: #070b14;
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.25);
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.24);
     }
     .btn-ghost {
       background: rgba(255, 255, 255, 0.04);
@@ -154,7 +144,6 @@
       border: 1px solid rgba(239, 68, 68, 0.38);
     }
 
-    /* البنر والروابط السريعة */
     .top-notices { padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
 
     .furnished-banner {
@@ -167,7 +156,6 @@
       justify-content: space-between;
       gap: 14px;
       flex-wrap: wrap;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
     }
 
     .furnished-banner-text {
@@ -180,7 +168,7 @@
     }
 
     .quick-contact-bar {
-      background: linear-gradient(145deg, rgba(17, 25, 45, 0.9), rgba(11, 17, 32, 0.94));
+      background: linear-gradient(145deg, rgba(17, 25, 45, 0.92), rgba(11, 17, 32, 0.96));
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 12px 18px;
@@ -193,15 +181,8 @@
 
     .quick-contact-links { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
-    /* البطل والاستعلام */
     .hero { padding: 24px 0 28px; }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.38fr 0.85fr;
-      gap: 24px;
-      align-items: stretch;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.38fr 0.85fr; gap: 24px; align-items: stretch; }
 
     .luxury-panel {
       background: linear-gradient(155deg, rgba(20, 30, 54, 0.92), rgba(10, 16, 30, 0.96));
@@ -239,18 +220,11 @@
       margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-size: clamp(1.75rem, 3.1vw, 2.5rem);
-      font-weight: 900;
-      line-height: 1.28;
-      margin-bottom: 12px;
-    }
-
+    .hero h1 { font-size: clamp(1.75rem, 3.1vw, 2.5rem); font-weight: 900; line-height: 1.28; margin-bottom: 12px; }
     .hero h1 span { color: var(--gold-bright); }
     .hero p { color: var(--text-secondary); margin-bottom: 22px; font-size: 0.98rem; }
 
     .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
-
     .stat-box {
       background: rgba(7, 11, 20, 0.72);
       border: 1px solid var(--border-subtle);
@@ -258,7 +232,6 @@
       padding: 16px;
       transition: border-color 0.2s ease;
     }
-
     .stat-box:hover { border-color: var(--border-gold); }
     .stat-num { font-size: 1.55rem; font-weight: 900; color: var(--gold-bright); }
     .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
@@ -321,12 +294,7 @@
     .badge-gold { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border-gold); }
     .badge-sql { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
 
-    .branches-info-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-bottom: 18px;
-    }
+    .branches-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
 
     .branch-info-card {
       background: var(--bg-card);
@@ -334,15 +302,40 @@
       border-radius: var(--radius-lg);
       padding: 20px;
       display: flex;
-      gap: 16px;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .branch-info-card:hover { border-color: var(--border-gold); transform: translateY(-2px); }
-    .branch-info-card h3 { color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
-    .branch-info-card p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px; }
+    .branch-top-row { display: flex; gap: 14px; align-items: flex-start; }
+    .branch-info-card h3 { color: var(--gold-bright); font-size: 1.12rem; font-weight: 800; margin-bottom: 4px; }
+    .branch-info-card p { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 6px; }
     .branch-meta { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
+    .branch-direct-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid var(--border-subtle); }
+
+    /* قسم الخرائط على الموقع */
+    .maps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .map-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease;
+    }
+    .map-card:hover { border-color: var(--border-gold); }
+    .map-frame-wrap {
+      position: relative;
+      height: 235px;
+      background: #0a1020;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .map-card-body { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .map-card-title { font-size: 1.02rem; font-weight: 800; color: var(--gold-bright); }
+    .map-card-sub { font-size: 0.82rem; color: var(--text-muted); }
 
     .hotel-switcher-bar {
       display: flex;
@@ -440,7 +433,6 @@
     .unit-desc { font-size: 0.86rem; color: var(--text-secondary); }
     .unit-footer { padding: 0 18px 18px; }
 
-    /* النوافذ المنبثقة */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -468,7 +460,7 @@
       box-shadow: var(--shadow-luxury);
     }
 
-    .modal-admin { max-width: 980px; }
+    .modal-admin { max-width: 1020px; }
 
     .modal-header {
       padding: 18px 22px;
@@ -606,7 +598,7 @@
     }
 
     @media (max-width: 980px) {
-      .hero-grid, .branches-info-grid, .filter-bar, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+      .hero-grid, .branches-info-grid, .maps-grid, .filter-bar, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
       .admin-unit-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -620,14 +612,14 @@
           <a href="#top" class="brand-title">
             <span class="durra-triple-word" id="durraWordTrigger" onclick="event.preventDefault(); handleDurraTripleClick();">درة</span> الحفر للشقق المخدومة
           </a>
-          <span class="brand-sub">إقامة مخدومة راقية • درة الحفر 1 ودرة الحفر 2</span>
+          <span class="brand-sub">إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2</span>
         </div>
       </div>
 
       <nav class="nav-actions">
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1 (36)</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2 (18)</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('all')">كلا المجمعين (54)</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToSection('mapsSection')">الخرائط والمواقع</button>
         <button type="button" class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
     </div>
@@ -647,16 +639,16 @@
 
       <div class="quick-contact-bar" id="quickContactBar">
         <div style="font-size:0.88rem; font-weight:700; color:var(--text-secondary);">
-          تواصل مباشر وسريع مع فريق الاستقبال:
+          تواصل مباشر مع كل فندق أو خدمة العملاء:
         </div>
         <div class="quick-contact-links">
           <a id="quickPhoneLink" href="tel:0500000001" class="btn btn-outline-gold btn-sm">
             <span>📞</span>
-            <span id="quickPhoneLabel">الجوال: 0500000001</span>
+            <span id="quickPhoneLabel">جوال الفرع 1: 0500000001</span>
           </a>
           <a id="quickWhatsappLink" href="https://wa.me/966500000001" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
             <span>💬</span>
-            <span id="quickWhatsappLabel">واتساب: 0500000001</span>
+            <span id="quickWhatsappLabel">واتساب الفرع 1: 0500000001</span>
           </a>
           <a id="quickSupportLink" href="#branchesSection" class="btn btn-gold btn-sm">
             <span>🎧</span>
@@ -669,10 +661,10 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="luxury-panel">
-          <div class="pill">✦ إقامة فندقية مخدومة</div>
+          <div class="pill">✦ إقامة فندقية مخدومة بمعايير عصرية</div>
           <h1><span>درة الحفر للشقق المخدومة</span> — أرقام الشقق والأسعار</h1>
           <p>
-            تجربة إقامة مريحة وميسّرة في درة الحفر 1 ودرة الحفر 2، مع عرض واضح للأسعار وحالة التوفر الفورية وحجز مباشر بخطوات بسيطة.
+            اختر وحدتك في درة الحفر 1 أو درة الحفر 2 بسهولة، وتواصل مباشرة مع رقم الاتصال أو الواتساب الخاص بكل فندق، واطّلع على مواقع الفروع على الخريطة.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">شقق درة الحفر 1</button>
@@ -711,10 +703,11 @@
       </div>
     </section>
 
+    <!-- بيانات الفنادق وأرقام الاتصال والواتساب الخاصة بكل فندق -->
     <section class="section-block" id="branchesSection">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">بيانات الفنادق وحالة التزامن</h2>
+          <h2 class="section-title">بيانات الفنادق والتواصل المباشر</h2>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <span class="badge badge-sql" id="sqlConnectionBadge">🗄️ جاري التحقق من المزامنة...</span>
             <span class="badge badge-gold" id="liveSyncBadge">⚡ بث لحظي نشط</span>
@@ -723,32 +716,83 @@
 
         <div class="branches-info-grid">
           <div class="branch-info-card">
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-              <rect width="44" height="44" rx="13" fill="rgba(212,175,55,0.14)" stroke="rgba(212,175,55,0.45)"/>
-              <path d="M13 33V14C13 12.8954 13.8954 12 15 12H29C30.1046 12 31 12.8954 31 14V33M11 33H33M18 17H20M24 17H26M18 22H20M24 22H26M20 33V27H24V33" stroke="#f6e29c" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <div>
-              <h3 id="branch1NameDisplay">درة الحفر 1</h3>
-              <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة مفردة، غرفة وصالة، غرفتين) بخدمة استقبال على مدار الساعة.</p>
-              <div class="branch-meta" id="branch1ContactDisplay">الجوال: 0500000001 • الموقع: حفر الباطن — الفرع الأول</div>
+            <div class="branch-top-row">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <rect width="44" height="44" rx="13" fill="rgba(212,175,55,0.14)" stroke="rgba(212,175,55,0.45)"/>
+                <path d="M13 33V14C13 12.8954 13.8954 12 15 12H29C30.1046 12 31 12.8954 31 14V33M11 33H33M18 17H20M24 17H26M18 22H20M24 22H26M20 33V27H24V33" stroke="#f7e49e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h3 id="branch1NameDisplay">درة الحفر 1</h3>
+                <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة مفردة، غرفة وصالة، غرفتين) بخدمة استقبال على مدار الساعة.</p>
+                <div class="branch-meta" id="branch1ContactDisplay">الجوال: 0500000001 • واتساب: 0500000001 • الموقع: حفر الباطن — الفرع الأول</div>
+              </div>
+            </div>
+            <div class="branch-direct-actions">
+              <a id="branch1CallBtn" href="tel:0500000001" class="btn btn-outline-gold btn-sm">📞 اتصال بدرة الحفر 1</a>
+              <a id="branch1WaBtn" href="https://wa.me/966500000001" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب درة الحفر 1</a>
             </div>
           </div>
 
           <div class="branch-info-card">
-            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-              <rect width="44" height="44" rx="13" fill="rgba(212,175,55,0.14)" stroke="rgba(212,175,55,0.45)"/>
-              <path d="M13 33V16C13 14.8954 13.8954 14 15 14H29C30.1046 14 31 14.8954 31 16V33M11 33H33M18 19H20M24 19H26M18 23H20M24 23H26M20 33V27H24V33" stroke="#f6e29c" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-            <div>
-              <h3 id="branch2NameDisplay">درة الحفر 2</h3>
-              <p id="branch2DescDisplay">شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية.</p>
-              <div class="branch-meta" id="branch2ContactDisplay">الجوال: 0500000002 • الموقع: حفر الباطن — الفرع الثاني</div>
+            <div class="branch-top-row">
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+                <rect width="44" height="44" rx="13" fill="rgba(212,175,55,0.14)" stroke="rgba(212,175,55,0.45)"/>
+                <path d="M13 33V16C13 14.8954 13.8954 14 15 14H29C30.1046 14 31 14.8954 31 16V33M11 33H33M18 19H20M24 19H26M18 23H20M24 23H26M20 33V27H24V33" stroke="#f7e49e" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h3 id="branch2NameDisplay">درة الحفر 2</h3>
+                <p id="branch2DescDisplay">شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية.</p>
+                <div class="branch-meta" id="branch2ContactDisplay">الجوال: 0500000002 • واتساب: 0500000002 • الموقع: حفر الباطن — الفرع الثاني</div>
+              </div>
+            </div>
+            <div class="branch-direct-actions">
+              <a id="branch2CallBtn" href="tel:0500000002" class="btn btn-outline-gold btn-sm">📞 اتصال بدرة الحفر 2</a>
+              <a id="branch2WaBtn" href="https://wa.me/966500000002" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب درة الحفر 2</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- قسم الخرائط على الموقع -->
+    <section class="section-block" id="mapsSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">خرائط الفنادق ومواقعها</h2>
+          <span class="badge badge-gold">📍 يمكن تحديث الخرائط من لوحة التحكم</span>
+        </div>
+
+        <div class="maps-grid">
+          <div class="map-card">
+            <div class="map-frame-wrap">
+              <iframe id="branch1MapIframe" title="خريطة درة الحفر 1" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-card-body">
+              <div>
+                <div class="map-card-title" id="map1TitleDisplay">خريطة درة الحفر 1</div>
+                <div class="map-card-sub" id="map1AddressDisplay">حفر الباطن — الفرع الأول</div>
+              </div>
+              <a id="branch1MapExternalLink" href="https://maps.google.com/?q=28.4328,45.9708" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">فتح في الخرائط ↗</a>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <div class="map-frame-wrap">
+              <iframe id="branch2MapIframe" title="خريطة درة الحفر 2" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="map-card-body">
+              <div>
+                <div class="map-card-title" id="map2TitleDisplay">خريطة درة الحفر 2</div>
+                <div class="map-card-sub" id="map2AddressDisplay">حفر الباطن — الفرع الثاني</div>
+              </div>
+              <a id="branch2MapExternalLink" href="https://maps.google.com/?q=28.4400,45.9600" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">فتح في الخرائط ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- عرض الوحدات -->
     <section class="section-block" id="unitsShowcaseSection">
       <div class="container">
         <div class="hotel-switcher-bar">
@@ -871,47 +915,72 @@
         </div>
 
         <div class="admin-panel-box">
-          <h4>الروابط السريعة وبيانات الفنادق والبنر الإعلاني</h4>
+          <h4>أرقام التواصل والواتساب الخاصة بكل فندق، خدمة العملاء، والخرائط</h4>
           <form onsubmit="saveHotelsAndBannerFromAdmin(event)">
             <div class="form-grid-3">
               <div class="field-group">
-                <label for="adminQuickPhone">رقم الجوال السريع</label>
-                <input type="text" id="adminQuickPhone" class="input" required placeholder="0500000001" />
+                <label for="adminSupportLink">رابط أو رقم خدمة العملاء العام</label>
+                <input type="text" id="adminSupportLink" class="input" required placeholder="#branchesSection أو https://..." />
               </div>
               <div class="field-group">
-                <label for="adminQuickWhatsapp">رقم الواتساب السريع</label>
-                <input type="text" id="adminQuickWhatsapp" class="input" required placeholder="0500000001" />
+                <label for="adminBranch1Phone">جوال درة الحفر 1</label>
+                <input type="text" id="adminBranch1Phone" class="input" required placeholder="0500000001" />
               </div>
               <div class="field-group">
-                <label for="adminQuickSupport">رابط أو رقم خدمة العملاء</label>
-                <input type="text" id="adminQuickSupport" class="input" required placeholder="#branchesSection أو https://..." />
+                <label for="adminBranch1Whatsapp">واتساب درة الحفر 1</label>
+                <input type="text" id="adminBranch1Whatsapp" class="input" required placeholder="0500000001" />
               </div>
             </div>
-            <div class="field-group">
-              <label for="adminBannerText">نص البنر المتحرك</label>
-              <input type="text" id="adminBannerText" class="input" required />
+
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="adminBranch2Phone">جوال درة الحفر 2</label>
+                <input type="text" id="adminBranch2Phone" class="input" required placeholder="0500000002" />
+              </div>
+              <div class="field-group">
+                <label for="adminBranch2Whatsapp">واتساب درة الحفر 2</label>
+                <input type="text" id="adminBranch2Whatsapp" class="input" required placeholder="0500000002" />
+              </div>
+              <div class="field-group">
+                <label for="adminBannerText">نص البنر المتحرك</label>
+                <input type="text" id="adminBannerText" class="input" required />
+              </div>
             </div>
+
             <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminBranch1Title">عنوان الفندق الأول</label>
                 <input type="text" id="adminBranch1Title" class="input" required />
               </div>
               <div class="field-group">
-                <label for="adminBranch1Contact">جوال وموقع الفندق الأول</label>
+                <label for="adminBranch1Contact">وصف موقع الفندق الأول</label>
                 <input type="text" id="adminBranch1Contact" class="input" required />
               </div>
             </div>
+
             <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminBranch2Title">عنوان الفندق الثاني</label>
                 <input type="text" id="adminBranch2Title" class="input" required />
               </div>
               <div class="field-group">
-                <label for="adminBranch2Contact">جوال وموقع الفندق الثاني</label>
+                <label for="adminBranch2Contact">وصف موقع الفندق الثاني</label>
                 <input type="text" id="adminBranch2Contact" class="input" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ الروابط والبيانات وخروج تلقائي</button>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="adminBranch1MapUrl">رابط أو إحداثيات خريطة درة الحفر 1</label>
+                <input type="text" id="adminBranch1MapUrl" class="input" required placeholder="https://maps.google.com/?q=28.4328,45.9708 أو 28.4328,45.9708" />
+              </div>
+              <div class="field-group">
+                <label for="adminBranch2MapUrl">رابط أو إحداثيات خريطة درة الحفر 2</label>
+                <input type="text" id="adminBranch2MapUrl" class="input" required placeholder="https://maps.google.com/?q=28.4400,45.9600 أو 28.4400,45.9600" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ الكل وخروج تلقائي</button>
           </form>
         </div>
 
@@ -999,14 +1068,14 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v4";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v4";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v5";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v5";
     const ADMIN_SECRET_PASS = "abdou";
 
     const MODEST_IMAGES = {
-      single: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#121c30"/><rect x="28" y="116" width="220" height="84" rx="10" fill="#1e2d4a" stroke="#334870" stroke-width="2"/><rect x="40" y="96" width="196" height="28" rx="7" fill="#cbd5e1"/><rect x="276" y="72" width="168" height="128" rx="12" fill="#18253d" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="360" cy="126" r="24" fill="rgba(212,175,55,0.16)"/><path d="M350 136V116H370V136M346 136H374" stroke="#f6e29c" stroke-width="2.2" stroke-linecap="round"/></svg>`),
-      hall: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#131d33"/><rect x="32" y="114" width="180" height="82" rx="12" fill="#213252" stroke="#3a5280" stroke-width="2"/><rect x="234" y="92" width="210" height="104" rx="12" fill="#1a2842" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><rect x="256" y="116" width="166" height="56" rx="8" fill="#243759"/><path d="M110 88H134M122 88V104" stroke="#f6e29c" stroke-width="2.2" stroke-linecap="round"/></svg>`),
-      family: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#111b2e"/><rect x="28" y="64" width="200" height="136" rx="12" fill="#1a2944" stroke="#3a5280" stroke-width="2"/><rect x="248" y="64" width="204" height="136" rx="12" fill="#182640" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1.5"/><path d="M118 148V118H138V148M108 118L128 102L148 118" stroke="#f6e29c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M338 148V118H362V148M328 118L350 102L372 118" stroke="#f6e29c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`)
+      single: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#121c30"/><rect x="28" y="116" width="220" height="84" rx="10" fill="#1e2d4a" stroke="#334870" stroke-width="2"/><rect x="40" y="96" width="196" height="28" rx="7" fill="#cbd5e1"/><rect x="276" y="72" width="168" height="128" rx="12" fill="#18253d" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="360" cy="126" r="24" fill="rgba(212,175,55,0.16)"/><path d="M350 136V116H370V136M346 136H374" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round"/></svg>`),
+      hall: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#131d33"/><rect x="32" y="114" width="180" height="82" rx="12" fill="#213252" stroke="#3a5280" stroke-width="2"/><rect x="234" y="92" width="210" height="104" rx="12" fill="#1a2842" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><rect x="256" y="116" width="166" height="56" rx="8" fill="#243759"/><path d="M110 88H134M122 88V104" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round"/></svg>`),
+      family: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#111b2e"/><rect x="28" y="64" width="200" height="136" rx="12" fill="#1a2944" stroke="#3a5280" stroke-width="2"/><rect x="248" y="64" width="204" height="136" rx="12" fill="#182640" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1.5"/><path d="M118 148V118H138V148M108 118L128 102L148 118" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M338 148V118H362V148M328 118L350 102L372 118" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`)
     };
 
     let durraClickCount = 0;
@@ -1043,14 +1112,7 @@
           content = "شقة غرفتين مخدومة، صالة واسعة، مطبخ مجهز بالكامل، مناسبة للعائلات";
           price = 390;
         }
-        list.push({
-          id: idCounter++,
-          branch: "درة الحفر 1",
-          apartmentNumber: aptNumber,
-          content,
-          price,
-          isAvailable: true
-        });
+        list.push({ id: idCounter++, branch: "درة الحفر 1", apartmentNumber: aptNumber, content, price, isAvailable: true });
       }
 
       for (let i = 1; i <= 18; i++) {
@@ -1067,14 +1129,7 @@
           content = "شقة غرفتين وصالة في درة الحفر 2، مساحة عائلية رحبة، مطبخ متكامل، خدمة دورية";
           price = 400;
         }
-        list.push({
-          id: idCounter++,
-          branch: "درة الحفر 2",
-          apartmentNumber: aptNumber,
-          content,
-          price,
-          isAvailable: true
-        });
+        list.push({ id: idCounter++, branch: "درة الحفر 2", apartmentNumber: aptNumber, content, price, isAvailable: true });
       }
 
       return list;
@@ -1087,20 +1142,24 @@
           announcementActive: true
         },
         quickLinks: {
-          phone: "0500000001",
-          whatsapp: "0500000001",
           support: "#branchesSection"
         },
         hotels: {
           branch1: {
             name: "درة الحفر 1",
             description: "وحدات مخدومة متنوعة (غرفة مفردة، غرفة وصالة، غرفتين) بخدمة استقبال على مدار الساعة.",
-            contact: "الجوال: 0500000001 • الموقع: حفر الباطن — الفرع الأول"
+            contact: "الموقع: حفر الباطن — الفرع الأول",
+            phone: "0500000001",
+            whatsapp: "0500000001",
+            mapUrl: "https://maps.google.com/?q=28.4328,45.9708"
           },
           branch2: {
             name: "درة الحفر 2",
             description: "شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية.",
-            contact: "الجوال: 0500000002 • الموقع: حفر الباطن — الفرع الثاني"
+            contact: "الموقع: حفر الباطن — الفرع الثاني",
+            phone: "0500000002",
+            whatsapp: "0500000002",
+            mapUrl: "https://maps.google.com/?q=28.4400,45.9600"
           }
         },
         apartments: buildDefaultUnits()
@@ -1177,24 +1236,75 @@
       return digits;
     }
 
-    function renderQuickLinks(state) {
+    function buildMapLinks(rawMapVal, fallbackQuery) {
+      const val = String(rawMapVal || "").trim();
+      if (!val) {
+        const q = encodeURIComponent(fallbackQuery || "28.4328,45.9708");
+        return {
+          externalUrl: `https://maps.google.com/?q=${q}`,
+          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
+        };
+      }
+      if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(val)) {
+        const q = encodeURIComponent(val.replace(/\s+/g, ""));
+        return {
+          externalUrl: `https://maps.google.com/?q=${q}`,
+          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
+        };
+      }
+      try {
+        const parsed = new URL(val);
+        const qParam = parsed.searchParams.get("q") || parsed.searchParams.get("query") || fallbackQuery;
+        const embedUrl = val.includes("output=embed") || val.includes("/embed")
+          ? val
+          : `https://maps.google.com/maps?q=${encodeURIComponent(qParam)}&z=15&output=embed`;
+        return { externalUrl: val, embedUrl };
+      } catch {
+        const q = encodeURIComponent(val);
+        return {
+          externalUrl: `https://maps.google.com/?q=${q}`,
+          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
+        };
+      }
+    }
+
+    function renderHotelContactsAndMaps(state) {
+      const h1 = state.hotels?.branch1 || getDefaultState().hotels.branch1;
+      const h2 = state.hotels?.branch2 || getDefaultState().hotels.branch2;
       const ql = state.quickLinks || getDefaultState().quickLinks;
-      const phoneClean = String(ql.phone || "0500000001").trim();
-      const waClean = String(ql.whatsapp || phoneClean).trim();
+
+      const p1 = String(h1.phone || "0500000001").trim();
+      const w1 = String(h1.whatsapp || p1).trim();
+      const p2 = String(h2.phone || "0500000002").trim();
+      const w2 = String(h2.whatsapp || p2).trim();
+
+      document.getElementById("branch1NameDisplay").textContent = h1.name || "درة الحفر 1";
+      document.getElementById("branch1DescDisplay").textContent = h1.description || "";
+      document.getElementById("branch1ContactDisplay").textContent = `الجوال: ${p1} • واتساب: ${w1} • ${h1.contact || ""}`;
+
+      document.getElementById("branch2NameDisplay").textContent = h2.name || "درة الحفر 2";
+      document.getElementById("branch2DescDisplay").textContent = h2.description || "";
+      document.getElementById("branch2ContactDisplay").textContent = `الجوال: ${p2} • واتساب: ${w2} • ${h2.contact || ""}`;
+
+      const waMsg1 = encodeURIComponent(`السلام عليكم، أرغب بالاستفسار عن شقق ${h1.name || "درة الحفر 1"}.`);
+      const waMsg2 = encodeURIComponent(`السلام عليكم، أرغب بالاستفسار عن شقق ${h2.name || "درة الحفر 2"}.`);
+
+      document.getElementById("branch1CallBtn").href = `tel:${p1.replace(/[^\d+]/g, "")}`;
+      document.getElementById("branch1CallBtn").textContent = `📞 اتصال (${p1})`;
+      document.getElementById("branch1WaBtn").href = `https://wa.me/${normalizeWhatsAppDigits(w1)}?text=${waMsg1}`;
+      document.getElementById("branch1WaBtn").textContent = `💬 واتساب (${w1})`;
+
+      document.getElementById("branch2CallBtn").href = `tel:${p2.replace(/[^\d+]/g, "")}`;
+      document.getElementById("branch2CallBtn").textContent = `📞 اتصال (${p2})`;
+      document.getElementById("branch2WaBtn").href = `https://wa.me/${normalizeWhatsAppDigits(w2)}?text=${waMsg2}`;
+      document.getElementById("branch2WaBtn").textContent = `💬 واتساب (${w2})`;
+
+      document.getElementById("quickPhoneLink").href = `tel:${p1.replace(/[^\d+]/g, "")}`;
+      document.getElementById("quickPhoneLabel").textContent = `جوال الفرع 1: ${p1}`;
+      document.getElementById("quickWhatsappLink").href = `https://wa.me/${normalizeWhatsAppDigits(w1)}?text=${waMsg1}`;
+      document.getElementById("quickWhatsappLabel").textContent = `واتساب الفرع 1: ${w1}`;
+
       const supportRaw = String(ql.support || "#branchesSection").trim();
-
-      const phoneLink = document.getElementById("quickPhoneLink");
-      const phoneLabel = document.getElementById("quickPhoneLabel");
-      phoneLink.href = `tel:${phoneClean.replace(/[^\d+]/g, "")}`;
-      phoneLabel.textContent = `الجوال: ${phoneClean}`;
-
-      const waLink = document.getElementById("quickWhatsappLink");
-      const waLabel = document.getElementById("quickWhatsappLabel");
-      const waDigits = normalizeWhatsAppDigits(waClean);
-      const msg = encodeURIComponent("السلام عليكم، أرغب بالاستفسار عن الشقق المخدومة في درة الحفر.");
-      waLink.href = `https://wa.me/${waDigits}?text=${msg}`;
-      waLabel.textContent = `واتساب: ${waClean}`;
-
       const supportLink = document.getElementById("quickSupportLink");
       const supportLabel = document.getElementById("quickSupportLabel");
       if (supportRaw.startsWith("http://") || supportRaw.startsWith("https://") || supportRaw.startsWith("#") || supportRaw.startsWith("tel:")) {
@@ -1203,6 +1313,19 @@
         supportLink.href = `tel:${supportRaw.replace(/[^\d+]/g, "")}`;
       }
       supportLabel.textContent = supportRaw.startsWith("#") ? "خدمة العملاء" : `خدمة العملاء (${supportRaw})`;
+
+      const map1 = buildMapLinks(h1.mapUrl, "28.4328,45.9708");
+      const map2 = buildMapLinks(h2.mapUrl, "28.4400,45.9600");
+
+      document.getElementById("map1TitleDisplay").textContent = `خريطة ${h1.name || "درة الحفر 1"}`;
+      document.getElementById("map1AddressDisplay").textContent = h1.contact || "حفر الباطن — الفرع الأول";
+      document.getElementById("branch1MapIframe").src = map1.embedUrl;
+      document.getElementById("branch1MapExternalLink").href = map1.externalUrl;
+
+      document.getElementById("map2TitleDisplay").textContent = `خريطة ${h2.name || "درة الحفر 2"}`;
+      document.getElementById("map2AddressDisplay").textContent = h2.contact || "حفر الباطن — الفرع الثاني";
+      document.getElementById("branch2MapIframe").src = map2.embedUrl;
+      document.getElementById("branch2MapExternalLink").href = map2.externalUrl;
     }
 
     function updateSyncClock() {
@@ -1248,12 +1371,12 @@
 
     function getHotelCrestSvg(kind) {
       if (kind === "family") {
-        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="#f6e29c" stroke-width="2"/><path d="M9 21V14H15V21" stroke="#f6e29c" stroke-width="2"/></svg>`;
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="#f7e49e" stroke-width="2"/><path d="M9 21V14H15V21" stroke="#f7e49e" stroke-width="2"/></svg>`;
       }
       if (kind === "hall") {
-        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3" stroke="#f6e29c" stroke-width="2"/><path d="M7 12H17M12 6V12" stroke="#f6e29c" stroke-width="2"/></svg>`;
+        return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3" stroke="#f7e49e" stroke-width="2"/><path d="M7 12H17M12 6V12" stroke="#f7e49e" stroke-width="2"/></svg>`;
       }
-      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke="#f6e29c" stroke-width="2"/><path d="M8 15V10H16V15" stroke="#f6e29c" stroke-width="2"/></svg>`;
+      return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2.5" stroke="#f7e49e" stroke-width="2"/><path d="M8 15V10H16V15" stroke="#f7e49e" stroke-width="2"/></svg>`;
     }
 
     function matchesRoomType(contentText, filterType) {
@@ -1277,12 +1400,9 @@
 
     function setBranchFilter(branch) {
       activeBranchFilter = branch;
-      document.getElementById("filterAllBtn").className =
-        branch === "all" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
-      document.getElementById("filterH1Btn").className =
-        branch === "درة الحفر 1" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
-      document.getElementById("filterH2Btn").className =
-        branch === "درة الحفر 2" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
+      document.getElementById("filterAllBtn").className = branch === "all" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
+      document.getElementById("filterH1Btn").className = branch === "درة الحفر 1" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
+      document.getElementById("filterH2Btn").className = branch === "درة الحفر 2" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
       renderFilteredUnits();
     }
 
@@ -1294,17 +1414,6 @@
       document.getElementById("statTotalUnits").textContent = total;
       document.getElementById("statAvailableUnits").textContent = available;
       document.getElementById("statBookedUnits").textContent = booked;
-    }
-
-    function renderHotelsInfo(state) {
-      const h1 = state.hotels?.branch1 || {};
-      const h2 = state.hotels?.branch2 || {};
-      document.getElementById("branch1NameDisplay").textContent = h1.name || "درة الحفر 1";
-      document.getElementById("branch1DescDisplay").textContent = h1.description || "";
-      document.getElementById("branch1ContactDisplay").textContent = h1.contact || "";
-      document.getElementById("branch2NameDisplay").textContent = h2.name || "درة الحفر 2";
-      document.getElementById("branch2DescDisplay").textContent = h2.description || "";
-      document.getElementById("branch2ContactDisplay").textContent = h2.contact || "";
     }
 
     function renderFilteredUnits() {
@@ -1463,14 +1572,13 @@
         if (text) marqueeEl.textContent = `✦ ${text} ✦`;
       }
 
-      renderQuickLinks(currentState);
-      renderHotelsInfo(currentState);
+      renderHotelContactsAndMaps(currentState);
       const apartments = Array.isArray(currentState.apartments) ? currentState.apartments : [];
       updateStats(apartments);
       renderFilteredUnits();
 
       if (notifyChange) {
-        showToast("تم تحديث البيانات والأسعار والروابط السريعة لحظياً.");
+        showToast("تم تحديث بيانات الفنادق والروابط والخرائط لحظياً.");
       }
     }
 
@@ -1603,15 +1711,25 @@
     }
 
     function openAdminControlModal() {
+      const h1 = currentState.hotels?.branch1 || getDefaultState().hotels.branch1;
+      const h2 = currentState.hotels?.branch2 || getDefaultState().hotels.branch2;
       const ql = currentState.quickLinks || getDefaultState().quickLinks;
-      document.getElementById("adminQuickPhone").value = ql.phone || "";
-      document.getElementById("adminQuickWhatsapp").value = ql.whatsapp || "";
-      document.getElementById("adminQuickSupport").value = ql.support || "";
+
+      document.getElementById("adminSupportLink").value = ql.support || "#branchesSection";
+      document.getElementById("adminBranch1Phone").value = h1.phone || "0500000001";
+      document.getElementById("adminBranch1Whatsapp").value = h1.whatsapp || "0500000001";
+      document.getElementById("adminBranch2Phone").value = h2.phone || "0500000002";
+      document.getElementById("adminBranch2Whatsapp").value = h2.whatsapp || "0500000002";
       document.getElementById("adminBannerText").value = currentState.settings?.bannerText || "";
-      document.getElementById("adminBranch1Title").value = currentState.hotels?.branch1?.name || "درة الحفر 1";
-      document.getElementById("adminBranch1Contact").value = currentState.hotels?.branch1?.contact || "";
-      document.getElementById("adminBranch2Title").value = currentState.hotels?.branch2?.name || "درة الحفر 2";
-      document.getElementById("adminBranch2Contact").value = currentState.hotels?.branch2?.contact || "";
+
+      document.getElementById("adminBranch1Title").value = h1.name || "درة الحفر 1";
+      document.getElementById("adminBranch1Contact").value = h1.contact || "";
+      document.getElementById("adminBranch2Title").value = h2.name || "درة الحفر 2";
+      document.getElementById("adminBranch2Contact").value = h2.contact || "";
+
+      document.getElementById("adminBranch1MapUrl").value = h1.mapUrl || "";
+      document.getElementById("adminBranch2MapUrl").value = h2.mapUrl || "";
+
       renderAdminUnitsList();
       document.getElementById("adminControlModal").classList.add("active");
     }
@@ -1641,14 +1759,7 @@
       const content = rawDesc.includes(roomType) ? rawDesc : `${roomType} — ${rawDesc}`;
 
       const maxId = (currentState.apartments || []).reduce((m, u) => Math.max(m, Number(u.id || 0)), 0);
-      const newUnit = {
-        id: maxId + 1,
-        branch,
-        apartmentNumber,
-        content,
-        price,
-        isAvailable
-      };
+      const newUnit = { id: maxId + 1, branch, apartmentNumber, content, price, isAvailable };
 
       const nextUnits = [...(currentState.apartments || []), newUnit];
       e.target.reset();
@@ -1665,25 +1776,29 @@
           announcementActive: true
         },
         quickLinks: {
-          phone: document.getElementById("adminQuickPhone").value.trim(),
-          whatsapp: document.getElementById("adminQuickWhatsapp").value.trim(),
-          support: document.getElementById("adminQuickSupport").value.trim()
+          support: document.getElementById("adminSupportLink").value.trim()
         },
         hotels: {
           branch1: {
             ...(currentState.hotels?.branch1 || {}),
             name: document.getElementById("adminBranch1Title").value.trim(),
-            contact: document.getElementById("adminBranch1Contact").value.trim()
+            contact: document.getElementById("adminBranch1Contact").value.trim(),
+            phone: document.getElementById("adminBranch1Phone").value.trim(),
+            whatsapp: document.getElementById("adminBranch1Whatsapp").value.trim(),
+            mapUrl: document.getElementById("adminBranch1MapUrl").value.trim()
           },
           branch2: {
             ...(currentState.hotels?.branch2 || {}),
             name: document.getElementById("adminBranch2Title").value.trim(),
-            contact: document.getElementById("adminBranch2Contact").value.trim()
+            contact: document.getElementById("adminBranch2Contact").value.trim(),
+            phone: document.getElementById("adminBranch2Phone").value.trim(),
+            whatsapp: document.getElementById("adminBranch2Whatsapp").value.trim(),
+            mapUrl: document.getElementById("adminBranch2MapUrl").value.trim()
           }
         }
       };
 
-      commitAndAutoExit(nextState, "تم حفظ الروابط السريعة وبيانات الفنادق والخروج تلقائياً.");
+      commitAndAutoExit(nextState, "تم حفظ أرقام التواصل والواتساب والخرائط والخروج تلقائياً.");
     }
 
     function openBookingModal(apt) {
