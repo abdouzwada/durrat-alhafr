@@ -102,6 +102,7 @@
     .btn-ghost { background: rgba(255, 255, 255, 0.05); color: var(--text-main); border: 1px solid var(--border); }
     .btn-outline-gold { background: var(--gold-dim); color: var(--gold-light); border: 1px solid rgba(212, 175, 55, 0.35); }
     .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.38); }
+    .btn-whatsapp { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.38); }
 
     .btn-admin-d {
       width: 38px;
@@ -137,7 +138,27 @@
       gap: 10px;
     }
 
-    .hero { padding: 24px 0 28px; }
+    .quick-contact-bar {
+      margin-top: 12px;
+      background: rgba(22, 31, 51, 0.88);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-contact-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero { padding: 22px 0 28px; }
 
     .hero-grid {
       display: grid;
@@ -546,6 +567,27 @@
         </div>
         <span class="badge badge-gold" id="lastSyncClock">مزامنة فورية مفعّلة</span>
       </div>
+
+      <!-- الروابط السريعة للجوال والواتساب وخدمة العملاء -->
+      <div class="quick-contact-bar" id="quickContactBar">
+        <div style="font-size:0.88rem; font-weight:700; color:#e2e8f0;">
+          روابط التواصل السريع والاستفسار الفوري:
+        </div>
+        <div class="quick-contact-links">
+          <a id="quickPhoneLink" href="tel:0500000001" class="btn btn-outline-gold btn-sm">
+            <span>📞</span>
+            <span id="quickPhoneLabel">الجوال: 0500000001</span>
+          </a>
+          <a id="quickWhatsappLink" href="https://wa.me/966500000001" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+            <span>💬</span>
+            <span id="quickWhatsappLabel">واتساب: 0500000001</span>
+          </a>
+          <a id="quickSupportLink" href="#branchesSection" class="btn btn-gold btn-sm">
+            <span>🎧</span>
+            <span id="quickSupportLabel">خدمة العملاء</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <section class="hero">
@@ -753,10 +795,24 @@
           </form>
         </div>
 
-        <!-- 2. تعديل بيانات الفنادق والبنر -->
+        <!-- 2. التحكم في الروابط السريعة وبيانات الفنادق والبنر -->
         <div class="admin-panel-box">
-          <h4>بيانات الفنادق والبنر الإعلاني</h4>
+          <h4>الروابط السريعة وبيانات الفنادق والبنر الإعلاني</h4>
           <form onsubmit="saveHotelsAndBannerFromAdmin(event)">
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="adminQuickPhone">رقم الجوال السريع</label>
+                <input type="text" id="adminQuickPhone" class="input" required placeholder="0500000001" />
+              </div>
+              <div class="field-group">
+                <label for="adminQuickWhatsapp">رقم الواتساب السريع</label>
+                <input type="text" id="adminQuickWhatsapp" class="input" required placeholder="0500000001" />
+              </div>
+              <div class="field-group">
+                <label for="adminQuickSupport">رابط أو رقم خدمة العملاء</label>
+                <input type="text" id="adminQuickSupport" class="input" required placeholder="#branchesSection أو https://..." />
+              </div>
+            </div>
             <div class="field-group">
               <label for="adminBannerText">نص البنر المتحرك</label>
               <input type="text" id="adminBannerText" class="input" required />
@@ -781,7 +837,7 @@
                 <input type="text" id="adminBranch2Contact" class="input" required />
               </div>
             </div>
-            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ بيانات الفنادق وخروج تلقائي</button>
+            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ الروابط والبيانات وخروج تلقائي</button>
           </form>
         </div>
 
@@ -870,8 +926,8 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v2";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v2";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v3";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v3";
     const ADMIN_SECRET_PASS = "abdou";
 
     const MODEST_IMAGES = {
@@ -935,20 +991,16 @@
       return list;
     }
 
-    function loadLocalFallbackState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_STATE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.apartments)) {
-            return parsed;
-          }
-        }
-      } catch {}
+    function getDefaultState() {
       return {
         settings: {
           bannerText: "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاستفسار الفوري",
           announcementActive: true
+        },
+        quickLinks: {
+          phone: "0500000001",
+          whatsapp: "0500000001",
+          support: "#branchesSection"
         },
         hotels: {
           branch1: {
@@ -964,6 +1016,28 @@
         },
         apartments: buildDefaultUnits()
       };
+    }
+
+    function loadLocalFallbackState() {
+      const base = getDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.apartments)) {
+            return {
+              ...base,
+              ...parsed,
+              quickLinks: { ...base.quickLinks, ...(parsed.quickLinks || {}) },
+              hotels: {
+                branch1: { ...base.hotels.branch1, ...(parsed.hotels?.branch1 || {}) },
+                branch2: { ...base.hotels.branch2, ...(parsed.hotels?.branch2 || {}) }
+              }
+            };
+          }
+        }
+      } catch {}
+      return base;
     }
 
     function saveLocalFallbackState(state) {
@@ -1005,6 +1079,42 @@
     let currentState = loadLocalFallbackState();
     let activeBranchFilter = "all";
     let selectedApartmentForBooking = null;
+
+    function normalizeWhatsAppDigits(raw) {
+      const digits = String(raw || "").replace(/\D+/g, "");
+      if (!digits) return "966500000001";
+      if (digits.startsWith("05") && digits.length === 10) return "966" + digits.slice(1);
+      if (digits.startsWith("5") && digits.length === 9) return "966" + digits;
+      return digits;
+    }
+
+    function renderQuickLinks(state) {
+      const ql = state.quickLinks || getDefaultState().quickLinks;
+      const phoneClean = String(ql.phone || "0500000001").trim();
+      const waClean = String(ql.whatsapp || phoneClean).trim();
+      const supportRaw = String(ql.support || "#branchesSection").trim();
+
+      const phoneLink = document.getElementById("quickPhoneLink");
+      const phoneLabel = document.getElementById("quickPhoneLabel");
+      phoneLink.href = `tel:${phoneClean.replace(/[^\d+]/g, "")}`;
+      phoneLabel.textContent = `الجوال: ${phoneClean}`;
+
+      const waLink = document.getElementById("quickWhatsappLink");
+      const waLabel = document.getElementById("quickWhatsappLabel");
+      const waDigits = normalizeWhatsAppDigits(waClean);
+      const msg = encodeURIComponent("السلام عليكم، أرغب بالاستفسار عن الشقق المخدومة في درة الحفر.");
+      waLink.href = `https://wa.me/${waDigits}?text=${msg}`;
+      waLabel.textContent = `واتساب: ${waClean}`;
+
+      const supportLink = document.getElementById("quickSupportLink");
+      const supportLabel = document.getElementById("quickSupportLabel");
+      if (supportRaw.startsWith("http://") || supportRaw.startsWith("https://") || supportRaw.startsWith("#") || supportRaw.startsWith("tel:")) {
+        supportLink.href = supportRaw;
+      } else {
+        supportLink.href = `tel:${supportRaw.replace(/[^\d+]/g, "")}`;
+      }
+      supportLabel.textContent = supportRaw.startsWith("#") ? "خدمة العملاء" : `خدمة العملاء (${supportRaw})`;
+    }
 
     function updateSyncClock() {
       const el = document.getElementById("lastSyncClock");
@@ -1239,12 +1349,15 @@
 
     function applySiteState(fullState, notifyChange = false, persistLocal = true) {
       if (!fullState) return;
+      const base = getDefaultState();
       currentState = {
-        ...loadLocalFallbackState(),
+        ...base,
         ...fullState,
+        settings: { ...base.settings, ...(fullState.settings || {}) },
+        quickLinks: { ...base.quickLinks, ...(fullState.quickLinks || {}) },
         hotels: {
-          ...loadLocalFallbackState().hotels,
-          ...(fullState.hotels || {})
+          branch1: { ...base.hotels.branch1, ...(fullState.hotels?.branch1 || {}) },
+          branch2: { ...base.hotels.branch2, ...(fullState.hotels?.branch2 || {}) }
         }
       };
       if (persistLocal) saveLocalFallbackState(currentState);
@@ -1261,13 +1374,14 @@
         if (text) marqueeEl.textContent = `✦ ${text} ✦`;
       }
 
+      renderQuickLinks(currentState);
       renderHotelsInfo(currentState);
       const apartments = Array.isArray(currentState.apartments) ? currentState.apartments : [];
       updateStats(apartments);
       renderFilteredUnits();
 
       if (notifyChange) {
-        showToast("تم تحديث البيانات والأسعار وحالة الوحدات لحظياً.");
+        showToast("تم تحديث البيانات والأسعار والروابط السريعة لحظياً.");
       }
     }
 
@@ -1400,6 +1514,10 @@
     }
 
     function openAdminControlModal() {
+      const ql = currentState.quickLinks || getDefaultState().quickLinks;
+      document.getElementById("adminQuickPhone").value = ql.phone || "";
+      document.getElementById("adminQuickWhatsapp").value = ql.whatsapp || "";
+      document.getElementById("adminQuickSupport").value = ql.support || "";
       document.getElementById("adminBannerText").value = currentState.settings?.bannerText || "";
       document.getElementById("adminBranch1Title").value = currentState.hotels?.branch1?.name || "درة الحفر 1";
       document.getElementById("adminBranch1Contact").value = currentState.hotels?.branch1?.contact || "";
@@ -1457,6 +1575,11 @@
           bannerText: document.getElementById("adminBannerText").value.trim(),
           announcementActive: true
         },
+        quickLinks: {
+          phone: document.getElementById("adminQuickPhone").value.trim(),
+          whatsapp: document.getElementById("adminQuickWhatsapp").value.trim(),
+          support: document.getElementById("adminQuickSupport").value.trim()
+        },
         hotels: {
           branch1: {
             ...(currentState.hotels?.branch1 || {}),
@@ -1471,7 +1594,7 @@
         }
       };
 
-      commitAndAutoExit(nextState, "تم حفظ بيانات الفنادق والبنر والخروج تلقائياً.");
+      commitAndAutoExit(nextState, "تم حفظ الروابط السريعة وبيانات الفنادق والخروج تلقائياً.");
     }
 
     function openBookingModal(apt) {
