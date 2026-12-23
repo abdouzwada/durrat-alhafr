@@ -292,8 +292,6 @@
     .badge-available { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.36); }
     .badge-booked { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.36); }
     .badge-gold { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border-gold); }
-    .badge-sql { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
-    .badge-warn { background: rgba(245, 158, 11, 0.15); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
 
     .branches-info-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 18px; }
 
@@ -445,7 +443,7 @@
     .unit-desc { font-size: 0.86rem; color: var(--text-secondary); }
     .unit-footer { padding: 0 18px 18px; }
 
-    /* خيارات طرق الحجز داخل المرحلة النهائية للدفع */
+    /* طرق الدفع في المرحلة النهائية */
     .checkout-methods-box {
       background: rgba(7, 11, 20, 0.65);
       border: 1px solid var(--border-subtle);
@@ -461,26 +459,27 @@
     }
     .checkout-methods-options {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 8px;
     }
     .checkout-method-option {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 9px 11px;
+      padding: 10px 12px;
       display: flex;
-      align-items: center;
-      gap: 8px;
+      flex-direction: column;
+      gap: 2px;
       cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 700;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .checkout-method-option.selected {
       border-color: var(--gold-bright);
       background: rgba(212, 175, 55, 0.14);
       color: var(--gold-bright);
     }
+    .checkout-method-name { font-size: 0.85rem; font-weight: 800; }
+    .checkout-method-note { font-size: 0.74rem; color: var(--text-muted); }
 
     .chat-fab {
       position: fixed;
@@ -787,7 +786,6 @@
           <span>✦</span>
           <span id="furnishedBannerTextDisplay">يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاستفسار الفوري</span>
         </div>
-        <span class="badge badge-gold" id="lastSyncClock">ربط تلقائي دائم نشط</span>
       </div>
 
       <div class="quick-contact-bar" id="quickContactBar">
@@ -817,12 +815,11 @@
           <div class="pill">✦ إقامة فندقية مخدومة بمعايير عصرية</div>
           <h1><span>درة الحفر للشقق المخدومة</span> — أرقام الشقق والأسعار</h1>
           <p>
-            احجز وحدتك مباشرة وتظهر طرق الحجز المتاحة في المرحلة النهائية عند الدفع، مع إمكانية التواصل عبر المحادثة المباشرة أو الجوال أو الواتساب وربط تلقائي دائم بقاعدة البيانات.
+            اختر وحدتك وحدد طريقة الدفع المناسبة لك في المرحلة النهائية عند الدفع (الدفع عند الاستقبال، مدى، Apple Pay، فيزا/ماستركارد، أو تحويل بنكي).
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">شقق درة الحفر 1</button>
             <button type="button" class="btn btn-outline-gold" onclick="selectHotelDynamically('درة الحفر 2')">شقق درة الحفر 2</button>
-            <button type="button" class="btn btn-ghost" onclick="syncAllWithDatabase(true)">مزامنة فورية الآن</button>
           </div>
 
           <div class="hero-stats">
@@ -844,7 +841,7 @@
         <div class="luxury-panel lookup-card">
           <div>
             <h2>استعلام وإلغاء الحجز</h2>
-            <p>أدخل رقم الحجز (مثال: DH-1001) أو رقم الجوال للتحقق من تفاصيل حجزك أو إلغائه فوراً.</p>
+            <p>أدخل رقم الحجز (مثال: DH-1001) أو رقم الجوال للتحقق من تفاصيل حجزك أو إلغائه.</p>
             <div class="field-group">
               <label for="quickLookupInput">رقم الحجز أو رقم الجوال</label>
               <input type="text" id="quickLookupInput" class="input" placeholder="مثال: DH-1001 أو 0500000000" oninput="lookupBookingFromBox(true)" />
@@ -860,10 +857,6 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">بيانات الفنادق والتواصل المباشر</h2>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <span class="badge badge-sql" id="sqlConnectionBadge">🗄️ ربط تلقائي مستمر بقاعدة البيانات...</span>
-            <span class="badge badge-gold" id="liveSyncBadge">⚡ مزامنة تلقائية كل 3 ثوانٍ</span>
-          </div>
         </div>
 
         <div class="branches-info-grid">
@@ -1015,7 +1008,7 @@
     <div class="marquee-tag">درة الحفر</div>
     <div class="marquee-track-wrap">
       <div class="marquee-track" id="footerMarqueeText">
-        درة الحفر للشقق المخدومة — الأسعار ومحتوى الوحدات وتوفر الشقق تتحدث لحظياً لجميع الزوار.
+        درة الحفر للشقق المخدومة — إقامة مريحة، أسعار واضحة، وطرق دفع متعددة عند إتمام الحجز.
       </div>
     </div>
   </div>
@@ -1045,7 +1038,7 @@
   <div class="modal-backdrop" id="adminControlModal">
     <div class="modal modal-admin">
       <div class="modal-header">
-        <h3>لوحة تحكم درة الحفر (الحجوزات • طرق الحجز • الصور والشعارات • SQL)</h3>
+        <h3>لوحة تحكم درة الحفر (الحجوزات • طرق الدفع • الصور والشعارات • SQL)</h3>
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -1055,7 +1048,7 @@
         </div>
 
         <div class="admin-panel-box">
-          <h4>التحكم بطرق الحجز المتاحة (تظهر في المرحلة النهائية عند الدفع)</h4>
+          <h4>التحكم بطرق الدفع المتاحة (تظهر في المرحلة النهائية عند الدفع)</h4>
           <div class="admin-methods-list" id="adminMethodsList"></div>
         </div>
 
@@ -1108,7 +1101,7 @@
               <label for="newAptContent">وصف الشقة</label>
               <input type="text" id="newAptContent" class="input" required placeholder="وصف مختصر للشقة والخدمات" />
             </div>
-            <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ ومزامنة وخروج تلقائي</button>
+            <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ وخروج تلقائي</button>
           </form>
         </div>
 
@@ -1200,7 +1193,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ ومزامنة وخروج تلقائي</button>
+            <button type="submit" class="btn btn-outline-gold btn-sm">حفظ وخروج تلقائي</button>
           </form>
         </div>
 
@@ -1212,7 +1205,7 @@
     </div>
   </div>
 
-  <!-- نافذة حجز وحدة والمرحلة النهائية للدفع وطرق الحجز -->
+  <!-- نافذة حجز وحدة والمرحلة النهائية للدفع وطرق الدفع المعروفة -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
@@ -1243,9 +1236,9 @@
             </div>
           </div>
 
-          <!-- طرق الحجز المتاحة في المرحلة النهائية عند الدفع -->
+          <!-- المرحلة النهائية عند الدفع: طرق الدفع المعروفة -->
           <div class="checkout-methods-box">
-            <div class="checkout-methods-title">المرحلة النهائية عند الدفع — اختر طريقة الحجز والدفع:</div>
+            <div class="checkout-methods-title">المرحلة النهائية عند الدفع — اختر طريقة الدفع:</div>
             <div class="checkout-methods-options" id="checkoutMethodsOptions"></div>
             <input type="hidden" id="selectedCheckoutMethod" />
           </div>
@@ -1256,7 +1249,7 @@
               <strong id="summaryAptNumber">-</strong>
             </div>
             <div class="summary-row">
-              <span>طريقة الحجز المختارة:</span>
+              <span>طريقة الدفع المختارة:</span>
               <strong id="summaryBookingMethod">-</strong>
             </div>
             <div class="summary-row">
@@ -1299,9 +1292,9 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v9";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v9";
-    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v9";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v10";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v10";
+    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v10";
     const ADMIN_SECRET_PASS = "abdou";
     const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -1329,11 +1322,12 @@
 
     function getDefaultBookingMethods() {
       return [
-        { id: "direct_web", label: "دفع وحجز مباشر عبر الموقع", desc: "تأكيد فوري ورقم حجز مباشر.", enabled: true },
-        { id: "whatsapp_instant", label: "تأكيد عبر الواتساب", desc: "إتمام الحجز وتأكيده عبر واتساب الفرع.", enabled: true },
-        { id: "phone_call", label: "تأكيد بالاتصال الهاتفي", desc: "تأكيد الحجز عبر مكتب الاستقبال.", enabled: true },
-        { id: "walk_in", label: "الدفع عند الوصول في الاستقبال", desc: "الدفع المباشر عند تسجيل الدخول.", enabled: true },
-        { id: "monthly_yearly", label: "عقد أسبوعي / شهري / سنوي", desc: "فواتير مرنة للإقامة الطويلة.", enabled: true }
+        { id: "pay_at_reception", label: "الدفع عند الاستقبال", note: "نقداً أو شبكة عند تسجيل الدخول", enabled: true },
+        { id: "mada", label: "بطاقة مدى", note: "الدفع ببطاقة مدى المعتمدة", enabled: true },
+        { id: "apple_pay", label: "Apple Pay", note: "دفع سريع عبر Apple Pay", enabled: true },
+        { id: "visa_mastercard", label: "فيزا / ماستركارد", note: "بطاقات الائتمان والخصم الدولية", enabled: true },
+        { id: "bank_transfer", label: "تحويل بنكي", note: "تحويل مباشر إلى حساب المنشأة", enabled: true },
+        { id: "long_term_contract", label: "عقد أسبوعي / شهري / سنوي", note: "فوترة مرنة للإقامة الطويلة", enabled: true }
       ];
     }
 
@@ -1502,13 +1496,9 @@
       ? io({
           transports: ["websocket", "polling"],
           reconnection: true,
-          reconnectionDelay: 250,
-          reconnectionDelayMax: 1200
+          reconnectionDelay: 500,
+          reconnectionDelayMax: 2000
         })
-      : null;
-
-    const syncChannel = typeof BroadcastChannel === "function"
-      ? new BroadcastChannel("durra_alhafar_sync_channel")
       : null;
 
     let currentState = loadLocalFallbackState();
@@ -1628,28 +1618,6 @@
       document.getElementById("map2AddressDisplay").textContent = h2.contact || "حفر الباطن — الفرع الثاني";
       document.getElementById("branch2MapIframe").src = map2.embedUrl;
       document.getElementById("branch2MapExternalLink").href = map2.externalUrl;
-    }
-
-    function updateSyncClock() {
-      const el = document.getElementById("lastSyncClock");
-      if (!el) return;
-      const now = new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      el.textContent = `آخر مزامنة: ${now}`;
-    }
-
-    function setSqlBadge(statusMode, labelText) {
-      const badge = document.getElementById("sqlConnectionBadge");
-      if (!badge) return;
-      if (statusMode === "synced") {
-        badge.textContent = labelText || "🗄️ متزامن تلقائياً مع قاعدة البيانات";
-        badge.className = "badge badge-sql";
-      } else if (statusMode === "warn") {
-        badge.textContent = labelText || "⚠️ إعادة ربط قاعدة البيانات...";
-        badge.className = "badge badge-warn";
-      } else {
-        badge.textContent = labelText || "⚡ ربط تلقائي دائم نشط";
-        badge.className = "badge badge-gold";
-      }
     }
 
     function showToast(message) {
@@ -1855,24 +1823,10 @@
       });
     }
 
-    function getStateSignature(stateObj) {
-      const s = normalizeIncomingState(stateObj);
-      return JSON.stringify({
-        settings: s.settings,
-        quickLinks: s.quickLinks,
-        bookingMethods: s.bookingMethods,
-        hotels: s.hotels,
-        apartments: s.apartments
-      });
-    }
-
-    function applySiteState(rawState, notifyChange = false, persistLocal = true) {
-      const prevSig = getStateSignature(currentState);
+    function applySiteState(rawState, persistLocal = true) {
       const normalized = normalizeIncomingState(rawState);
-      const nextSig = getStateSignature(normalized);
       currentState = normalized;
       if (persistLocal) saveLocalFallbackState(currentState);
-      updateSyncClock();
 
       const bannerEl = document.getElementById("furnishedBanner");
       const bannerTextEl = document.getElementById("furnishedBannerTextDisplay");
@@ -1893,10 +1847,6 @@
       if (document.getElementById("bookingModal")?.classList.contains("active")) {
         renderCheckoutMethodsInModal();
       }
-
-      if (notifyChange && prevSig !== nextSig) {
-        showToast("تمت مزامنة التحديثات تلقائياً.");
-      }
     }
 
     async function pushStateToSql(stampedState) {
@@ -1913,83 +1863,44 @@
             body: JSON.stringify(stampedState)
           });
         }
-        if (res.ok) {
-          setSqlBadge("synced", "🗄️ متزامن تلقائياً مع قاعدة البيانات");
-          return true;
-        }
-        setSqlBadge("warn", "⚠️ بانتظار تأكيد قاعدة البيانات");
-        return false;
+        return res.ok;
       } catch {
-        setSqlBadge("warn", "⚠️ ربط تلقائي مستمر نشط");
         return false;
       }
     }
 
-    async function broadcastAndPersistState(nextState) {
+    async function persistState(nextState) {
       const stamped = normalizeIncomingState({
         ...nextState,
         updatedAt: Date.now(),
         sourceClientId: clientSyncInstanceId
       });
-      applySiteState(stamped, false, true);
-
-      if (syncChannel) {
-        try {
-          syncChannel.postMessage({ type: "STATE_SYNC", state: stamped, bookings: currentBookings, chat: currentChatMessages });
-        } catch {}
-      }
-
+      applySiteState(stamped, true);
       if (socket && socket.connected) {
         socket.emit("site:update", stamped);
-        socket.emit("state:update", stamped);
       }
-
       await pushStateToSql(stamped);
     }
 
-    async function syncAllWithDatabase(showFeedback = false) {
+    async function loadInitialFromServer() {
       try {
         const res = await fetch(`/api/site-state?t=${Date.now()}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json().catch(() => null);
-          const serverState = data && data.state ? data.state : data;
-          if (serverState && (Array.isArray(serverState.apartments) || serverState.hotels || serverState.settings)) {
-            const serverTime = Number(serverState.updatedAt || 0);
-            const localTime = Number(currentState.updatedAt || 0);
-            const sameOrigin = serverState.sourceClientId && serverState.sourceClientId === clientSyncInstanceId;
-
-            if (!sameOrigin && serverTime >= localTime) {
-              const merged = normalizeIncomingState({
-                ...currentState,
-                ...serverState,
-                apartments: Array.isArray(serverState.apartments) && serverState.apartments.length
-                  ? serverState.apartments
-                  : currentState.apartments
-              });
-              applySiteState(merged, showFeedback, true);
-            } else {
-              updateSyncClock();
-              if (showFeedback) showToast("البيانات محدثة بالكامل.");
-            }
-          }
-          if (data && Array.isArray(data.bookings)) {
-            currentBookings = data.bookings;
-            saveLocalBookings(currentBookings);
-          }
-          if (data && Array.isArray(data.messages)) {
-            currentChatMessages = data.messages;
-            saveLocalChatMessages(currentChatMessages);
-            renderChatMessages();
-          }
-          setSqlBadge("synced", "🗄️ متزامن تلقائياً مع قاعدة البيانات");
-          return;
+        if (!res.ok) return;
+        const data = await res.json().catch(() => null);
+        const serverState = data && data.state ? data.state : data;
+        if (serverState && (Array.isArray(serverState.apartments) || serverState.hotels || serverState.settings)) {
+          applySiteState(normalizeIncomingState({ ...currentState, ...serverState }), true);
         }
-        setSqlBadge("warn", "⚠️ مزامنة محلية وفورية نشطة");
-        if (showFeedback) showToast("تم تحديث العرض الفوري.");
-      } catch {
-        setSqlBadge("warn", "⚠️ ربط تلقائي مستمر نشط");
-        if (showFeedback) showToast("تم تحديث العرض الفوري.");
-      }
+        if (data && Array.isArray(data.bookings)) {
+          currentBookings = data.bookings;
+          saveLocalBookings(currentBookings);
+        }
+        if (data && Array.isArray(data.messages)) {
+          currentChatMessages = data.messages;
+          saveLocalChatMessages(currentChatMessages);
+          renderChatMessages();
+        }
+      } catch {}
     }
 
     function toggleChatDrawer(forceOpen) {
@@ -2051,11 +1962,6 @@
       renderChatMessages();
       input.value = "";
 
-      if (syncChannel) {
-        try {
-          syncChannel.postMessage({ type: "CHAT_MSG", message: msgObj });
-        } catch {}
-      }
       if (socket && socket.connected) {
         socket.emit("chat:message", msgObj);
       }
@@ -2103,7 +2009,7 @@
         row.innerHTML = `
           <div>
             <strong>${b.booking_code}</strong> • شقة <strong>${b.apartment_number}</strong> (${b.branch})<br/>
-            <span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الطريقة: ${b.booking_method || "-"} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span>
+            <span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الدفع: ${b.booking_method || "-"} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span>
           </div>
         `;
 
@@ -2166,7 +2072,7 @@
           const nextMethods = methods.map((itemObj) =>
             itemObj.id === m.id ? { ...itemObj, enabled: !(itemObj.enabled !== false) } : itemObj
           );
-          await commitAndAutoExit({ ...currentState, bookingMethods: nextMethods }, `تم تحديث طريقة الحجز (${m.label}).`);
+          await commitAndAutoExit({ ...currentState, bookingMethods: nextMethods }, `تم تحديث طريقة الدفع (${m.label}).`);
         };
 
         item.appendChild(toggleBtn);
@@ -2299,9 +2205,9 @@
     }
 
     async function commitAndAutoExit(nextState, message) {
-      await broadcastAndPersistState(nextState);
+      await persistState(nextState);
       closeAdminControlModal();
-      showToast(message || "تم الحفظ والمزامنة والخروج تلقائياً.");
+      showToast(message || "تم الحفظ والخروج تلقائياً.");
     }
 
     async function addApartmentFromAdmin(e) {
@@ -2323,7 +2229,7 @@
 
       const nextUnits = [...(currentState.apartments || []), newUnit];
       e.target.reset();
-      await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تمت إضافة شقة رقم ${apartmentNumber} ومزامنتها والخروج تلقائياً.`);
+      await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تمت إضافة شقة رقم ${apartmentNumber} والخروج تلقائياً.`);
     }
 
     async function saveHotelsAndBannerFromAdmin(e) {
@@ -2367,7 +2273,7 @@
         }
       };
 
-      await commitAndAutoExit(nextState, "تم حفظ ومزامنة الشعارات وأرقام التواصل والخرائط والخروج تلقائياً.");
+      await commitAndAutoExit(nextState, "تم حفظ الشعارات وأرقام التواصل والخرائط والخروج تلقائياً.");
     }
 
     function selectCheckoutMethod(label) {
@@ -2391,7 +2297,10 @@
         const option = document.createElement("div");
         option.className = `checkout-method-option ${m.label === chosen ? "selected" : ""}`;
         option.dataset.method = m.label;
-        option.innerHTML = `<span>●</span><span>${m.label}</span>`;
+        option.innerHTML = `
+          <span class="checkout-method-name">${m.label}</span>
+          <span class="checkout-method-note">${m.note || ""}</span>
+        `;
         option.onclick = () => selectCheckoutMethod(m.label);
         container.appendChild(option);
       });
@@ -2427,7 +2336,7 @@
       if (!selectedApartmentForBooking) return;
 
       const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1));
-      const bookingMethod = document.getElementById("selectedCheckoutMethod").value || "دفع وحجز مباشر عبر الموقع";
+      const bookingMethod = document.getElementById("selectedCheckoutMethod").value || "الدفع عند الاستقبال";
       const payload = {
         apartmentId: selectedApartmentForBooking.id,
         guestName: document.getElementById("guestName").value.trim(),
@@ -2445,11 +2354,10 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          if (data.state) await broadcastAndPersistState(data.state);
-          else await syncAllWithDatabase(false);
+          if (data.state) await persistState(data.state);
           closeBookingModal();
           document.getElementById("bookingForm").reset();
-          showToast(`تم تأكيد حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${data.booking?.booking_code || ""}).`);
+          showToast(`تم تأكيد حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${data.booking?.booking_code || ""}) بطريقة: ${bookingMethod}.`);
           return;
         }
         if (res.status >= 400 && res.status < 500 && data.error) {
@@ -2479,10 +2387,10 @@
       });
       currentBookings = bookings;
       saveLocalBookings(bookings);
-      await broadcastAndPersistState(nextState);
+      await persistState(nextState);
       closeBookingModal();
       document.getElementById("bookingForm").reset();
-      showToast(`تم حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} — رقم الحجز: ${bookingCode}`);
+      showToast(`تم حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${bookingMethod}) — رقم الحجز: ${bookingCode}`);
     }
 
     function openCancelModal() {
@@ -2510,9 +2418,8 @@
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok) {
-          if (data.state) await broadcastAndPersistState(data.state);
-          else await syncAllWithDatabase(false);
-          box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز وتحديث توفر الشقة فوراً.</span>`;
+          if (data.state) await persistState(data.state);
+          box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز وتحديث توفر الشقة.</span>`;
           showToast("تم إلغاء الحجز وإعادة إتاحة الشقة.");
           return;
         }
@@ -2543,8 +2450,8 @@
           ? { ...u, isAvailable: true }
           : u
       );
-      await broadcastAndPersistState({ ...currentState, apartments: updatedUnits });
-      box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز ${target.booking_code} وإتاحة الشقة رقم ${target.apartment_number} فوراً.</span>`;
+      await persistState({ ...currentState, apartments: updatedUnits });
+      box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء الحجز ${target.booking_code} وإتاحة الشقة رقم ${target.apartment_number}.</span>`;
       showToast("تم إلغاء الحجز وإعادة إتاحة الشقة.");
     }
 
@@ -2567,7 +2474,7 @@
                 <div class="summary-row"><span>رقم الحجز:</span><strong>${found.booking_code}</strong></div>
                 <div class="summary-row"><span>الشقة:</span><strong>${found.apartment_number} (${found.branch})</strong></div>
                 <div class="summary-row"><span>العميل:</span><strong>${found.guest_name}</strong></div>
-                <div class="summary-row"><span>الطريقة:</span><strong>${found.booking_method || "-"}</strong></div>
+                <div class="summary-row"><span>طريقة الدفع:</span><strong>${found.booking_method || "-"}</strong></div>
                 <div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(found.total_price)}</strong></div>
                 <div class="summary-row"><span>الحالة:</span><strong>${found.status}</strong></div>
               </div>
@@ -2588,7 +2495,7 @@
             <div class="summary-row"><span>رقم الحجز:</span><strong>${localFound.booking_code}</strong></div>
             <div class="summary-row"><span>الشقة:</span><strong>${localFound.apartment_number} (${localFound.branch})</strong></div>
             <div class="summary-row"><span>العميل:</span><strong>${localFound.guest_name}</strong></div>
-            <div class="summary-row"><span>الطريقة:</span><strong>${localFound.booking_method || "-"}</strong></div>
+            <div class="summary-row"><span>طريقة الدفع:</span><strong>${localFound.booking_method || "-"}</strong></div>
             <div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(localFound.total_price)}</strong></div>
             <div class="summary-row"><span>الحالة:</span><strong>${localFound.status}</strong></div>
           </div>
@@ -2601,8 +2508,7 @@
     function handleRemoteStateEvent(payload) {
       const normalized = normalizeIncomingState(payload);
       if (normalized.sourceClientId === clientSyncInstanceId) return;
-      applySiteState(normalized, true, true);
-      setSqlBadge("synced", "🗄️ متزامن تلقائياً مع قاعدة البيانات");
+      applySiteState(normalized, true);
     }
 
     function handleRemoteChatEvent(msg) {
@@ -2614,61 +2520,15 @@
       renderChatMessages();
     }
 
-    applySiteState(currentState, false, false);
+    applySiteState(currentState, false);
     renderChatMessages();
-    syncAllWithDatabase(false);
-    setInterval(() => {
-      syncAllWithDatabase(false);
-    }, 3000);
+    loadInitialFromServer();
 
     if (socket) {
-      socket.on("connect", () => {
-        setSqlBadge("synced", "🗄️ متزامن تلقائياً مع قاعدة البيانات");
-        socket.emit("site:requestSync");
-        socket.emit("state:request");
-      });
-      socket.on("disconnect", () => {
-        setSqlBadge("warn", "⚠️ إعادة ربط المزامنة...");
-      });
       socket.on("site:updated", handleRemoteStateEvent);
       socket.on("site:state", handleRemoteStateEvent);
-      socket.on("state:updated", handleRemoteStateEvent);
       socket.on("chat:message", handleRemoteChatEvent);
     }
-
-    if (syncChannel) {
-      syncChannel.onmessage = (ev) => {
-        if (ev?.data?.type === "STATE_SYNC" && ev.data.state) {
-          handleRemoteStateEvent(ev.data.state);
-        } else if (ev?.data?.type === "CHAT_MSG" && ev.data.message) {
-          handleRemoteChatEvent(ev.data.message);
-        }
-      };
-    }
-
-    window.addEventListener("storage", (ev) => {
-      if (ev.key === STORAGE_STATE_KEY && ev.newValue) {
-        try {
-          handleRemoteStateEvent(JSON.parse(ev.newValue));
-        } catch {}
-      } else if (ev.key === STORAGE_CHAT_KEY && ev.newValue) {
-        try {
-          const list = JSON.parse(ev.newValue);
-          if (Array.isArray(list)) {
-            currentChatMessages = list;
-            renderChatMessages();
-          }
-        } catch {}
-      }
-    });
-
-    document.addEventListener("visibilitychange", () => {
-      if (!document.hidden) syncAllWithDatabase(false);
-    });
-
-    window.addEventListener("focus", () => {
-      syncAllWithDatabase(false);
-    });
   </script>
 </body>
 </html>
