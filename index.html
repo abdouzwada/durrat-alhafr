@@ -246,7 +246,7 @@
       border-radius: var(--radius-md);
       padding: 14px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -447,7 +447,6 @@
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="selectHotelDynamically('all')">كلا المجمعين</button>
-        <a href="/admin.html" class="btn btn-ghost btn-sm">لوحة التحكم</a>
         <button type="button" class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
     </div>
@@ -471,7 +470,7 @@
           <div class="pill">✦ درة الحفر للشقق المخدومة</div>
           <h1><span>درة الحفر للشقق المخدومة</span> — فرع 1 وفرع 2</h1>
           <p>
-            تصفح الوحدات المتاحة في درة الحفر 1 ودرة الحفر 2، واحجز مباشرة مع احتساب إجمالي الليالي تلقائياً وتحديث حالة التوفر والأسعار والبنر فوراً لجميع الزوار.
+            تصفح الوحدات المتاحة في درة الحفر 1 (36 وحدة متنوعة) ودرة الحفر 2 (18 وحدة متنوعة)، واحجز مباشرة مع احتساب إجمالي الليالي تلقائياً وتحديث حالة التوفر والأسعار والبنر فوراً لجميع الزوار.
           </p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <button type="button" class="btn btn-gold" onclick="selectHotelDynamically('درة الحفر 1')">عرض درة الحفر 1</button>
@@ -521,12 +520,12 @@
         </div>
         <div class="services-grid">
           <div class="service-card">
-            <h4>درة الحفر 1 — الاستقبال والحجز</h4>
-            <p>استفسارات الحجز اليومي والأسبوعي والشهري للوحدات المتاحة.</p>
+            <h4>درة الحفر 1 — 36 وحدة متنوعة</h4>
+            <p>غرفة مفردة، غرفة وصالة، وشقة غرفتين بتأجير يومي وأسبوعي وشهري وسنوي.</p>
           </div>
           <div class="service-card">
-            <h4>درة الحفر 2 — الاستقبال والحجز</h4>
-            <p>متابعة الوحدات والخدمات الفندقية وتأكيد الحجوزات الفورية.</p>
+            <h4>درة الحفر 2 — 18 وحدة متنوعة</h4>
+            <p>وحدات مخدومة متنوعة بين غرفة مفردة، غرفة وصالة، وغرفتين بخدمة فورية.</p>
           </div>
           <div class="service-card">
             <h4>العقود الشهرية والسنوية</h4>
@@ -553,6 +552,12 @@
 
         <div class="filter-bar">
           <input type="text" id="searchAptInput" class="input" placeholder="ابحث برقم الشقة أو الوصف..." oninput="renderFilteredUnits()" />
+          <select id="roomTypeFilter" class="select" onchange="renderFilteredUnits()">
+            <option value="all">كل أنواع الغرف</option>
+            <option value="single">غرفة مفردة</option>
+            <option value="one-room-hall">غرفة وصالة</option>
+            <option value="two-rooms">غرفتين</option>
+          </select>
           <select id="availabilityFilter" class="select" onchange="renderFilteredUnits()">
             <option value="all">كل الحالات</option>
             <option value="available">متاحة فقط</option>
@@ -679,7 +684,7 @@
     function setSqlBadge(connected, labelText) {
       const badge = document.getElementById("sqlConnectionBadge");
       if (!badge) return;
-      badge.textContent = labelText || (connected ? "🗄️ متصل بقاعدة SQL" : "⚠️ تعذر الاتصال بقاعدة SQL");
+      badge.textContent = labelText || (connected ? "🗄️ متصل بقاعدة SQL" : "⚠️ تعذر قراءة قاعدة SQL");
       badge.className = connected ? "badge badge-sql" : "badge badge-booked";
     }
 
@@ -717,6 +722,15 @@
       renderFilteredUnits();
     }
 
+    function matchesRoomType(contentText, filterType) {
+      if (filterType === "all") return true;
+      const text = String(contentText || "");
+      if (filterType === "two-rooms") return text.includes("غرفتين");
+      if (filterType === "one-room-hall") return text.includes("غرفة وصالة");
+      if (filterType === "single") return text.includes("غرفة مفردة");
+      return true;
+    }
+
     function updateStats(apartments) {
       const total = apartments.length;
       const available = apartments.filter((a) => a.isAvailable).length;
@@ -730,6 +744,7 @@
     function renderFilteredUnits() {
       const grid = document.getElementById("durraUnitsGrid");
       const query = (document.getElementById("searchAptInput")?.value || "").trim().toLowerCase();
+      const roomType = document.getElementById("roomTypeFilter")?.value || "all";
       const availFilter = document.getElementById("availabilityFilter")?.value || "all";
       const sortFilter = document.getElementById("priceSortFilter")?.value || "default";
 
@@ -737,6 +752,10 @@
 
       if (activeBranchFilter !== "all") {
         list = list.filter((a) => (a.branch || "درة الحفر 1") === activeBranchFilter);
+      }
+
+      if (roomType !== "all") {
+        list = list.filter((a) => matchesRoomType(a.content, roomType));
       }
 
       if (availFilter === "available") {
@@ -865,16 +884,18 @@
     }
 
     async function syncStateFromSql() {
+      setSqlBadge(true, "⏳ جاري قراءة قاعدة SQL...");
       try {
         const res = await fetch("/api/site-state", { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          setSqlBadge(false, "⚠️ تعذر قراءة قاعدة SQL");
+          const reason = data.details ? `${data.error} (${data.details})` : (data.error || "تعذر قراءة قاعدة SQL");
+          setSqlBadge(false, `⚠️ ${reason}`);
           return;
         }
-        const data = await res.json();
         applySiteState(data, false);
-      } catch {
-        setSqlBadge(false, "⚠️ تعذر الاتصال بالخادم وقاعدة SQL");
+      } catch (err) {
+        setSqlBadge(false, `⚠️ تعذر الاتصال بالخادم: ${err.message || "تحقق من تشغيل الخادم"}`);
       }
     }
 
