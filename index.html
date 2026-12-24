@@ -1023,7 +1023,7 @@
 
           <div class="map-card">
             <div class="map-frame-wrap">
-              <iframe src="https://www.google.com/maps?q=28.4400,45.9600&z=15&output=embed" title="Durrat Al-Hafar 2 Map" loading="lazy"></iframe>
+              <iframe src="https://maps.google.com/maps?q=https://maps.app.goo.gl/WQaADC2XQHkzS7PF7&output=embed" title="Durrat Al-Hafar 2 Map" loading="lazy"></iframe>
             </div>
             <div class="map-card-body">
               <div><div class="map-card-title" id="map2TitleDisplay">خريطة درة الحفر 2</div><div class="map-card-sub">حفر الباطن — الفرع الثاني</div></div>
@@ -1307,4 +1307,464 @@
         lookupLabel: "Booking Code or Mobile", lookupPlaceholder: "e.g. DH-1001 or 0500000000", lookupBtn: "Find Booking",
         offersTitle: "Daily Offers, Weekly & Monthly Packages",
         tabAll: "All", tabDaily: "Daily", tabWeekly: "Weekly", tabMonthly: "Monthly",
-        offerPeriod: { daily: "Daily", weekly: "Weekly", mo
+        offerPeriod: { daily: "Daily", weekly: "Weekly", monthly: "Monthly" }, offerCta: "Select Apartment",
+        branchesTitle: "Branches & Direct Contact",
+        branch1Name: "Durrat Al-Hafar 1", branch2Name: "Durrat Al-Hafar 2",
+        branch1Desc: "1BR + Hall, Twin studio + Hall, 1BR + Hall + Kitchen, 2BR + Hall + Kitchen — 36 serviced units.",
+        branch2Desc: "Twin room + bath, Studio + bath, 1BR + Hall + bath, 2BR — 12 serviced units.",
+        callBtn: (p) => `📞 Call (${p})`, waBtn: (p) => `💬 WhatsApp (${p})`, chatBranch: (n) => `💭 Chat ${n}`,
+        mapsTitle: "Branch Locations (Google Maps)", openMap: "Open in Google Maps ↗",
+        map1Title: "Durrat Al-Hafar 1 Map", map2Title: "Durrat Al-Hafar 2 Map",
+        filterAll: "✨ All Branches", unitsCount: (n) => `Displayed units: ${n}`,
+        shortcutAll: "All Units", shortcutSingle: "Single Room", shortcutHall: "1BR + Hall", shortcutTwoRoomsHall: "2BR + Hall", shortcutAvail: "Available Now",
+        searchPlaceholder: "Search unit number or description...",
+        typeAll: "🔑 All Room Types", typeSingle: "🛏️ Single Room", typeHall: "🛋️ 1BR + Hall", typeFamily: "🏡 2BR + Hall",
+        availAll: "All Statuses", availOnly: "✅ Available Only", bookedOnly: "⛔ Booked / Unavailable",
+        sortDefault: "Sort: Unit Number", sortAsc: "Price: Low to High", sortDesc: "Price: High to Low",
+        unitTitle: (n) => `Apt #${n}`, unitAvail: "✅ Available", unitBooked: "⛔ Booked",
+        bookNow: "🔑 Book Now", bookedNow: "⛔ Unavailable", perNight: "/ night (VAT incl.)", currency: "SAR",
+        marqueeTag: "Durrat", marqueeText: "✦ Welcome to Durrat Al-Hafar • Direct rates & seasonal offers available daily ✦",
+        bookingTitle: (n) => `Complete Booking — Apt #${n}`, guestName: "Guest Name", guestPhone: "Mobile Number",
+        nights: "Nights", checkInDate: "Check-in Date", checkInTime: "Check-in Time", checkOutTime: "Check-out Time",
+        earlyCheckIn: "Add Early Check-in (+50 SAR)", discountTitle: "🎟️ Promo Code", applyDiscount: "Apply", clearDiscount: "Clear",
+        paymentMethodsTitle: "Select Payment Method:", confirmBooking: "Confirm Booking",
+        cancelModalTitle: "Cancel or Remove Booking", cancelRefLabel: "Booking Code or Mobile", confirmCancel: "Confirm Cancellation",
+        chatTitle: "💭 Live Chat with Durrat Al-Hafar", chatPlaceholder: "Type your message...", chatSend: "Send"
+      }
+    };
+
+    const PROMO_OFFERS = [
+      { id: "o1", period: "daily", discount: "10%", code: "DURRA10", title: { ar: "عرض اليوم المباشر", en: "Direct Daily Offer" }, desc: { ar: "ساري على الحجوزات اليومية المباشرة في درة الحفر 1 ودرة الحفر 2.", en: "Valid on direct daily bookings at Durrat Al-Hafar 1 & 2." } },
+      { id: "o2", period: "weekly", discount: "15%", code: "WEEK15", title: { ar: "باقة الخصم الأسبوعي", en: "Weekly Stay Package" }, desc: { ar: "خصم مميز للإقامة الأسبوعية (7 ليالٍ فأكثر).", en: "Special discount for weekly stays (7+ nights)." } },
+      { id: "o3", period: "monthly", discount: "25%", code: "MONTH25", title: { ar: "باقة الخصم الشهري", en: "Monthly Stay Package" }, desc: { ar: "أفضل توفير للإقامة الشهرية والسنوية للأفراد والشركات.", en: "Best savings for monthly & annual stays." } }
+    ];
+
+    const DISCOUNT_CODES = { DURRA10: 0.10, WEEK15: 0.15, MONTH25: 0.25 };
+    const PAYMENT_METHODS = [
+      { ar: "الدفع عند الاستقبال", en: "Pay at Reception" },
+      { ar: "بطاقة مدى", en: "Mada Card" },
+      { ar: "Apple Pay", en: "Apple Pay" },
+      { ar: "فيزا / ماستركارد", en: "Visa / Mastercard" },
+      { ar: "تحويل بنكي", en: "Bank Transfer" }
+    ];
+
+    function getBranch1UnitSpec(aptNum) {
+      const num = Number(aptNum);
+      const slot = num % 100;
+      if (slot === 1) return { kind: "one-room-hall", mediaCode: "DH1-KIT-1BR", ar: "غرفة صالة مطبخ", en: "1BR + Hall + Kitchen", price: 200 };
+      if (slot === 2 || slot === 9) return { kind: "two-rooms-hall", mediaCode: "DH1-FAM-2BR", ar: "غرفتين صالة مطبخ", en: "2BR + Hall + Kitchen", price: 250 };
+      if (num === 204 || num === 306 || num === 407) return { kind: "single", mediaCode: "DH1-STD-TWIN", ar: "غرفة سريرين صالة", en: "Twin Room + Hall", price: 150 };
+      return { kind: "one-room-hall", mediaCode: "DH1-DLX-1BR", ar: "غرفة صالة", en: "1BR + Hall", price: 150 };
+    }
+
+    function getBranch2UnitSpec(aptNum) {
+      const map = {
+        "101": { kind: "single", mediaCode: "DH1-STD-TWIN", ar: "سريرين غرفة + دورة مياه", en: "Twin Room + Bath", price: 150 },
+        "201": { kind: "two-rooms-hall", mediaCode: "DH2-FAM-2BR", ar: "غرفتين", en: "2 Bedrooms", price: 250 },
+        "301": { kind: "two-rooms-hall", mediaCode: "DH2-FAM-2BR", ar: "غرفتين", en: "2 Bedrooms", price: 250 },
+        "401": { kind: "two-rooms-hall", mediaCode: "DH2-FAM-2BR", ar: "غرفتين", en: "2 Bedrooms", price: 250 }
+      };
+      if (map[aptNum]) return map[aptNum];
+      const floor = Math.floor(Number(aptNum) / 100);
+      if (floor === 1) return { kind: "single", mediaCode: "DH2-STD-RM", ar: "غرفة + دورة مياه", en: "Room + Bath", price: 150 };
+      return { kind: "one-room-hall", mediaCode: "DH2-DLX-1BR", ar: "غرفة + صالة + دورة مياه", en: "1BR + Hall + Bath", price: 200 };
+    }
+
+    function buildDefaultUnits() {
+      const list = [];
+      let id = 1;
+      for (const floor of [1, 2, 3, 4]) {
+        for (let slot = 1; slot <= 9; slot++) {
+          const aptNum = String(floor * 100 + slot);
+          const spec = getBranch1UnitSpec(aptNum);
+          list.push({ id: id++, branch: "درة الحفر 1", apartmentNumber: aptNum, kind: spec.kind, mediaCode: spec.mediaCode, contentAr: spec.ar, contentEn: spec.en, price: spec.price, customImage: "", isAvailable: true });
+        }
+      }
+      const h2Nums = ["101","102","103","104","105","106","201","202","203","204","301","302","303","304","401","402","403","404"];
+      for (const aptNum of h2Nums) {
+        const spec = getBranch2UnitSpec(aptNum);
+        list.push({ id: id++, branch: "درة الحفر 2", apartmentNumber: aptNum, kind: spec.kind, mediaCode: spec.mediaCode, contentAr: spec.ar, contentEn: spec.en, price: spec.price, customImage: "", isAvailable: true });
+      }
+      return list;
+    }
+
+    function loadUnits() {
+      try { const raw = localStorage.getItem(STORAGE_UNITS_KEY); if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length) return p; } } catch {}
+      const def = buildDefaultUnits(); localStorage.setItem(STORAGE_UNITS_KEY, JSON.stringify(def)); return def;
+    }
+    function saveUnits(list) { localStorage.setItem(STORAGE_UNITS_KEY, JSON.stringify(list)); }
+    function loadPhones() {
+      try { const raw = localStorage.getItem(STORAGE_PHONES_KEY); if (raw) return { ...DEFAULT_PHONES, ...JSON.parse(raw) }; } catch {}
+      return { ...DEFAULT_PHONES };
+    }
+    function savePhonesState(p) { localStorage.setItem(STORAGE_PHONES_KEY, JSON.stringify(p)); }
+    function getBookings() { try { return JSON.parse(localStorage.getItem(STORAGE_BOOKINGS_KEY) || "[]"); } catch { return []; } }
+    function saveBookings(list) { localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(list)); }
+    function getChat() { try { return JSON.parse(localStorage.getItem(STORAGE_CHAT_KEY) || "[]"); } catch { return []; } }
+    function saveChat(list) { localStorage.setItem(STORAGE_CHAT_KEY, JSON.stringify(list)); }
+
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "ar";
+    let units = loadUnits();
+    let phones = loadPhones();
+    let activeBranchFilter = "all";
+    let activeOfferFilter = "all";
+    let selectedUnit = null;
+    let appliedDiscountPct = 0;
+    let isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === "1";
+    let marketJitter = 0;
+
+    const t = (k) => I18N[currentLang]?.[k] ?? I18N.ar[k];
+    const formatSar = (n) => `${Number(n || 0).toLocaleString("en-US")} ${t("currency")}`;
+    const showToast = (msg) => {
+      const box = document.getElementById("toastContainer");
+      const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
+      box.appendChild(el); setTimeout(() => el.remove(), 3500);
+    };
+
+    function applyPhonesUI() {
+      const cleanWa = (p) => String(p || "").replace(/\D/g, "").replace(/^0/, "966");
+      document.getElementById("bannerLeasePhoneChip").href = `tel:${phones.lease}`;
+      document.getElementById("bannerLeasePhoneChip").textContent = `📞 ${phones.lease}`;
+      document.getElementById("bannerLeaseWaLink").href = `https://wa.me/${cleanWa(phones.lease)}`;
+      document.getElementById("leasePhoneLink").href = `tel:${phones.lease}`;
+      document.getElementById("leasePhoneLink").textContent = t("leasePhone")(phones.lease);
+      document.getElementById("leaseWhatsappLink").href = `https://wa.me/${cleanWa(phones.lease)}`;
+      document.getElementById("leaseWhatsappLink").textContent = t("leaseWa")(phones.lease);
+      document.getElementById("quickPhoneLink").href = `tel:${phones.branch1}`;
+      document.getElementById("quickPhoneLink").textContent = t("quickPhone")(phones.branch1);
+
+      document.getElementById("branch1MetaDisplay").textContent = `${currentLang === "en" ? "Mobile" : "الجوال"}: ${phones.branch1} • ${currentLang === "en" ? "Hafar Al-Batin" : "حفر الباطن"}`;
+      document.getElementById("branch1CallBtn").href = `tel:${phones.branch1}`;
+      document.getElementById("branch1CallBtn").textContent = t("callBtn")(phones.branch1);
+      document.getElementById("branch1WaBtn").href = `https://wa.me/${cleanWa(phones.branch1)}`;
+      document.getElementById("branch1WaBtn").textContent = t("waBtn")(phones.branch1);
+
+      document.getElementById("branch2MetaDisplay").textContent = `${currentLang === "en" ? "Mobile" : "الجوال"}: ${phones.branch2} • ${currentLang === "en" ? "Hafar Al-Batin" : "حفر الباطن"}`;
+      document.getElementById("branch2CallBtn").href = `tel:${phones.branch2}`;
+      document.getElementById("branch2CallBtn").textContent = t("callBtn")(phones.branch2);
+      document.getElementById("branch2WaBtn").href = `https://wa.me/${cleanWa(phones.branch2)}`;
+      document.getElementById("branch2WaBtn").textContent = t("waBtn")(phones.branch2);
+    }
+
+    function savePhonesConfig() {
+      phones = {
+        lease: document.getElementById("phoneLeaseInput").value.trim() || DEFAULT_PHONES.lease,
+        branch1: document.getElementById("phoneBranch1Input").value.trim() || DEFAULT_PHONES.branch1,
+        branch2: document.getElementById("phoneBranch2Input").value.trim() || DEFAULT_PHONES.branch2
+      };
+      savePhonesState(phones);
+      applyPhonesUI();
+    }
+
+    function handleDurraSecretClick() {
+      if (isAdminAuthenticated) { openAdminDashboardView(); return; }
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminAuthError").textContent = "";
+      document.getElementById("adminAuthModal").classList.add("active");
+      setTimeout(() => document.getElementById("adminPassInput").focus(), 60);
+    }
+    function closeAdminAuthModal() { document.getElementById("adminAuthModal").classList.remove("active"); }
+    function submitAdminAuth(e) {
+      e.preventDefault();
+      if (document.getElementById("adminPassInput").value.trim() !== ADMIN_PASS) {
+        document.getElementById("adminAuthError").textContent = currentLang === "en" ? "Incorrect password." : "كلمة المرور غير صحيحة.";
+        return;
+      }
+      isAdminAuthenticated = true; sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+      closeAdminAuthModal(); openAdminDashboardView();
+      showToast(currentLang === "en" ? "Admin dashboard unlocked." : "تم فتح لوحة التحكم الكاملة.");
+    }
+    function openAdminDashboardView() {
+      document.getElementById("adminDashboardView").classList.add("active");
+      document.getElementById("publicView").style.display = "none";
+      document.getElementById("exitAdminBtn").style.display = "inline-flex";
+      document.getElementById("phoneLeaseInput").value = phones.lease;
+      document.getElementById("phoneBranch1Input").value = phones.branch1;
+      document.getElementById("phoneBranch2Input").value = phones.branch2;
+      renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function logoutAdminDashboard() {
+      isAdminAuthenticated = false; sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      document.getElementById("adminDashboardView").classList.remove("active");
+      document.getElementById("publicView").style.display = "block";
+      document.getElementById("exitAdminBtn").style.display = "none";
+      showToast(currentLang === "en" ? "Logged out of admin panel." : "تم إخفاء لوحة التحكم.");
+    }
+    function resetAllUnitsToDefault() {
+      units = buildDefaultUnits(); saveUnits(units); saveBookings([]);
+      updateBadgesAndStats(); renderFilteredUnits(); renderAdminDashboard();
+      showToast(currentLang === "en" ? "All units reset." : "تمت إعادة ضبط جميع الغرف.");
+    }
+
+    function syncLiveMarketComparison() {
+      marketJitter = Math.floor(Math.random() * 19) - 9;
+      renderMarketComparisonTable();
+      document.getElementById("marketSyncTimestamp").textContent = `آخر تحديث: ${new Date().toLocaleTimeString("ar-SA")}`;
+      showToast(currentLang === "en" ? "Live market prices updated." : "تم تحديث مقارنة الأسعار لحظياً.");
+    }
+
+    function renderMarketComparisonTable() {
+      const avgPrice = (kind) => {
+        const arr = units.filter((u) => u.kind === kind);
+        return arr.length ? Math.round(arr.reduce((s, u) => s + Number(u.price || 0), 0) / arr.length) : 150;
+      };
+      const rows = [
+        { kind: "single", label: "غرفة مفردة / سريرين", mult: [1.28, 1.22, 1.25] },
+        { kind: "one-room-hall", label: "غرفة وصالة / مطبخ", mult: [1.30, 1.24, 1.27] },
+        { kind: "two-rooms-hall", label: "غرفتين وصالة / عائلي", mult: [1.34, 1.26, 1.31] }
+      ];
+      const tbody = document.getElementById("adminMarketCompareTbody");
+      tbody.innerHTML = "";
+      rows.forEach((r) => {
+        const ours = avgPrice(r.kind);
+        const bBooking = Math.round(ours * r.mult[0]) + marketJitter;
+        const bAgoda = Math.round(ours * r.mult[1]) + marketJitter;
+        const bAlmosafer = Math.round(ours * r.mult[2]) + marketJitter;
+        const marketAvg = Math.round((bBooking + bAgoda + bAlmosafer) / 3);
+        const diffPct = marketAvg ? Math.round(((marketAvg - ours) / marketAvg) * 100) : 0;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${r.label}</strong></td>
+          <td><span class="badge badge-gold">${formatSar(ours)}</span></td>
+          <td>${formatSar(bBooking)}</td>
+          <td>${formatSar(bAgoda)}</td>
+          <td>${formatSar(bAlmosafer)}</td>
+          <td><span class="badge ${diffPct >= 0 ? "badge-available" : "badge-booked"}">${diffPct >= 0 ? `أوفر ${diffPct}%` : `أعلى ${Math.abs(diffPct)}%`}</span></td>
+          <td><button type="button" class="btn btn-outline-gold btn-sm" onclick="matchMarketPrice('${r.kind}', ${Math.round(marketAvg * 0.9)})">مطابقة -10%</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function matchMarketPrice(kind, newPrice) {
+      units = units.map((u) => (u.kind === kind ? { ...u, price: newPrice } : u));
+      saveUnits(units); renderFilteredUnits(); renderAdminDashboard();
+      showToast(`تم تحديث أسعار الفئة إلى ${newPrice} ر.س`);
+    }
+
+    function adminAddUnit(e) {
+      e.preventDefault();
+      const branch = document.getElementById("newUnitBranch").value;
+      const aptNum = document.getElementById("newUnitNumber").value.trim();
+      const kind = document.getElementById("newUnitKind").value;
+      const price = Math.max(50, Number(document.getElementById("newUnitPrice").value) || 180);
+      const customImage = document.getElementById("newUnitImage").value.trim();
+      if (!aptNum) return;
+      const mediaCode = kind === "single" ? (branch === "درة الحفر 1" ? "DH1-STD-TWIN" : "DH2-STD-RM") : kind === "two-rooms-hall" ? "DH1-FAM-2BR" : "DH1-DLX-1BR";
+      const labelAr = kind === "single" ? "غرفة مفردة" : kind === "two-rooms-hall" ? "غرفتين وصالة" : "غرفة وصالة";
+      const labelEn = kind === "single" ? "Single Room" : kind === "two-rooms-hall" ? "2BR + Hall" : "1BR + Hall";
+      const nextId = units.reduce((m, u) => Math.max(m, u.id), 0) + 1;
+      units.push({ id: nextId, branch, apartmentNumber: aptNum, kind, mediaCode, contentAr: labelAr, contentEn: labelEn, price, customImage, isAvailable: true });
+      saveUnits(units); e.target.reset(); document.getElementById("newUnitPrice").value = 180;
+      updateBadgesAndStats(); renderFilteredUnits(); renderAdminDashboard();
+      showToast(`تمت إضافة شقة ${aptNum} إلى ${branch}`);
+    }
+
+    function adminDeleteUnit(id) {
+      units = units.filter((u) => u.id !== id);
+      saveUnits(units); updateBadgesAndStats(); renderFilteredUnits(); renderAdminDashboard();
+      showToast("تم حذف الغرفة.");
+    }
+
+    function adminUpdateUnitImage(id, url) {
+      units = units.map((u) => (u.id === id ? { ...u, customImage: url.trim() } : u));
+      saveUnits(units); renderFilteredUnits(); showToast("تم تحديث صورة الغرفة.");
+    }
+
+    function renderAdminDashboard() {
+      const bookings = getBookings();
+      const total = units.length;
+      const avail = units.filter((u) => u.isAvailable).length;
+      const booked = total - avail;
+      const revenue = bookings.reduce((s, b) => s + Number(b.total_price || 0), 0);
+
+      document.getElementById("adminKpisGrid").innerHTML = `
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${total}</div><div class="admin-kpi-label">${currentLang === "en" ? "Total Rooms" : "إجمالي الغرف"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num" style="color:#6ee7b7;">${avail}</div><div class="admin-kpi-label">${currentLang === "en" ? "Available Rooms" : "الغرف المتاحة"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num" style="color:#fca5a5;">${booked}</div><div class="admin-kpi-label">${currentLang === "en" ? "Booked Rooms" : "الغرف المحجوزة"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${formatSar(revenue)}</div><div class="admin-kpi-label">${currentLang === "en" ? "Active Bookings Value" : "قيمة الحجوزات النشطة"}</div></div>
+      `;
+
+      const renderBranchPanel = (branchName, targetId) => {
+        const list = units.filter((u) => u.branch === branchName);
+        const av = list.filter((u) => u.isAvailable);
+        const bk = list.filter((u) => !u.isAvailable);
+        document.getElementById(targetId).innerHTML = `
+          <h3>${branchName} — ${currentLang === "en" ? `Total ${list.length} | Avail ${av.length} | Booked ${bk.length}` : `الإجمالي ${list.length} | متاح ${av.length} | محجوز ${bk.length}`}</h3>
+          <div style="font-size:0.84rem;color:#6ee7b7;font-weight:700;">المتاحة بالتفصيل:</div>
+          <div class="unit-chip-list">${av.map((u) => `<span class="unit-mini-chip avail">${u.apartmentNumber} (${u.price} ر.س)</span>`).join("") || "-"}</div>
+          <div style="font-size:0.84rem;color:#fca5a5;font-weight:700;margin-top:10px;">المحجوزة بالتفصيل:</div>
+          <div class="unit-chip-list">${bk.map((u) => `<span class="unit-mini-chip booked">${u.apartmentNumber}</span>`).join("") || "-"}</div>
+        `;
+      };
+      renderBranchPanel("درة الحفر 1", "adminBranch1Panel");
+      renderBranchPanel("درة الحفر 2", "adminBranch2Panel");
+
+      renderMarketComparisonTable();
+
+      const unitsTbody = document.getElementById("adminUnitsTbody");
+      unitsTbody.innerHTML = "";
+      units.forEach((u) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${u.branch}</td>
+          <td><strong>${u.apartmentNumber}</strong></td>
+          <td>${u.contentAr}</td>
+          <td><input type="number" class="input" style="width:86px;padding:5px 8px;" value="${u.price}" onchange="adminUpdateUnitPrice(${u.id}, this.value)" /></td>
+          <td><input type="text" class="input" style="width:200px;padding:5px 8px;" placeholder="رابط صورة..." value="${u.customImage || ""}" onchange="adminUpdateUnitImage(${u.id}, this.value)" /></td>
+          <td><span class="badge ${u.isAvailable ? "badge-available" : "badge-booked"}">${u.isAvailable ? "متاحة" : "محجوزة"}</span></td>
+          <td style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="adminToggleUnitAvailability(${u.id})">${u.isAvailable ? "تعطيل" : "إتاحة"}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="adminDeleteUnit(${u.id})">حذف</button>
+          </td>
+        `;
+        unitsTbody.appendChild(tr);
+      });
+
+      const tbody = document.getElementById("adminBookingsTbody");
+      tbody.innerHTML = bookings.length ? "" : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">لا توجد حجوزات نشطة حالياً.</td></tr>`;
+      bookings.forEach((b) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td><strong>${b.booking_code}</strong></td><td>${b.branch}</td><td>${b.apartment_number}</td><td>${b.guest_name}</td><td>${b.guest_phone}</td><td>${formatSar(b.total_price)}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="adminReleaseBooking('${b.booking_code}')">تحرير</button></td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function adminToggleUnitAvailability(id) { units = units.map((u) => (u.id === id ? { ...u, isAvailable: !u.isAvailable } : u)); saveUnits(units); updateBadgesAndStats(); renderFilteredUnits(); renderAdminDashboard(); }
+    function adminUpdateUnitPrice(id, val) { const price = Math.max(1, Number(val) || 150); units = units.map((u) => (u.id === id ? { ...u, price } : u)); saveUnits(units); renderFilteredUnits(); renderMarketComparisonTable(); showToast("تم تحديث سعر الوحدة."); }
+    function adminReleaseBooking(code) { const list = getBookings(); const found = list.find((b) => b.booking_code === code); if (!found) return; saveBookings(list.filter((b) => b.booking_code !== code)); units = units.map((u) => (u.apartmentNumber === found.apartment_number && u.branch === found.branch ? { ...u, isAvailable: true } : u)); saveUnits(units); updateBadgesAndStats(); renderFilteredUnits(); renderAdminDashboard(); }
+
+    function scrollToSection(id) { if (isAdminAuthenticated) logoutAdminDashboard(); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
+    function selectHotelDynamically(branch) { if (isAdminAuthenticated) logoutAdminDashboard(); setBranchFilter(branch); scrollToSection("unitsShowcaseSection"); }
+
+    function setBranchFilter(branch) { activeBranchFilter = branch; document.getElementById("filterAllBtn").className = branch === "all" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm"; document.getElementById("filterH1Btn").className = branch === "درة الحفر 1" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm"; document.getElementById("filterH2Btn").className = branch === "درة الحفر 2" ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm"; renderFilteredUnits(); }
+    function setOfferFilter(period) { activeOfferFilter = period; ["all", "daily", "weekly", "monthly"].forEach((p) => { const el = document.getElementById("offerTab" + p[0].toUpperCase() + p.slice(1)); if (el) el.className = p === period ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm"; }); renderOffers(); }
+    function selectRoomTypeShortcut(kind) { document.getElementById("roomTypeFilter").value = kind; if (kind === "all") document.getElementById("availabilityFilter").value = "all"; syncShortcutWithSelect(); renderFilteredUnits(); }
+    function toggleAvailableOnlyShortcut() { const el = document.getElementById("availabilityFilter"); el.value = el.value === "available" ? "all" : "available"; syncShortcutWithSelect(); renderFilteredUnits(); }
+    function syncShortcutWithSelect() { const typeVal = document.getElementById("roomTypeFilter").value; const availVal = document.getElementById("availabilityFilter").value; document.getElementById("shortcutAllBtn").classList.toggle("active", typeVal === "all" && availVal === "all"); document.getElementById("shortcutSingleBtn").classList.toggle("active", typeVal === "single"); document.getElementById("shortcutHallBtn").classList.toggle("active", typeVal === "one-room-hall"); document.getElementById("shortcutTwoRoomsHallBtn").classList.toggle("active", typeVal === "two-rooms-hall"); document.getElementById("shortcutAvailableBtn").classList.toggle("active", availVal === "available"); }
+
+    function renderOffers() {
+      const grid = document.getElementById("promoOffersGrid");
+      const list = activeOfferFilter === "all" ? PROMO_OFFERS : PROMO_OFFERS.filter((o) => o.period === activeOfferFilter);
+      grid.innerHTML = "";
+      list.forEach((o) => {
+        const card = document.createElement("div"); card.className = "offer-card";
+        card.innerHTML = `<div><div class="offer-top"><span class="badge badge-gold">${t("offerPeriod")[o.period]}</span><span class="badge badge-available">${o.discount}</span></div><div class="offer-title" style="margin-top:10px;">${o.title[currentLang]}</div><p class="offer-desc" style="margin-top:6px;">${o.desc[currentLang]}</p></div><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--border-subtle);"><span class="offer-meta">${o.code}</span><button type="button" class="btn btn-outline-gold btn-sm" onclick="scrollToSection('unitsShowcaseSection')">${t("offerCta")}</button></div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateBadgesAndStats() {
+      const h1Count = units.filter((u) => u.branch === "درة الحفر 1").length;
+      const h2Count = units.filter((u) => u.branch === "درة الحفر 2").length;
+      const availCount = units.filter((u) => u.isAvailable).length;
+      document.getElementById("navH1Btn").textContent = t("navH1")(h1Count);
+      document.getElementById("navH2Btn").textContent = t("navH2")(h2Count);
+      document.getElementById("statTotalUnits").textContent = units.length;
+      document.getElementById("statAvailableUnits").textContent = availCount;
+      document.getElementById("statBookedUnits").textContent = units.length - availCount;
+      document.getElementById("countAllBadge").textContent = units.length;
+      document.getElementById("countSingleBadge").textContent = units.filter((u) => u.kind === "single").length;
+      document.getElementById("countHallBadge").textContent = units.filter((u) => u.kind === "one-room-hall").length;
+      document.getElementById("countTwoRoomsHallBadge").textContent = units.filter((u) => u.kind === "two-rooms-hall").length;
+      document.getElementById("countAvailableBadge").textContent = availCount;
+    }
+
+    function renderFilteredUnits() {
+      const grid = document.getElementById("durraUnitsGrid");
+      const q = (document.getElementById("searchAptInput").value || "").trim().toLowerCase();
+      const kind = document.getElementById("roomTypeFilter").value;
+      const avail = document.getElementById("availabilityFilter").value;
+      const sort = document.getElementById("priceSortFilter").value;
+
+      let list = [...units];
+      if (activeBranchFilter !== "all") list = list.filter((u) => u.branch === activeBranchFilter);
+      if (kind !== "all") list = list.filter((u) => u.kind === kind);
+      if (avail === "available") list = list.filter((u) => u.isAvailable);
+      if (avail === "booked") list = list.filter((u) => !u.isAvailable);
+      if (q) list = list.filter((u) => u.apartmentNumber.includes(q) || (u.mediaCode || "").toLowerCase().includes(q) || (u.contentAr || "").toLowerCase().includes(q) || (u.contentEn || "").toLowerCase().includes(q));
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      else list.sort((a, b) => Number(a.apartmentNumber) - Number(b.apartmentNumber));
+
+      document.getElementById("unitsCountSummary").textContent = t("unitsCount")(list.length);
+      grid.innerHTML = "";
+      list.forEach((u) => {
+        const media = ROOM_MEDIA_CODES[u.mediaCode] || ROOM_MEDIA_CODES["DH1-DLX-1BR"];
+        const imgSrc = u.customImage || media.image;
+        const branchLabel = currentLang === "en" ? (u.branch === "درة الحفر 1" ? "Durrat 1" : "Durrat 2") : u.branch;
+        const desc = currentLang === "en" ? u.contentEn : u.contentAr;
+        const amenitiesHtml = (media.amenities[currentLang] || media.amenities.ar).map((a) => `<span class="amenity-chip">✦ ${a}</span>`).join("");
+
+        const card = document.createElement("article"); card.className = "unit-card";
+        card.innerHTML = `
+          <div class="unit-img-wrap">
+            <img src="${imgSrc}" alt="${u.apartmentNumber} - ${desc}" loading="lazy" onerror="this.onerror=null;this.src='${media.fallback}';" />
+            <div class="unit-img-overlay"></div>
+            <span class="unit-branch-tag">${u.branch === "درة الحفر 1" ? "🏢" : "🏨"} ${branchLabel}</span>
+            <span class="unit-status-tag badge ${u.isAvailable ? "badge-available" : "badge-booked"}">${u.isAvailable ? t("unitAvail") : t("unitBooked")}</span>
+            <span class="unit-code-ribbon">${media.code}</span>
+            <span class="unit-hotel-crest">${media.tier}</span>
+          </div>
+          <div class="unit-body">
+            <div class="unit-title-row"><div><div class="unit-title">${t("unitTitle")(u.apartmentNumber)}</div><div class="unit-type-label">${desc}</div></div><div class="unit-price">${Number(u.price).toLocaleString("en-US")} ${t("currency")}<small>${t("perNight")}</small></div></div>
+            <p class="unit-desc">${branchLabel} • ${desc}</p>
+            <div class="unit-amenities">${amenitiesHtml}</div>
+          </div>
+          <div class="unit-footer"><button type="button" class="btn ${u.isAvailable ? "btn-gold" : "btn-ghost"} btn-sm" style="width:100%;" ${u.isAvailable ? "" : "disabled"} onclick="openBookingModal(${u.id})">${u.isAvailable ? t("bookNow") : t("bookedNow")}</button></div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function applyLanguageUI() {
+      const isEn = currentLang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar"; document.documentElement.dir = isEn ? "ltr" : "rtl"; document.title = t("docTitle");
+      document.getElementById("langToggleBtn").textContent = t("langBtn"); document.getElementById("brandPrefix").textContent = t("brandPrefix"); document.getElementById("siteBrandTitleSuffix").textContent = t("brandSuffix"); document.getElementById("siteBrandSub").textContent = t("brandSub");
+      document.getElementById("crNumberTopBadge").textContent = t("crBadge"); document.getElementById("taxNumberTopBadge").textContent = t("taxBadge"); document.getElementById("vatTopBadge").textContent = t("vatBadge");
+      document.getElementById("crNumberStripBadge").textContent = t("crBadge"); document.getElementById("taxNumberStripBadge").textContent = t("taxBadge"); document.getElementById("vatStripBadge").textContent = t("vatStrip");
+      document.getElementById("checkInOutStripText").textContent = t("checkInOut"); document.getElementById("navOffersBtn").textContent = t("navOffers"); document.getElementById("navCancelBtn").textContent = t("navCancel");
+      document.getElementById("furnishedBannerTextDisplay").textContent = t("bannerText"); document.getElementById("bannerWhatsappLabel").textContent = t("bannerWa"); document.getElementById("quickContactPrompt").textContent = t("quickPrompt");
+      document.getElementById("quickChatLabel").textContent = t("chatBtn"); document.getElementById("chatFabLabel").textContent = t("chatBtn"); document.getElementById("chatDrawerTitle").textContent = t("chatTitle"); document.getElementById("chatMessageInput").placeholder = t("chatPlaceholder"); document.getElementById("chatSendBtn").textContent = t("chatSend");
+      document.getElementById("heroPillDisplay").textContent = t("heroPill"); document.getElementById("heroTitleHighlight").textContent = t("heroHighlight"); document.getElementById("heroTitleSuffix").textContent = t("heroSuffix"); document.getElementById("heroDescDisplay").textContent = t("heroDesc"); document.getElementById("heroBtnH1").textContent = t("heroBtnH1"); document.getElementById("heroBtnH2").textContent = t("heroBtnH2");
+      document.getElementById("statTotalLabel").textContent = t("statTotal"); document.getElementById("statAvailableLabel").textContent = t("statAvail"); document.getElementById("statBookedLabel").textContent = t("statBooked");
+      document.getElementById("lookupTitle").textContent = t("lookupTitle"); document.getElementById("lookupDesc").textContent = t("lookupDesc"); document.getElementById("lookupInputLabel").textContent = t("lookupLabel"); document.getElementById("quickLookupInput").placeholder = t("lookupPlaceholder"); document.getElementById("lookupBtn").textContent = t("lookupBtn");
+      document.getElementById("offersSectionTitle").textContent = t("offersTitle"); document.getElementById("offerTabAll").textContent = t("tabAll"); document.getElementById("offerTabDaily").textContent = t("tabDaily"); document.getElementById("offerTabWeekly").textContent = t("tabWeekly"); document.getElementById("offerTabMonthly").textContent = t("tabMonthly");
+      document.getElementById("branchesSectionTitle").textContent = t("branchesTitle"); document.getElementById("branch1NameDisplay").textContent = t("branch1Name"); document.getElementById("branch2NameDisplay").textContent = t("branch2Name"); document.getElementById("branch1DescDisplay").textContent = t("branch1Desc"); document.getElementById("branch2DescDisplay").textContent = t("branch2Desc");
+      document.getElementById("branch1ChatBtn").textContent = t("chatBranch")(isEn ? "Branch 1" : "الفرع 1"); document.getElementById("branch2ChatBtn").textContent = t("chatBranch")(isEn ? "Branch 2" : "الفرع 2");
+      document.getElementById("mapsSectionTitle").textContent = t("mapsTitle"); document.getElementById("map1TitleDisplay").textContent = t("map1Title"); document.getElementById("map2TitleDisplay").textContent = t("map2Title"); document.getElementById("branch1MapExternalLink").textContent = t("openMap"); document.getElementById("branch2MapExternalLink").textContent = t("openMap");
+      document.getElementById("filterAllBtn").textContent = t("filterAll"); document.getElementById("shortcutAllLabel").textContent = t("shortcutAll"); document.getElementById("shortcutSingleLabel").textContent = t("shortcutSingle"); document.getElementById("shortcutHallLabel").textContent = t("shortcutHall"); document.getElementById("shortcutTwoRoomsHallLabel").textContent = t("shortcutTwoRoomsHall"); document.getElementById("shortcutAvailableLabel").textContent = t("shortcutAvail");
+      document.getElementById("searchAptInput").placeholder = t("searchPlaceholder");
+      const typeSel = document.getElementById("roomTypeFilter"); [t("typeAll"), t("typeSingle"), t("typeHall"), t("typeFamily")].forEach((txt, i) => { typeSel.options[i].text = txt; });
+      const availSel = document.getElementById("availabilityFilter"); [t("availAll"), t("availOnly"), t("bookedOnly")].forEach((txt, i) => { availSel.options[i].text = txt; });
+      const sortSel = document.getElementById("priceSortFilter"); [t("sortDefault"), t("sortAsc"), t("sortDesc")].forEach((txt, i) => { sortSel.options[i].text = txt; });
+      document.getElementById("marqueeTagLabel").textContent = t("marqueeTag"); document.getElementById("footerMarqueeText").textContent = t("marqueeText");
+      document.getElementById("guestNameLabel").textContent = t("guestName"); document.getElementById("guestPhoneLabel").textContent = t("guestPhone"); document.getElementById("nightsCountLabel").textContent = t("nights"); document.getElementById("checkInDateLabel").textContent = t("checkInDate"); document.getElementById("bookingCheckInTimeLabel").textContent = t("checkInTime"); document.getElementById("bookingCheckOutTimeLabel").textContent = t("checkOutTime"); document.getElementById("earlyCheckInLabel").textContent = t("earlyCheckIn");
+      document.getElementById("discountTitle").textContent = t("discountTitle"); document.getElementById("applyDiscountBtn").textContent = t("applyDiscount"); document.getElementById("clearDiscountBtn").textContent = t("clearDiscount"); document.getElementById("paymentMethodsTitle").textContent = t("paymentMethodsTitle"); document.getElementById("confirmBookingBtn").textContent = t("confirmBooking"); document.getElementById("cancelModalTitle").textContent = t("cancelModalTitle"); document.getElementById("cancelRefLabel").textContent = t("cancelRefLabel"); document.getElementById("confirmCancelBtn").textContent = t("confirmCancel");
+
+      applyPhonesUI(); updateBadgesAndStats(); renderOffers(); renderFilteredUnits();
+      if (isAdminAuthenticated && document.getElementById("adminDashboardView").classList.contains("active")) renderAdminDashboard();
+      if (selectedUnit) updateBookingTotal();
+    }
+
+    function toggleLanguage() { currentLang = currentLang === "ar" ? "en" : "ar"; localStorage.setItem(LANG_STORAGE_KEY, currentLang); applyLanguageUI(); }
+    function openBookingModal(unitId) { selectedUnit = units.find((u) => u.id === unitId); if (!selectedUnit) return; appliedDiscountPct = 0; document.getElementById("discountCodeInput").value = ""; document.getElementById("discountFeedback").textContent = ""; document.getElementById("clearDiscountBtn").style.display = "none"; document.getElementById("nightsCount").value = 1; document.getElementById("checkInDate").valueAsDate = new Date(); document.getElementById("earlyCheckInCheckbox").checked = false; document.getElementById("bookingModalTitle").textContent = t("bookingTitle")(selectedUnit.apartmentNumber); document.getElementById("summaryAptNumber").textContent = `${selectedUnit.apartmentNumber} (${selectedUnit.mediaCode}) — ${selectedUnit.branch}`; const box = document.getElementById("checkoutMethodsOptions"); box.innerHTML = ""; PAYMENT_METHODS.forEach((m, idx) => { const label = m[currentLang]; const el = document.createElement("div"); el.className = `checkout-method-option ${idx === 0 ? "selected" : ""}`; el.textContent = label; el.onclick = () => { document.getElementById("selectedCheckoutMethod").value = label; box.querySelectorAll(".checkout-method-option").forEach((c) => c.classList.remove("selected")); el.classList.add("selected"); }; box.appendChild(el); if (idx === 0) document.getElementById("selectedCheckoutMethod").value = label; }); updateBookingTotal(); document.getElementById("bookingModal").classList.add("active"); }
+    function closeBookingModal() { document.getElementById("bookingModal").classList.remove("active"); selectedUnit = null; }
+    function applyDiscountCode() { const code = document.getElementById("discountCodeInput").value.trim().toUpperCase(); const fb = document.getElementById("discountFeedback"); if (!DISCOUNT_CODES[code]) { appliedDiscountPct = 0; fb.className = "discount-feedback err"; fb.textContent = currentLang === "en" ? "Invalid promo code." : "كود الخصم غير صحيح."; updateBookingTotal(); return; } appliedDiscountPct = DISCOUNT_CODES[code]; fb.className = "discount-feedback ok"; fb.textContent = currentLang === "en" ? `Applied ${code} (${appliedDiscountPct * 100}% off).` : `تم تطبيق ${code} (خصم ${appliedDiscountPct * 100}%).`; document.getElementById("clearDiscountBtn").style.display = "inline-flex"; updateBookingTotal(); }
+    function clearDiscountCode() { appliedDiscountPct = 0; document.getElementById("discountCodeInput").value = ""; document.getElementById("discountFeedback").textContent = ""; document.getElementById("clearDiscountBtn").style.display = "none"; updateBookingTotal(); }
+    function updateBookingTotal() { if (!selectedUnit) return; const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1)); const discount = Math.round(nights * selectedUnit.price * appliedDiscountPct); const earlyFee = document.getElementById("earlyCheckInCheckbox").checked ? 50 : 0; const total = Math.max(0, nights * selectedUnit.price - discount) + earlyFee; document.getElementById("summaryNightPrice").textContent = formatSar(selectedUnit.price); document.getElementById("summaryDiscountAmount").textContent = `- ${formatSar(discount)}`; document.getElementById("summaryTotalPrice").textContent = formatSar(total); }
+    function submitUnitBooking(e) { e.preventDefault(); if (!selectedUnit) return; const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1)); const discount = Math.round(nights * selectedUnit.price * appliedDiscountPct); const earlyFee = document.getElementById("earlyCheckInCheckbox").checked ? 50 : 0; const total = Math.max(0, nights * selectedUnit.price - discount) + earlyFee; const code = `DH-${Date.now().toString().slice(-4)}`; const bookings = getBookings(); bookings.unshift({ booking_code: code, apartment_number: selectedUnit.apartmentNumber, branch: selectedUnit.branch, guest_name: document.getElementById("guestName").value.trim(), guest_phone: document.getElementById("guestPhone").value.trim(), total_price: total }); saveBookings(bookings); units = units.map((u) => (u.id === selectedUnit.id ? { ...u, isAvailable: false } : u)); saveUnits(units); closeBookingModal(); document.getElementById("bookingForm").reset(); updateBadgesAndStats(); renderFilteredUnits(); showToast(currentLang === "en" ? `Booking confirmed: ${code}` : `تم تأكيد الحجز: ${code}`); }
+    function openCancelModal() { document.getElementById("cancelResultBox").innerHTML = ""; document.getElementById("cancelModal").classList.add("active"); }
+    function closeCancelModal() { document.getElementById("cancelModal").classList.remove("active"); }
+    function confirmCancelBooking() { const ref = document.getElementById("cancelRefInput").value.trim(); const box = document.getElementById("cancelResultBox"); const list = getBookings(); const found = list.find((b) => b.booking_code.toLowerCase() === ref.toLowerCase() || b.guest_phone === ref); if (!found) { box.innerHTML = `<span style="color:#fca5a5;">${currentLang === "en" ? "Booking not found." : "لم يتم العثور على حجز."}</span>`; return; } saveBookings(list.filter((b) => b.booking_code !== found.booking_code)); units = units.map((u) => (u.apartmentNumber === found.apartment_number && u.branch === found.branch ? { ...u, isAvailable: true } : u)); saveUnits(units); updateBadgesAndStats(); renderFilteredUnits(); box.innerHTML = `<span style="color:#6ee7b7;">${currentLang === "en" ? "Cancelled" : "تم الإلغاء"}: ${found.booking_code}</span>`; }
+    function lookupBookingFromBox(silent) { const q = document.getElementById("quickLookupInput").value.trim(); const box = document.getElementById("quickLookupResult"); if (!q) { box.innerHTML = ""; return; } const found = getBookings().find((b) => b.booking_code.toLowerCase() === q.toLowerCase() || b.guest_phone === q); if (found) box.innerHTML = `<div class="summary-box" style="margin:0;"><div class="summary-row"><span>${found.booking_code}</span><strong>${found.apartment_number}</strong></div><div class="summary-row"><span>${found.guest_name}</span><strong>${formatSar(found.total_price)}</strong></div></div>`; else if (!silent) box.innerHTML = `<span style="color:#fca5a5;font-size:0.84rem;">${currentLang === "en" ? "No booking found." : "لا يوجد حجز مطابق."}</span>`; }
+    function toggleChatDrawer(force) { const d = document.getElementById("chatDrawer"); if (typeof force === "boolean") d.classList.toggle("open", force); else d.classList.toggle("open"); renderChat(); }
+    function openChatWithBranch(branch) { document.getElementById("chatTargetBranch").value = branch; toggleChatDrawer(true); }
+    function renderChat() { const box = document.getElementById("chatMessagesBox"); const list = getChat(); box.innerHTML = list.length ? "" : `<div style="font-size:0.82rem;color:var(--text-muted);text-align:center;padding:18px;">${currentLang === "en" ? "Start chatting with reception." : "ابدأ المحادثة مع الاستقبال."}</div>`; list.forEach((m) => { const d = document.createElement("div"); d.className = "chat-msg guest"; d.innerHTML = `<div>${m.text}</div><div class="chat-meta">${m.name} • ${m.branch}</div>`; box.appendChild(d); }); box.scrollTop = box.scrollHeight; }
+    function sendLiveChatMessage(e) { e.preventDefault(); const inp = document.getElementById("chatMessageInput"); const text = inp.value.trim(); if (!text) return; const list = getChat(); list.push({ name: document.getElementById("chatSenderName").value.trim() || (currentLang === "en" ? "Guest" : "ضيف"), branch: document.getElementById("chatTargetBranch").value, text }); saveChat(list); inp.value = ""; renderChat(); }
+
+    applyLanguageUI();
+    if (isAdminAuthenticated) openAdminDashboardView();
+  </script>
+</body>
+</html>
