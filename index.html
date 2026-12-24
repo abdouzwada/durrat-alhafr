@@ -537,7 +537,7 @@
       border-radius: 999px;
     }
     .unit-price { font-size: 1.1rem; font-weight: 900; color: var(--gold-bright); white-space: nowrap; text-align: left; }
-    .unit-price small { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
+    .unit-price small { display: block; font-size: 0.73rem; color: var(--text-muted); font-weight: 600; }
     .unit-desc { font-size: 0.86rem; color: var(--text-secondary); }
     .unit-footer { padding: 0 18px 18px; }
 
@@ -666,6 +666,7 @@
       <nav class="nav-actions">
         <span class="badge badge-gold" id="crNumberTopBadge">السجل التجاري: 7016156759</span>
         <span class="badge badge-gold" id="taxNumberTopBadge">الرقم الضريبي: 302241582500003</span>
+        <span class="badge badge-available" id="vatTopBadge">ضريبة القيمة المضافة: 15%</span>
         <button type="button" class="btn btn-ghost btn-sm" id="navH1Btn" onclick="selectHotelDynamically('درة الحفر 1')">🏢 درة الحفر 1 (36)</button>
         <button type="button" class="btn btn-ghost btn-sm" id="navH2Btn" onclick="selectHotelDynamically('درة الحفر 2')">🏨 درة الحفر 2 (12)</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToSection('offersSection')">🎁 العروض والخصومات</button>
@@ -699,8 +700,7 @@
         <div class="legal-badges">
           <span class="badge badge-gold" id="crNumberStripBadge">السجل التجاري: 7016156759</span>
           <span class="badge badge-gold" id="taxNumberStripBadge">الرقم الضريبي: 302241582500003</span>
-          <span class="badge badge-available" id="licenseNumberStripBadge">الترخيص: 10010221</span>
-          <span class="badge badge-available" id="permitNumberStripBadge">التصريح: CNDA6336</span>
+          <span class="badge badge-available" id="vatStripBadge">ضريبة القيمة المضافة 15% مفعّلة</span>
         </div>
         <div style="color:var(--gold-bright);" id="checkInOutStripText">🕒 الدخول: 14:00 • الخروج: 12:00</div>
       </div>
@@ -859,7 +859,7 @@
                 <div class="map-card-title" id="map1TitleDisplay">خريطة درة الحفر 1</div>
                 <div class="map-card-sub" id="map1AddressDisplay">حفر الباطن — الفرع الأول</div>
               </div>
-              <a id="branch1MapExternalLink" href="https://www.google.com/maps?q=28.4328,45.9708" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">فتح في خرائط جوجل ↗</a>
+              <a id="branch1MapExternalLink" href="https://maps.app.goo.gl/RsWWxz1LNxupQBXW8?g_st=iwb" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">فتح في خرائط جوجل ↗</a>
             </div>
           </div>
 
@@ -1003,7 +1003,7 @@
   <div class="modal-backdrop" id="adminControlModal">
     <div class="modal modal-admin">
       <div class="modal-header">
-        <h3>لوحة تحكم درة الحفر (البيانات الرسمية • الحجز المبكر • أوقات الدخول والخروج • العروض • الحجوزات)</h3>
+        <h3>لوحة تحكم درة الحفر (الضريبة • الحجز المبكر • أوقات الدخول والخروج • العروض • الحجوزات)</h3>
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
@@ -1157,9 +1157,9 @@
         </div>
 
         <div class="admin-panel-box">
-          <h4>البيانات الرسمية • الحجز المبكر • أوقات الدخول والخروج • النصوص والخرائط</h4>
+          <h4>البيانات الرسمية • ضريبة القيمة المضافة • الحجز المبكر • أوقات الدخول والخروج • النصوص والخرائط</h4>
           <form onsubmit="saveHotelsAndBannerFromAdmin(event)">
-            <div class="form-grid-4">
+            <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminCrNumber">السجل التجاري</label>
                 <input type="text" id="adminCrNumber" class="input" required placeholder="7016156759" />
@@ -1168,13 +1168,26 @@
                 <label for="adminTaxNumber">الرقم الضريبي (VAT No.)</label>
                 <input type="text" id="adminTaxNumber" class="input" required placeholder="302241582500003" />
               </div>
+            </div>
+
+            <div class="form-grid-3">
               <div class="field-group">
-                <label for="adminLicenseNumber">رخصة النشاط التجاري / السياحي</label>
-                <input type="text" id="adminLicenseNumber" class="input" placeholder="10010221" />
+                <label for="adminVatEnabled">حالة ضريبة القيمة المضافة</label>
+                <select id="adminVatEnabled" class="select">
+                  <option value="true">مفعّلة (تُحتسب عند الدفع)</option>
+                  <option value="false">ملغاة / غير مفعّلة</option>
+                </select>
               </div>
               <div class="field-group">
-                <label for="adminPermitNumber">رقم التصريح</label>
-                <input type="text" id="adminPermitNumber" class="input" placeholder="CNDA6336" />
+                <label for="adminVatRate">نسبة ضريبة القيمة المضافة (%)</label>
+                <input type="number" id="adminVatRate" class="input" min="0" max="100" step="0.5" value="15" required />
+              </div>
+              <div class="field-group">
+                <label for="adminVatIncludedInPrice">آلية احتساب الضريبة على السعر</label>
+                <select id="adminVatIncludedInPrice" class="select">
+                  <option value="false">تُضاف فوق سعر الليلة عند الدفع</option>
+                  <option value="true">السعر الأساسي شامل للضريبة (استخراج الضريبة ضمنه)</option>
+                </select>
               </div>
             </div>
 
@@ -1443,7 +1456,11 @@
               <span id="summaryDiscountLabel">الخصم:</span>
               <strong id="summaryDiscountAmount">- 0 ر.س</strong>
             </div>
-            <div class="summary-row"><span>الإجمالي النهائي للدفع:</span><strong id="summaryTotalPrice">0 ر.س</strong></div>
+            <div class="summary-row" id="summaryVatRow" style="display:none; color:var(--gold-bright);">
+              <span id="summaryVatLabel">ضريبة القيمة المضافة (15%):</span>
+              <strong id="summaryVatAmount">+ 0 ر.س</strong>
+            </div>
+            <div class="summary-row"><span>الإجمالي النهائي الشامل للضريبة:</span><strong id="summaryTotalPrice">0 ر.س</strong></div>
           </div>
           <div style="display:flex; gap:10px; justify-content:flex-end;">
             <button type="button" class="btn btn-ghost" onclick="closeBookingModal()">إلغاء</button>
@@ -1523,9 +1540,9 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v19";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v19";
-    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v19";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v21";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v21";
+    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v21";
     const ADMIN_SECRET_PASS = "abdou";
     const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -1642,8 +1659,9 @@
           leasePhone: "0532717999",
           crNumber: "7016156759",
           taxNumber: "302241582500003",
-          licenseNumber: "10010221",
-          permitNumber: "CNDA6336",
+          vatEnabled: true,
+          vatRate: 15,
+          vatIncludedInPrice: false,
           checkInTime: "14:00",
           checkOutTime: "12:00",
           earlyCheckInEnabled: true,
@@ -1670,7 +1688,7 @@
             phone: "0555722855",
             whatsapp: "0555722855",
             logoUrl: "",
-            mapUrl: "https://www.google.com/maps?q=28.4328,45.9708"
+            mapUrl: "https://maps.app.goo.gl/RsWWxz1LNxupQBXW8?g_st=iwb"
           },
           branch2: {
             name: "درة الحفر 2",
@@ -1696,11 +1714,15 @@
       const promoOffers = Array.isArray(unwrapped.promoOffers) ? unwrapped.promoOffers : base.promoOffers;
       const comparisons = Array.isArray(unwrapped.priceComparisons) && unwrapped.priceComparisons.length ? unwrapped.priceComparisons : buildAutoPriceComparisons(apartments, 14, "Booking.com, Agoda, Expedia, Airbnb");
 
+      const mergedSettings = { ...base.settings, ...(unwrapped.settings || {}) };
+      delete mergedSettings.licenseNumber;
+      delete mergedSettings.permitNumber;
+
       return {
         ...base,
         ...unwrapped,
         updatedAt: Number(unwrapped.updatedAt || Date.now()),
-        settings: { ...base.settings, ...(unwrapped.settings || {}) },
+        settings: mergedSettings,
         quickLinks: { ...base.quickLinks, ...(unwrapped.quickLinks || {}) },
         bookingMethods: methods,
         discountCodes,
@@ -1746,6 +1768,21 @@
     let selectedApartmentForBooking = null;
     let appliedDiscount = null;
 
+    function getVatConfig() {
+      const s = currentState.settings || getDefaultState().settings;
+      const enabled = s.vatEnabled !== false;
+      const rate = Math.max(0, Number(s.vatRate ?? 15));
+      const includedInPrice = Boolean(s.vatIncludedInPrice);
+      return { enabled, rate, includedInPrice };
+    }
+
+    function getDisplayUnitPrice(basePrice) {
+      const p = Number(basePrice || 0);
+      const { enabled, rate, includedInPrice } = getVatConfig();
+      if (!enabled || rate <= 0 || includedInPrice) return p;
+      return Math.round(p * (1 + rate / 100));
+    }
+
     function normalizeWhatsAppDigits(raw) {
       const digits = String(raw || "").replace(/\D+/g, "");
       if (!digits) return "966532717999";
@@ -1756,9 +1793,9 @@
 
     function buildMapLinks(rawMapVal, fallbackQuery) {
       const val = String(rawMapVal || "").trim();
+      const safeFallback = encodeURIComponent(fallbackQuery || "28.4328,45.9708");
       if (!val) {
-        const q = encodeURIComponent(fallbackQuery || "28.4328,45.9708");
-        return { externalUrl: `https://www.google.com/maps?q=${q}`, embedUrl: `https://www.google.com/maps?q=${q}&z=15&output=embed` };
+        return { externalUrl: `https://www.google.com/maps?q=${safeFallback}`, embedUrl: `https://www.google.com/maps?q=${safeFallback}&z=15&output=embed` };
       }
       if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(val)) {
         const q = encodeURIComponent(val.replace(/\s+/g, ""));
@@ -1766,6 +1803,9 @@
       }
       try {
         const parsed = new URL(val);
+        if (parsed.hostname.includes("goo.gl")) {
+          return { externalUrl: val, embedUrl: `https://www.google.com/maps?q=${safeFallback}&z=15&output=embed` };
+        }
         const qParam = parsed.searchParams.get("q") || parsed.searchParams.get("query") || fallbackQuery;
         const isEmbed = val.includes("/maps/embed") || val.includes("output=embed");
         const embedUrl = isEmbed ? val : `https://www.google.com/maps?q=${encodeURIComponent(qParam)}&z=15&output=embed`;
@@ -1817,6 +1857,7 @@
       const h1 = state.hotels?.branch1 || getDefaultState().hotels.branch1;
       const h2 = state.hotels?.branch2 || getDefaultState().hotels.branch2;
       const s = state.settings || getDefaultState().settings;
+      const vat = getVatConfig();
 
       document.getElementById("siteBrandTitleSuffix").textContent = s.brandTitleSuffix || "الحفر للشقق المخدومة";
       document.getElementById("siteBrandSub").textContent = s.brandSub || "إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2";
@@ -1827,16 +1868,20 @@
 
       const crVal = String(s.crNumber || "7016156759").trim();
       const taxVal = String(s.taxNumber || "302241582500003").trim();
-      const licVal = String(s.licenseNumber || "10010221").trim();
-      const permVal = String(s.permitNumber || "CNDA6336").trim();
 
       document.getElementById("crNumberTopBadge").textContent = `السجل التجاري: ${crVal}`;
       document.getElementById("taxNumberTopBadge").textContent = `الرقم الضريبي: ${taxVal}`;
       document.getElementById("crNumberStripBadge").textContent = `السجل التجاري: ${crVal}`;
       document.getElementById("taxNumberStripBadge").textContent = `الرقم الضريبي: ${taxVal}`;
-      document.getElementById("licenseNumberStripBadge").textContent = `الترخيص: ${licVal}`;
-      document.getElementById("permitNumberStripBadge").textContent = `التصريح: ${permVal}`;
       document.getElementById("legalSummarySectionBadge").textContent = `السجل التجاري: ${crVal} • الرقم الضريبي: ${taxVal}`;
+
+      const vatText = vat.enabled
+        ? `ضريبة القيمة المضافة: ${vat.rate}% (${vat.includedInPrice ? "مشمولة في السعر" : "تُضاف عند الدفع"})`
+        : "ضريبة القيمة المضافة: ملغاة";
+      document.getElementById("vatTopBadge").textContent = vat.enabled ? `الضريبة: ${vat.rate}%` : "بدون ضريبة";
+      document.getElementById("vatTopBadge").className = vat.enabled ? "badge badge-available" : "badge badge-gold";
+      document.getElementById("vatStripBadge").textContent = vatText;
+      document.getElementById("vatStripBadge").className = vat.enabled ? "badge badge-available" : "badge badge-gold";
 
       const checkInTime = s.checkInTime || "14:00";
       const checkOutTime = s.checkOutTime || "12:00";
@@ -1892,7 +1937,7 @@
       document.getElementById("quickPhoneLink").href = `tel:${p1.replace(/[^\d+]/g, "")}`;
       document.getElementById("quickPhoneLabel").textContent = `الفرع 1: ${p1}`;
 
-      const map1 = buildMapLinks(h1.mapUrl, "28.4328,45.9708");
+      const map1 = buildMapLinks(h1.mapUrl || "https://maps.app.goo.gl/RsWWxz1LNxupQBXW8?g_st=iwb", "28.4328,45.9708");
       const map2 = buildMapLinks(h2.mapUrl, "28.4400,45.9600");
 
       document.getElementById("map1TitleDisplay").textContent = `خريطة ${h1.name || "درة الحفر 1"}`;
@@ -2000,6 +2045,7 @@
       const roomType = document.getElementById("roomTypeFilter")?.value || "all";
       const availFilter = document.getElementById("availabilityFilter")?.value || "all";
       const sortFilter = document.getElementById("priceSortFilter")?.value || "default";
+      const vat = getVatConfig();
 
       let list = Array.isArray(currentState.apartments) ? [...currentState.apartments] : [];
       if (activeBranchFilter !== "all") list = list.filter((a) => (a.branch || "درة الحفر 1") === activeBranchFilter);
@@ -2020,6 +2066,11 @@
         const kind = detectRoomKind(apt.content);
         const icon = getRoomContentIcon(kind);
         const imgKey = kind === "two-rooms-hall" ? "family" : (kind === "one-room-hall" ? "hall" : "single");
+        const displayPrice = getDisplayUnitPrice(apt.price);
+        const vatNote = !vat.enabled || vat.rate <= 0
+          ? "/ ليلة (بدون ضريبة)"
+          : (vat.includedInPrice ? `/ ليلة (شامل ${vat.rate}%)` : `/ ليلة (+${vat.rate}% ضريبة)`);
+
         const card = document.createElement("article");
         card.className = "unit-card";
 
@@ -2053,7 +2104,7 @@
         titleWrap.append(titleEl, typeEl);
         const priceEl = document.createElement("div");
         priceEl.className = "unit-price";
-        priceEl.innerHTML = `${Number(apt.price || 0).toLocaleString("en-US")} ر.س <small>/ ليلة</small>`;
+        priceEl.innerHTML = `${Number(displayPrice || 0).toLocaleString("en-US")} ر.س <small>${vatNote}</small>`;
         titleRow.append(titleWrap, priceEl);
         const descEl = document.createElement("p");
         descEl.className = "unit-desc";
@@ -2223,11 +2274,28 @@
       const nights = Math.max(1, Number(document.getElementById("editNightsCount").value || 1));
       const earlyCheckIn = document.getElementById("editEarlyCheckIn").checked;
       const earlyFee = Number(currentState.settings?.earlyCheckInFee || 50);
+      const vat = getVatConfig();
+
       const updatedList = getLocalBookings().map((b) => {
         if (String(b.booking_code) !== String(code)) return b;
         const unitObj = (currentState.apartments || []).find((u) => String(u.apartmentNumber) === String(b.apartment_number) && u.branch === b.branch);
         const nightRate = unitObj ? Number(unitObj.price || 0) : (Number(b.nights || 1) > 0 ? Math.round(Number(b.total_price || 0) / Number(b.nights || 1)) : 0);
-        const baseTotal = Math.max(0, nightRate * nights - Number(b.discount_amount || 0));
+        const subtotal = nightRate * nights;
+        const discountAmt = Math.min(subtotal, Number(b.discount_amount || 0));
+        const afterDiscount = Math.max(0, subtotal - discountAmt);
+        const earlyPart = earlyCheckIn ? earlyFee : 0;
+
+        let vatAmount = 0;
+        let finalTotal = afterDiscount + earlyPart;
+        if (vat.enabled && vat.rate > 0) {
+          if (vat.includedInPrice) {
+            vatAmount = Math.round(finalTotal - (finalTotal / (1 + vat.rate / 100)));
+          } else {
+            vatAmount = Math.round(finalTotal * (vat.rate / 100));
+            finalTotal = finalTotal + vatAmount;
+          }
+        }
+
         return {
           ...b,
           guest_name: document.getElementById("editGuestName").value.trim(),
@@ -2237,9 +2305,13 @@
           check_in_time: document.getElementById("editCheckInTime").value,
           check_out_time: document.getElementById("editCheckOutTime").value,
           early_check_in: earlyCheckIn,
-          early_check_in_fee: earlyCheckIn ? earlyFee : 0,
+          early_check_in_fee: earlyPart,
           booking_method: document.getElementById("editBookingMethod").value,
-          total_price: baseTotal + (earlyCheckIn ? earlyFee : 0)
+          vat_enabled: vat.enabled,
+          vat_rate: vat.rate,
+          vat_included: vat.includedInPrice,
+          vat_amount: vatAmount,
+          total_price: finalTotal
         };
       });
       currentBookings = updatedList; saveLocalBookings(updatedList);
@@ -2266,8 +2338,9 @@
       list.forEach((b, idx) => {
         const row = document.createElement("div"); row.className = "admin-booking-row";
         const earlyTag = b.early_check_in ? ` • حجز مبكر (+${formatSar(b.early_check_in_fee || 0)})` : "";
+        const vatTag = b.vat_enabled ? ` • ضريبة ${b.vat_rate || 15}%: ${formatSar(b.vat_amount || 0)}` : " • بدون ضريبة";
         const timeTag = ` • دخول: ${b.check_in_time || "-"} / خروج: ${b.check_out_time || "-"}`;
-        row.innerHTML = `<div><strong>${b.booking_code}</strong> • شقة <strong>${b.apartment_number}</strong> (${b.branch})<br/><span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الليالي: ${b.nights || 1}${timeTag}${earlyTag} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span></div>`;
+        row.innerHTML = `<div><strong>${b.booking_code}</strong> • شقة <strong>${b.apartment_number}</strong> (${b.branch})<br/><span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الليالي: ${b.nights || 1}${timeTag}${earlyTag}${vatTag} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span></div>`;
         const actions = document.createElement("div"); actions.style.display = "flex"; actions.style.gap = "6px"; actions.style.flexWrap = "wrap";
         const editBtn = document.createElement("button"); editBtn.type = "button"; editBtn.className = "btn btn-outline-gold btn-sm"; editBtn.textContent = "تعديل"; editBtn.onclick = () => openEditBookingModal(b.booking_code);
         actions.appendChild(editBtn);
@@ -2373,8 +2446,10 @@
 
       document.getElementById("adminCrNumber").value = s.crNumber || "7016156759";
       document.getElementById("adminTaxNumber").value = s.taxNumber || "302241582500003";
-      document.getElementById("adminLicenseNumber").value = s.licenseNumber || "10010221";
-      document.getElementById("adminPermitNumber").value = s.permitNumber || "CNDA6336";
+      document.getElementById("adminVatEnabled").value = s.vatEnabled !== false ? "true" : "false";
+      document.getElementById("adminVatRate").value = Number(s.vatRate ?? 15);
+      document.getElementById("adminVatIncludedInPrice").value = s.vatIncludedInPrice ? "true" : "false";
+
       document.getElementById("adminCheckInTime").value = s.checkInTime || "14:00";
       document.getElementById("adminCheckOutTime").value = s.checkOutTime || "12:00";
       document.getElementById("adminEarlyCheckInFee").value = Number(s.earlyCheckInFee ?? 50);
@@ -2408,7 +2483,7 @@
       document.getElementById("adminBranch2LogoUrl").value = h2.logoUrl || "";
       document.getElementById("adminBranch1LogoFile").value = "";
       document.getElementById("adminBranch2LogoFile").value = "";
-      document.getElementById("adminBranch1MapUrl").value = h1.mapUrl || "";
+      document.getElementById("adminBranch1MapUrl").value = h1.mapUrl || "https://maps.app.goo.gl/RsWWxz1LNxupQBXW8?g_st=iwb";
       document.getElementById("adminBranch2MapUrl").value = h2.mapUrl || "";
 
       renderAdminPromoOffersList(); renderAdminBookingsList(); renderAdminDiscountsList(); renderAdminPriceComparisonsGrid(currentState.priceComparisons); renderAdminMethodsList(); renderAdminUnitsList();
@@ -2444,8 +2519,9 @@
           ...(currentState.settings || {}),
           crNumber: document.getElementById("adminCrNumber").value.trim(),
           taxNumber: document.getElementById("adminTaxNumber").value.trim(),
-          licenseNumber: document.getElementById("adminLicenseNumber").value.trim(),
-          permitNumber: document.getElementById("adminPermitNumber").value.trim(),
+          vatEnabled: document.getElementById("adminVatEnabled").value === "true",
+          vatRate: Math.max(0, Math.min(100, Number(document.getElementById("adminVatRate").value ?? 15))),
+          vatIncludedInPrice: document.getElementById("adminVatIncludedInPrice").value === "true",
           checkInTime: document.getElementById("adminCheckInTime").value || "14:00",
           checkOutTime: document.getElementById("adminCheckOutTime").value || "12:00",
           earlyCheckInFee: Math.max(0, Number(document.getElementById("adminEarlyCheckInFee").value || 0)),
@@ -2467,7 +2543,7 @@
           branch2: { ...(currentState.hotels?.branch2 || {}), name: document.getElementById("adminBranch2Title").value.trim(), description: document.getElementById("adminBranch2Desc").value.trim(), contact: document.getElementById("adminBranch2Contact").value.trim(), phone: document.getElementById("adminBranch2Phone").value.trim(), whatsapp: document.getElementById("adminBranch2Whatsapp").value.trim(), logoUrl: logo2Data || document.getElementById("adminBranch2LogoUrl").value.trim(), mapUrl: document.getElementById("adminBranch2MapUrl").value.trim() }
         }
       };
-      await commitAndAutoExit(nextState, "تم حفظ البيانات الرسمية وأوقات الدخول والخروج والحجز المبكر والخروج تلقائياً.");
+      await commitAndAutoExit(nextState, "تم حفظ إعدادات الضريبة والبيانات الرسمية والخروج تلقائياً.");
     }
 
     function applyDiscountCode() {
@@ -2522,7 +2598,7 @@
       document.getElementById("bookingAptId").value = apt.id;
       document.getElementById("bookingModalTitle").textContent = `إتمام حجز شقة رقم ${apt.apartmentNumber}`;
       document.getElementById("summaryAptNumber").textContent = `شقة ${apt.apartmentNumber} — ${apt.branch || "درة الحفر 1"}`;
-      document.getElementById("summaryNightPrice").textContent = formatSar(apt.price);
+      document.getElementById("summaryNightPrice").textContent = formatSar(getDisplayUnitPrice(apt.price));
       document.getElementById("nightsCount").value = 1;
       document.getElementById("checkInDate").valueAsDate = new Date();
       document.getElementById("bookingCheckInTime").value = s.checkInTime || "14:00";
@@ -2554,11 +2630,25 @@
       }
       const earlyCheckIn = Boolean(document.getElementById("earlyCheckInCheckbox")?.checked);
       const earlyFee = earlyCheckIn ? Number(currentState.settings?.earlyCheckInFee ?? 50) : 0;
-      return { nights, subtotal, discountAmount, earlyCheckIn, earlyFee, finalTotal: Math.max(0, subtotal - discountAmount + earlyFee) };
+      const taxableBase = Math.max(0, subtotal - discountAmount + earlyFee);
+      const vat = getVatConfig();
+
+      let vatAmount = 0;
+      let finalTotal = taxableBase;
+      if (vat.enabled && vat.rate > 0) {
+        if (vat.includedInPrice) {
+          vatAmount = Math.round(taxableBase - (taxableBase / (1 + vat.rate / 100)));
+        } else {
+          vatAmount = Math.round(taxableBase * (vat.rate / 100));
+          finalTotal = taxableBase + vatAmount;
+        }
+      }
+
+      return { nights, subtotal, discountAmount, earlyCheckIn, earlyFee, vatEnabled: vat.enabled, vatRate: vat.rate, vatIncluded: vat.includedInPrice, vatAmount, finalTotal };
     }
 
     function updateBookingTotal() {
-      const { subtotal, discountAmount, earlyFee, finalTotal } = computeBookingTotals();
+      const { subtotal, discountAmount, earlyFee, vatEnabled, vatRate, vatIncluded, vatAmount, finalTotal } = computeBookingTotals();
       const inTime = document.getElementById("bookingCheckInTime").value || "14:00";
       const outTime = document.getElementById("bookingCheckOutTime").value || "12:00";
       document.getElementById("summaryCheckInOut").textContent = `${inTime} — ${outTime}`;
@@ -2572,13 +2662,24 @@
       if (appliedDiscount && discountAmount > 0) { discountRow.style.display = "flex"; document.getElementById("summaryDiscountLabel").textContent = `الخصم (${appliedDiscount.code}):`; document.getElementById("summaryDiscountAmount").textContent = `- ${formatSar(discountAmount)}`; }
       else discountRow.style.display = "none";
 
+      const vatRow = document.getElementById("summaryVatRow");
+      if (vatEnabled && vatRate > 0) {
+        vatRow.style.display = "flex";
+        document.getElementById("summaryVatLabel").textContent = vatIncluded
+          ? `ضريبة القيمة المضافة (${vatRate}% مشمولة):`
+          : `ضريبة القيمة المضافة (${vatRate}%):`;
+        document.getElementById("summaryVatAmount").textContent = vatIncluded ? formatSar(vatAmount) : `+ ${formatSar(vatAmount)}`;
+      } else {
+        vatRow.style.display = "none";
+      }
+
       document.getElementById("summaryTotalPrice").textContent = formatSar(finalTotal);
     }
 
     async function submitUnitBooking(e) {
       e.preventDefault();
       if (!selectedApartmentForBooking) return;
-      const { nights, discountAmount, earlyCheckIn, earlyFee, finalTotal } = computeBookingTotals();
+      const { nights, discountAmount, earlyCheckIn, earlyFee, vatEnabled, vatRate, vatIncluded, vatAmount, finalTotal } = computeBookingTotals();
       const bookingMethod = document.getElementById("selectedCheckoutMethod").value || "الدفع عند الاستقبال";
       const checkInDate = document.getElementById("checkInDate").value;
       const checkInTime = document.getElementById("bookingCheckInTime").value || "14:00";
@@ -2590,6 +2691,7 @@
         guestPhone: document.getElementById("guestPhone").value.trim(),
         bookingMethod, paymentDetails, nights, checkInDate, checkInTime, checkOutTime,
         earlyCheckIn, earlyCheckInFee: earlyFee,
+        vatEnabled, vatRate, vatIncluded, vatAmount,
         discountCode: appliedDiscount ? appliedDiscount.code : "",
         discountAmount, totalPrice: finalTotal
       };
@@ -2608,7 +2710,7 @@
       const bookingCode = `DH-${Date.now().toString().slice(-4)}${Math.floor(1000 + Math.random() * 9000)}`;
       const updatedUnits = currentState.apartments.map((u) => u.id === selectedApartmentForBooking.id ? { ...u, isAvailable: false } : u);
       const bookings = getLocalBookings();
-      bookings.unshift({ booking_code: bookingCode, apartment_number: selectedApartmentForBooking.apartmentNumber, branch: selectedApartmentForBooking.branch, guest_name: payload.guestName, guest_phone: payload.guestPhone, booking_method: bookingMethod, payment_details: paymentDetails, nights, check_in_date: checkInDate, check_in_time: checkInTime, check_out_time: checkOutTime, early_check_in: earlyCheckIn, early_check_in_fee: earlyFee, discount_code: payload.discountCode, discount_amount: payload.discountAmount, total_price: finalTotal, status: "confirmed" });
+      bookings.unshift({ booking_code: bookingCode, apartment_number: selectedApartmentForBooking.apartmentNumber, branch: selectedApartmentForBooking.branch, guest_name: payload.guestName, guest_phone: payload.guestPhone, booking_method: bookingMethod, payment_details: paymentDetails, nights, check_in_date: checkInDate, check_in_time: checkInTime, check_out_time: checkOutTime, early_check_in: earlyCheckIn, early_check_in_fee: earlyFee, vat_enabled: vatEnabled, vat_rate: vatRate, vat_included: vatIncluded, vat_amount: vatAmount, discount_code: payload.discountCode, discount_amount: payload.discountAmount, total_price: finalTotal, status: "confirmed" });
       currentBookings = bookings; saveLocalBookings(bookings);
       await persistState({ ...currentState, apartments: updatedUnits });
       closeBookingModal(); document.getElementById("bookingForm").reset(); clearDiscountCode();
@@ -2636,7 +2738,8 @@
     function renderFoundBookingCard(found) {
       const earlyRow = found.early_check_in ? `<div class="summary-row" style="color:#7dd3fc;"><span>حجز مبكر:</span><strong>+ ${formatSar(found.early_check_in_fee || 0)}</strong></div>` : "";
       const discountRow = found.discount_code ? `<div class="summary-row" style="color:#6ee7b7;"><span>كود الخصم (${found.discount_code}):</span><strong>- ${formatSar(found.discount_amount || 0)}</strong></div>` : "";
-      return `<div class="summary-box" style="margin:0;"><div class="summary-row"><span>رقم الحجز:</span><strong>${found.booking_code}</strong></div><div class="summary-row"><span>الشقة:</span><strong>${found.apartment_number} (${found.branch})</strong></div><div class="summary-row"><span>العميل:</span><strong>${found.guest_name}</strong></div><div class="summary-row"><span>الدخول / الخروج:</span><strong>${found.check_in_time || "14:00"} — ${found.check_out_time || "12:00"}</strong></div>${earlyRow}${discountRow}<div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(found.total_price)}</strong></div><div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;"><button type="button" class="btn btn-outline-gold btn-sm" onclick="openEditBookingModal('${found.booking_code}')">✏️ تعديل الحجز</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingByCode('${found.booking_code}', true)">🗑️ حذف الحجز</button></div></div>`;
+      const vatRow = found.vat_enabled ? `<div class="summary-row" style="color:var(--gold-bright);"><span>ضريبة القيمة المضافة (${found.vat_rate || 15}%):</span><strong>${formatSar(found.vat_amount || 0)}</strong></div>` : "";
+      return `<div class="summary-box" style="margin:0;"><div class="summary-row"><span>رقم الحجز:</span><strong>${found.booking_code}</strong></div><div class="summary-row"><span>الشقة:</span><strong>${found.apartment_number} (${found.branch})</strong></div><div class="summary-row"><span>العميل:</span><strong>${found.guest_name}</strong></div><div class="summary-row"><span>الدخول / الخروج:</span><strong>${found.check_in_time || "14:00"} — ${found.check_out_time || "12:00"}</strong></div>${earlyRow}${discountRow}${vatRow}<div class="summary-row"><span>الإجمالي النهائي:</span><strong>${formatSar(found.total_price)}</strong></div><div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;"><button type="button" class="btn btn-outline-gold btn-sm" onclick="openEditBookingModal('${found.booking_code}')">✏️ تعديل الحجز</button><button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingByCode('${found.booking_code}', true)">🗑️ حذف الحجز</button></div></div>`;
     }
 
     async function lookupBookingFromBox(silent = false) {
