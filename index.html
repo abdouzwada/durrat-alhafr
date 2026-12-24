@@ -257,17 +257,22 @@
     .hero h1 span { color: var(--gold-bright); }
     .hero p { color: var(--text-secondary); margin-bottom: 22px; font-size: 1rem; font-weight: 600; }
 
-    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+    /* لوحة مبسطة على الموقع الرئيسي */
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
     .stat-box {
-      background: rgba(7, 11, 20, 0.72);
+      background: rgba(7, 11, 20, 0.68);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
-      padding: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       transition: border-color 0.2s ease;
     }
     .stat-box:hover { border-color: var(--border-gold); }
-    .stat-num { font-size: 1.55rem; font-weight: 900; color: var(--gold-bright); }
-    .stat-label { font-size: 0.82rem; color: var(--text-muted); font-weight: 600; }
+    .stat-num { font-size: 1.35rem; font-weight: 900; color: var(--gold-bright); line-height: 1; }
+    .stat-label { font-size: 0.82rem; color: var(--text-secondary); font-weight: 700; }
 
     .lookup-card h2 { font-size: 1.24rem; font-weight: 800; color: var(--gold-bright); margin-bottom: 6px; }
     .lookup-card p { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px; }
@@ -325,6 +330,47 @@
     .badge-available { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.36); }
     .badge-booked { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.36); }
     .badge-gold { background: var(--gold-soft); color: var(--gold-bright); border: 1px solid var(--border-gold); }
+
+    /* لوحة التحكم الكاملة (مخفية افتراضياً وتُفتح من الشريط العلوي) */
+    #adminDashboardView { display: none; padding: 26px 0 40px; }
+    #adminDashboardView.active { display: block; }
+    .admin-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .admin-kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+    .admin-kpi-num { font-size: 1.7rem; font-weight: 900; color: var(--gold-bright); }
+    .admin-kpi-label { font-size: 0.85rem; color: var(--text-muted); font-weight: 700; }
+    .admin-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 22px; }
+    .admin-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .admin-panel h3 { color: var(--gold-bright); font-size: 1.1rem; font-weight: 800; margin-bottom: 12px; }
+    .admin-table-wrap { overflow-x: auto; }
+    table.admin-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.admin-table th, table.admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: start;
+      white-space: nowrap;
+    }
+    table.admin-table th { color: var(--gold-bright); font-weight: 800; background: rgba(7, 11, 20, 0.55); }
+    .unit-chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .unit-mini-chip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.65);
+    }
+    .unit-mini-chip.avail { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .unit-mini-chip.booked { color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
 
     .offers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
 
@@ -496,7 +542,6 @@
 
     .unit-card:hover { transform: translateY(-5px); border-color: var(--border-gold); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48); }
 
-    /* صورة متوسطة احترافية مع ترميز فندقي */
     .unit-img-wrap {
       position: relative;
       height: 192px;
@@ -537,7 +582,6 @@
       font-size: 0.78rem;
       font-weight: 900;
       color: var(--gold-bright);
-      letter-spacing: 0.3px;
     }
 
     .unit-code-ribbon {
@@ -592,13 +636,7 @@
     .unit-price small { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
     .unit-desc { font-size: 0.84rem; color: var(--text-secondary); }
 
-    /* شارة المرافق الفندقية المضمنة في كل وحدة */
-    .unit-amenities {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      padding-top: 4px;
-    }
+    .unit-amenities { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
     .amenity-chip {
       font-size: 0.72rem;
       font-weight: 700;
@@ -689,7 +727,7 @@
     .toast { background: var(--bg-elevated); border: 1px solid var(--border-gold); border-inline-start: 4px solid var(--gold-bright); color: var(--text-primary); padding: 12px 16px; border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 600; box-shadow: var(--shadow-luxury); }
 
     @media (max-width: 1100px) {
-      .hero-grid, .offers-grid, .branches-info-grid, .maps-grid, .filter-bar, .form-grid-2 { grid-template-columns: 1fr; }
+      .hero-grid, .offers-grid, .branches-info-grid, .maps-grid, .filter-bar, .form-grid-2, .admin-kpis, .admin-grid-2 { grid-template-columns: 1fr; }
       .room-content-shortcuts { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
@@ -715,12 +753,50 @@
         <button type="button" class="btn btn-ghost btn-sm" id="navH2Btn" onclick="selectHotelDynamically('درة الحفر 2')">🏨 درة الحفر 2 (12)</button>
         <button type="button" class="btn btn-ghost btn-sm" id="navOffersBtn" onclick="scrollToSection('offersSection')">🎁 العروض والخصومات</button>
         <button type="button" class="btn btn-outline-gold btn-sm" id="navCancelBtn" onclick="openCancelModal()">إلغاء حجز عميل</button>
+        <button type="button" class="btn btn-outline-gold btn-sm" id="toggleAdminBtn" onclick="toggleAdminDashboard()">📊 لوحة التحكم</button>
         <button type="button" class="btn btn-gold btn-sm" id="langToggleBtn" onclick="toggleLanguage()">🌐 English</button>
       </nav>
     </div>
   </header>
 
   <div class="toast-container" id="toastContainer"></div>
+
+  <!-- لوحة التحكم الكاملة (تفاصيل المتاح والمحجوز والحجوزات) -->
+  <section id="adminDashboardView">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" id="adminTitle">لوحة التحكم — تفاصيل الغرف المتاحة والمحجوزة</h2>
+        <button type="button" class="btn btn-gold btn-sm" onclick="toggleAdminDashboard(false)">← العودة للموقع</button>
+      </div>
+
+      <div class="admin-kpis" id="adminKpisGrid"></div>
+
+      <div class="admin-grid-2">
+        <div class="admin-panel" id="adminBranch1Panel"></div>
+        <div class="admin-panel" id="adminBranch2Panel"></div>
+      </div>
+
+      <div class="admin-panel">
+        <h3 id="adminBookingsTitle">سجل الحجوزات النشطة وتفاصيل العملاء</h3>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>رمز الحجز</th>
+                <th>الفرع</th>
+                <th>الشقة</th>
+                <th>العميل</th>
+                <th>الجوال</th>
+                <th>الإجمالي</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <main id="publicView">
     <div class="container top-notices">
@@ -767,10 +843,11 @@
             <button type="button" class="btn btn-gold" id="heroBtnH1" onclick="selectHotelDynamically('درة الحفر 1')">🏢 شقق درة الحفر 1</button>
             <button type="button" class="btn btn-outline-gold" id="heroBtnH2" onclick="selectHotelDynamically('درة الحفر 2')">🏨 شقق درة الحفر 2</button>
           </div>
+          <!-- لوحة مبسطة جداً على الموقع الرئيسي -->
           <div class="hero-stats">
-            <div class="stat-box"><div class="stat-num" id="statTotalUnits">0</div><div class="stat-label" id="statTotalLabel">إجمالي الشقق المخدومة</div></div>
-            <div class="stat-box"><div class="stat-num" id="statAvailableUnits">0</div><div class="stat-label" id="statAvailableLabel">وحدات متاحة للحجز الآن</div></div>
-            <div class="stat-box"><div class="stat-num" id="statBookedUnits">0</div><div class="stat-label" id="statBookedLabel">وحدات محجوزة حالياً</div></div>
+            <div class="stat-box"><span class="stat-label" id="statTotalLabel">إجمالي الغرف</span><span class="stat-num" id="statTotalUnits">0</span></div>
+            <div class="stat-box"><span class="stat-label" id="statAvailableLabel">متاح</span><span class="stat-num" id="statAvailableUnits" style="color:#6ee7b7;">0</span></div>
+            <div class="stat-box"><span class="stat-label" id="statBookedLabel">محجوز</span><span class="stat-num" id="statBookedUnits" style="color:#fca5a5;">0</span></div>
           </div>
         </div>
 
@@ -1033,11 +1110,10 @@
 
   <script>
     const LANG_STORAGE_KEY = "durra_site_lang_v1";
-    const STORAGE_UNITS_KEY = "durra_units_v23";
-    const STORAGE_BOOKINGS_KEY = "durra_bookings_v23";
-    const STORAGE_CHAT_KEY = "durra_chat_v23";
+    const STORAGE_UNITS_KEY = "durra_units_v24";
+    const STORAGE_BOOKINGS_KEY = "durra_bookings_v24";
+    const STORAGE_CHAT_KEY = "durra_chat_v24";
 
-    // صور SVG متوسطة احترافية مدمجة (لا تعتمد على الإنترنت) مع ترميز فندقي لكل فئة
     function createHotelRoomSvg({ code, tier, title, specs, accent = "#d4af37", layout = "single" }) {
       const scene = layout === "family"
         ? `
@@ -1086,62 +1162,20 @@
     }
 
     const ROOM_MEDIA_CODES = {
-      "DH1-STD-TWIN": {
-        code: "DH1-STD-TWIN",
-        tier: "EXEC / TWIN",
-        layout: "single",
-        image: createHotelRoomSvg({ code: "DH1-STD-TWIN", tier: "EXEC / TWIN", title: "Twin Suite", specs: "AC • Wi-Fi • Bath", layout: "single" }),
-        amenities: { ar: ["واي فاي سريع", "تكييف مركزي", "دورة مياه خاصة", "شاشة ذكية"], en: ["Fast Wi-Fi", "Central AC", "Private Bath", "Smart TV"] }
-      },
-      "DH1-DLX-1BR": {
-        code: "DH1-DLX-1BR",
-        tier: "DLX / 1BR+HALL",
-        layout: "hall",
-        image: createHotelRoomSvg({ code: "DH1-DLX-1BR", tier: "DLX / 1BR+HALL", title: "1BR + Lounge", specs: "Wi-Fi • Coffee • TV", layout: "hall" }),
-        amenities: { ar: ["صالة استقبال", "واي فاي سريع", "ركن قهوة", "خدمة غرف"], en: ["Lounge", "Fast Wi-Fi", "Coffee Corner", "Room Service"] }
-      },
-      "DH1-KIT-1BR": {
-        code: "DH1-KIT-1BR",
-        tier: "PRM / 1BR+KIT",
-        layout: "hall",
-        image: createHotelRoomSvg({ code: "DH1-KIT-1BR", tier: "PRM / 1BR+KIT", title: "1BR + Kitchen", specs: "Kitchenette • Wi-Fi", layout: "hall" }),
-        amenities: { ar: ["مطبخ متكامل", "ثلاجة وميكروويف", "واي فاي", "صالة معيشة"], en: ["Kitchenette", "Fridge & Micro", "Wi-Fi", "Living Area"] }
-      },
-      "DH1-FAM-2BR": {
-        code: "DH1-FAM-2BR",
-        tier: "FAM / 2BR+KIT",
-        layout: "family",
-        image: createHotelRoomSvg({ code: "DH1-FAM-2BR", tier: "FAM / 2BR+KIT", title: "Family 2BR Suite", specs: "2BR • Hall • Kitchen", layout: "family" }),
-        amenities: { ar: ["غرفتان عائليتان", "صالة واسعة", "مطبخ مجهز", "غسالة ملابس"], en: ["2 Bedrooms", "Spacious Hall", "Full Kitchen", "Washer"] }
-      },
-      "DH2-STD-RM": {
-        code: "DH2-STD-RM",
-        tier: "STD / ROOM",
-        layout: "single",
-        image: createHotelRoomSvg({ code: "DH2-STD-RM", tier: "STD / ROOM", title: "Standard Room", specs: "AC • Wi-Fi • Bath", layout: "single" }),
-        amenities: { ar: ["تكييف بارد", "واي فاي", "دورة مياه", "إقامة هادئة"], en: ["AC", "Wi-Fi", "En-suite Bath", "Quiet Stay"] }
-      },
-      "DH2-DLX-1BR": {
-        code: "DH2-DLX-1BR",
-        tier: "DLX / 1BR+BATH",
-        layout: "hall",
-        image: createHotelRoomSvg({ code: "DH2-DLX-1BR", tier: "DLX / 1BR+BATH", title: "1BR + Lounge", specs: "AC • Wi-Fi • Bath", layout: "hall" }),
-        amenities: { ar: ["غرفة + صالة", "دورة مياه", "واي فاي", "تلفاز"], en: ["1BR + Hall", "Bath", "Wi-Fi", "TV"] }
-      },
-      "DH2-FAM-2BR": {
-        code: "DH2-FAM-2BR",
-        tier: "FAM / 2BR",
-        layout: "family",
-        image: createHotelRoomSvg({ code: "DH2-FAM-2BR", tier: "FAM / 2BR", title: "2BR Residence", specs: "2BR • Wi-Fi • Bath", layout: "family" }),
-        amenities: { ar: ["غرفتان", "مناسب للعائلات", "واي فاي", "تكييف شامل"], en: ["2 Bedrooms", "Family Ready", "Wi-Fi", "Full AC"] }
-      }
+      "DH1-STD-TWIN": { code: "DH1-STD-TWIN", tier: "EXEC / TWIN", image: createHotelRoomSvg({ code: "DH1-STD-TWIN", tier: "EXEC / TWIN", title: "Twin Suite", specs: "AC • Wi-Fi • Bath", layout: "single" }), amenities: { ar: ["واي فاي سريع", "تكييف مركزي", "دورة مياه خاصة", "شاشة ذكية"], en: ["Fast Wi-Fi", "Central AC", "Private Bath", "Smart TV"] } },
+      "DH1-DLX-1BR": { code: "DH1-DLX-1BR", tier: "DLX / 1BR+HALL", image: createHotelRoomSvg({ code: "DH1-DLX-1BR", tier: "DLX / 1BR+HALL", title: "1BR + Lounge", specs: "Wi-Fi • Coffee • TV", layout: "hall" }), amenities: { ar: ["صالة استقبال", "واي فاي سريع", "ركن قهوة", "خدمة غرف"], en: ["Lounge", "Fast Wi-Fi", "Coffee Corner", "Room Service"] } },
+      "DH1-KIT-1BR": { code: "DH1-KIT-1BR", tier: "PRM / 1BR+KIT", image: createHotelRoomSvg({ code: "DH1-KIT-1BR", tier: "PRM / 1BR+KIT", title: "1BR + Kitchen", specs: "Kitchenette • Wi-Fi", layout: "hall" }), amenities: { ar: ["مطبخ متكامل", "ثلاجة وميكروويف", "واي فاي", "صالة معيشة"], en: ["Kitchenette", "Fridge & Micro", "Wi-Fi", "Living Area"] } },
+      "DH1-FAM-2BR": { code: "DH1-FAM-2BR", tier: "FAM / 2BR+KIT", image: createHotelRoomSvg({ code: "DH1-FAM-2BR", tier: "FAM / 2BR+KIT", title: "Family 2BR Suite", specs: "2BR • Hall • Kitchen", layout: "family" }), amenities: { ar: ["غرفتان عائليتان", "صالة واسعة", "مطبخ مجهز", "غسالة ملابس"], en: ["2 Bedrooms", "Spacious Hall", "Full Kitchen", "Washer"] } },
+      "DH2-STD-RM": { code: "DH2-STD-RM", tier: "STD / ROOM", image: createHotelRoomSvg({ code: "DH2-STD-RM", tier: "STD / ROOM", title: "Standard Room", specs: "AC • Wi-Fi • Bath", layout: "single" }), amenities: { ar: ["تكييف بارد", "واي فاي", "دورة مياه", "إقامة هادئة"], en: ["AC", "Wi-Fi", "En-suite Bath", "Quiet Stay"] } },
+      "DH2-DLX-1BR": { code: "DH2-DLX-1BR", tier: "DLX / 1BR+BATH", image: createHotelRoomSvg({ code: "DH2-DLX-1BR", tier: "DLX / 1BR+BATH", title: "1BR + Lounge", specs: "AC • Wi-Fi • Bath", layout: "hall" }), amenities: { ar: ["غرفة + صالة", "دورة مياه", "واي فاي", "تلفاز"], en: ["1BR + Hall", "Bath", "Wi-Fi", "TV"] } },
+      "DH2-FAM-2BR": { code: "DH2-FAM-2BR", tier: "FAM / 2BR", image: createHotelRoomSvg({ code: "DH2-FAM-2BR", tier: "FAM / 2BR", title: "2BR Residence", specs: "2BR • Wi-Fi • Bath", layout: "family" }), amenities: { ar: ["غرفتان", "مناسب للعائلات", "واي فاي", "تكييف شامل"], en: ["2 Bedrooms", "Family Ready", "Wi-Fi", "Full AC"] } }
     };
 
-    const LANG_STORAGE_KEY_MAIN = LANG_STORAGE_KEY;
     const I18N = {
       ar: {
         docTitle: "درة الحفر للشقق المخدومة | منصة إقامة فندقية وحجز مباشر",
-        langBtn: "🌐 English", brandPrefix: "درة", brandSuffix: "الحفر للشقق المخدومة",
+        langBtn: "🌐 English", adminBtn: "📊 لوحة التحكم",
+        brandPrefix: "درة", brandSuffix: "الحفر للشقق المخدومة",
         brandSub: "إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2",
         crBadge: "السجل التجاري: 7016156759", taxBadge: "الرقم الضريبي: 302241582500003",
         vatBadge: "شامل الضريبة", vatStrip: "الأسعار شاملة لضريبة القيمة المضافة (15%)",
@@ -1155,7 +1189,7 @@
         heroPill: "✦ إقامة فندقية مخدومة بمعايير عصرية", heroHighlight: "درة الحفر للشقق المخدومة", heroSuffix: "أرقام الشقق والأسعار",
         heroDesc: "اختر وحدتك واستمتع بإقامة مميزة وباقات من الخصومات الأسبوعية والشهرية والعروض اليومية التي تناسب فترة إقامتك.",
         heroBtnH1: "🏢 شقق درة الحفر 1", heroBtnH2: "🏨 شقق درة الحفر 2",
-        statTotal: "إجمالي الشقق المخدومة", statAvail: "وحدات متاحة للحجز الآن", statBooked: "وحدات محجوزة حالياً",
+        statTotal: "إجمالي الغرف", statAvail: "متاح", statBooked: "محجوز",
         lookupTitle: "استعلام وتعديل وإلغاء الحجز", lookupDesc: "أدخل رقم الحجز (مثال: DH-1001) أو رقم الجوال للتحقق من تفاصيل حجزك أو إلغائه.",
         lookupLabel: "رقم الحجز أو رقم الجوال", lookupPlaceholder: "مثال: DH-1001 أو 0500000000", lookupBtn: "بحث عن الحجز",
         offersTitle: "العروض اليومية وباقات الخصم الأسبوعي والشهري",
@@ -1186,7 +1220,8 @@
       },
       en: {
         docTitle: "Durrat Al-Hafar Serviced Apartments | Direct Hotel Booking",
-        langBtn: "🌐 العربية", brandPrefix: "Durrat", brandSuffix: "Al-Hafar Serviced Apartments",
+        langBtn: "🌐 العربية", adminBtn: "📊 Dashboard",
+        brandPrefix: "Durrat", brandSuffix: "Al-Hafar Serviced Apartments",
         brandSub: "Modern serviced living • Durrat Al-Hafar 1 & Durrat Al-Hafar 2",
         crBadge: "CR: 7016156759", taxBadge: "VAT ID: 302241582500003",
         vatBadge: "VAT Included", vatStrip: "Rates include 15% VAT",
@@ -1200,7 +1235,7 @@
         heroPill: "✦ Serviced hospitality built for comfort", heroHighlight: "Durrat Al-Hafar Serviced Apartments", heroSuffix: "Units & Direct Rates",
         heroDesc: "Choose your apartment and enjoy direct booking rates, weekly & monthly packages, and daily promotions.",
         heroBtnH1: "🏢 Durrat Al-Hafar 1", heroBtnH2: "🏨 Durrat Al-Hafar 2",
-        statTotal: "Total Apartments", statAvail: "Available Now", statBooked: "Currently Booked",
+        statTotal: "Total Rooms", statAvail: "Available", statBooked: "Booked",
         lookupTitle: "Lookup & Cancel Booking", lookupDesc: "Enter your booking code (e.g. DH-1001) or mobile number to verify or cancel.",
         lookupLabel: "Booking Code or Mobile", lookupPlaceholder: "e.g. DH-1001 or 0500000000", lookupBtn: "Find Booking",
         offersTitle: "Daily Offers, Weekly & Monthly Packages",
@@ -1289,10 +1324,7 @@
     function loadUnits() {
       try {
         const raw = localStorage.getItem(STORAGE_UNITS_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length) return parsed;
-        }
+        if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed) && parsed.length) return parsed; }
       } catch {}
       const def = buildDefaultUnits();
       localStorage.setItem(STORAGE_UNITS_KEY, JSON.stringify(def));
@@ -1305,7 +1337,7 @@
     function getChat() { try { return JSON.parse(localStorage.getItem(STORAGE_CHAT_KEY) || "[]"); } catch { return []; } }
     function saveChat(list) { localStorage.setItem(STORAGE_CHAT_KEY, JSON.stringify(list)); }
 
-    let currentLang = localStorage.getItem(LANG_STORAGE_KEY_MAIN) === "en" ? "en" : "ar";
+    let currentLang = localStorage.getItem(LANG_STORAGE_KEY) === "en" ? "en" : "ar";
     let units = loadUnits();
     let activeBranchFilter = "all";
     let activeOfferFilter = "all";
@@ -1323,8 +1355,76 @@
       setTimeout(() => el.remove(), 3500);
     };
 
-    function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
-    function selectHotelDynamically(branch) { setBranchFilter(branch); scrollToSection("unitsShowcaseSection"); }
+    function toggleAdminDashboard(force) {
+      const dash = document.getElementById("adminDashboardView");
+      const pub = document.getElementById("publicView");
+      const show = typeof force === "boolean" ? force : !dash.classList.contains("active");
+      dash.classList.toggle("active", show);
+      pub.style.display = show ? "none" : "block";
+      if (show) renderAdminDashboard();
+    }
+
+    function renderAdminDashboard() {
+      const bookings = getBookings();
+      const total = units.length;
+      const avail = units.filter((u) => u.isAvailable).length;
+      const booked = total - avail;
+      const revenue = bookings.reduce((s, b) => s + Number(b.total_price || 0), 0);
+
+      document.getElementById("adminKpisGrid").innerHTML = `
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${total}</div><div class="admin-kpi-label">${currentLang === "en" ? "Total Rooms" : "إجمالي الغرف"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num" style="color:#6ee7b7;">${avail}</div><div class="admin-kpi-label">${currentLang === "en" ? "Available Rooms" : "الغرف المتاحة"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num" style="color:#fca5a5;">${booked}</div><div class="admin-kpi-label">${currentLang === "en" ? "Booked Rooms" : "الغرف المحجوزة"}</div></div>
+        <div class="admin-kpi-card"><div class="admin-kpi-num">${formatSar(revenue)}</div><div class="admin-kpi-label">${currentLang === "en" ? "Active Bookings Value" : "قيمة الحجوزات النشطة"}</div></div>
+      `;
+
+      const renderBranchPanel = (branchName, targetId) => {
+        const list = units.filter((u) => u.branch === branchName);
+        const av = list.filter((u) => u.isAvailable);
+        const bk = list.filter((u) => !u.isAvailable);
+        document.getElementById(targetId).innerHTML = `
+          <h3>${branchName} — ${currentLang === "en" ? `Total ${list.length} | Avail ${av.length} | Booked ${bk.length}` : `الإجمالي ${list.length} | متاح ${av.length} | محجوز ${bk.length}`}</h3>
+          <div style="font-size:0.84rem;color:#6ee7b7;font-weight:700;">${currentLang === "en" ? "Available Units:" : "المتاحة بالتفصيل:"}</div>
+          <div class="unit-chip-list">${av.map((u) => `<span class="unit-mini-chip avail">${u.apartmentNumber} (${u.price} ر.س)</span>`).join("") || "-"}</div>
+          <div style="font-size:0.84rem;color:#fca5a5;font-weight:700;margin-top:10px;">${currentLang === "en" ? "Booked Units:" : "المحجوزة بالتفصيل:"}</div>
+          <div class="unit-chip-list">${bk.map((u) => `<span class="unit-mini-chip booked">${u.apartmentNumber}</span>`).join("") || "-"}</div>
+        `;
+      };
+      renderBranchPanel("درة الحفر 1", "adminBranch1Panel");
+      renderBranchPanel("درة الحفر 2", "adminBranch2Panel");
+
+      const tbody = document.getElementById("adminBookingsTbody");
+      tbody.innerHTML = bookings.length ? "" : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">${currentLang === "en" ? "No active bookings." : "لا توجد حجوزات نشطة حالياً."}</td></tr>`;
+      bookings.forEach((b) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${b.booking_code}</strong></td>
+          <td>${b.branch}</td>
+          <td>${b.apartment_number}</td>
+          <td>${b.guest_name}</td>
+          <td>${b.guest_phone}</td>
+          <td>${formatSar(b.total_price)}</td>
+          <td><button type="button" class="btn btn-danger btn-sm" onclick="adminReleaseBooking('${b.booking_code}')">${currentLang === "en" ? "Release" : "تحرير"}</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function adminReleaseBooking(code) {
+      const list = getBookings();
+      const found = list.find((b) => b.booking_code === code);
+      if (!found) return;
+      saveBookings(list.filter((b) => b.booking_code !== code));
+      units = units.map((u) => (u.apartmentNumber === found.apartment_number && u.branch === found.branch ? { ...u, isAvailable: true } : u));
+      saveUnits(units);
+      updateBadgesAndStats();
+      renderFilteredUnits();
+      renderAdminDashboard();
+      showToast(currentLang === "en" ? `Released ${found.apartment_number}` : `تم تحرير شقة ${found.apartment_number}`);
+    }
+
+    function scrollToSection(id) { toggleAdminDashboard(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); }
+    function selectHotelDynamically(branch) { toggleAdminDashboard(false); setBranchFilter(branch); scrollToSection("unitsShowcaseSection"); }
 
     function setBranchFilter(branch) {
       activeBranchFilter = branch;
@@ -1473,6 +1573,7 @@
       document.title = t("docTitle");
 
       document.getElementById("langToggleBtn").textContent = t("langBtn");
+      document.getElementById("toggleAdminBtn").textContent = t("adminBtn");
       document.getElementById("brandPrefix").textContent = t("brandPrefix");
       document.getElementById("siteBrandTitleSuffix").textContent = t("brandSuffix");
       document.getElementById("siteBrandSub").textContent = t("brandSub");
@@ -1576,12 +1677,13 @@
       updateBadgesAndStats();
       renderOffers();
       renderFilteredUnits();
+      if (document.getElementById("adminDashboardView").classList.contains("active")) renderAdminDashboard();
       if (selectedUnit) updateBookingTotal();
     }
 
     function toggleLanguage() {
       currentLang = currentLang === "ar" ? "en" : "ar";
-      localStorage.setItem(LANG_STORAGE_KEY_MAIN, currentLang);
+      localStorage.setItem(LANG_STORAGE_KEY, currentLang);
       applyLanguageUI();
     }
 
