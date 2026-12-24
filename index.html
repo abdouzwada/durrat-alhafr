@@ -78,7 +78,7 @@
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       box-shadow: 0 10px 28px rgba(212, 175, 55, 0.32);
       cursor: pointer;
       user-select: none;
@@ -90,8 +90,8 @@
       color: var(--gold-bright);
       cursor: pointer;
       user-select: none;
-      padding: 0 3px;
-      border-bottom: 1px dashed rgba(247, 228, 158, 0.55);
+      padding: 0 2px;
+      border-bottom: 1px dashed rgba(247, 228, 158, 0.45);
       transition: color 0.2s ease, border-color 0.2s ease;
     }
 
@@ -146,6 +146,39 @@
 
     .top-notices { padding-top: 16px; display: flex; flex-direction: column; gap: 12px; }
 
+    .legal-registry-bar {
+      background: rgba(13, 20, 36, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .legal-registry-items {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .legal-chip {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-bright);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      direction: ltr;
+      display: inline-block;
+    }
+
     .furnished-banner {
       background: linear-gradient(125deg, rgba(212, 175, 55, 0.18), rgba(17, 25, 45, 0.92) 55%, rgba(14, 21, 38, 0.96));
       border: 1px solid var(--border-gold);
@@ -165,6 +198,13 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .banner-actions-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -451,8 +491,8 @@
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    .unit-img-wrap { position: relative; height: 170px; background: #0a0f1c; overflow: hidden; }
-    .unit-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.94; }
+    .unit-img-wrap { position: relative; height: 178px; background: #182338; overflow: hidden; }
+    .unit-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.98; }
 
     .unit-hotel-crest {
       position: absolute;
@@ -650,7 +690,6 @@
     .modal-body { padding: 22px; overflow-y: auto; }
     .form-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
     .form-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .form-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
 
     .admin-panel-box {
       background: rgba(7, 11, 20, 0.65);
@@ -675,13 +714,7 @@
       font-size: 0.85rem;
     }
 
-    .admin-bookings-list, .admin-units-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 380px;
-      overflow-y: auto;
-    }
+    .admin-bookings-list, .admin-units-list { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; }
 
     .admin-booking-row {
       background: var(--bg-card);
@@ -707,22 +740,9 @@
       align-items: center;
     }
 
-    .summary-box {
-      background: rgba(7, 11, 20, 0.78);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin: 14px 0;
-    }
-
+    .summary-box { background: rgba(7, 11, 20, 0.78); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; margin: 14px 0; }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.9rem; }
-    .summary-row:last-child {
-      margin-bottom: 0;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-      font-weight: 900;
-      color: var(--gold-bright);
-    }
+    .summary-row:last-child { margin-bottom: 0; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-weight: 900; color: var(--gold-bright); }
 
     .marquee-footer {
       position: fixed;
@@ -748,22 +768,23 @@
       display: flex;
       align-items: center;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .marquee-track-wrap { flex: 1; overflow: hidden; }
+    .marquee-track-wrap { flex: 1; overflow: hidden; direction: ltr; }
     .marquee-track {
       display: inline-block;
       white-space: nowrap;
-      padding-right: 100%;
-      animation: marqueeScroll 26s linear infinite;
+      animation: marqueeScrollRtl 24s linear infinite;
       font-weight: 700;
       font-size: 0.9rem;
       color: var(--gold-bright);
+      direction: rtl;
     }
 
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(100%); }
+    @keyframes marqueeScrollRtl {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
     }
 
     .toast-container {
@@ -790,7 +811,7 @@
     }
 
     @media (max-width: 1100px) {
-      .hero-grid, .branches-info-grid, .maps-grid, .room-content-shortcuts, .filter-bar, .form-grid-2, .form-grid-3, .form-grid-5 { grid-template-columns: 1fr; }
+      .hero-grid, .branches-info-grid, .maps-grid, .room-content-shortcuts, .filter-bar, .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
       .admin-unit-row { grid-template-columns: 1fr; }
     }
   </style>
@@ -799,10 +820,10 @@
   <header class="topbar" id="top">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-crest" id="durraCrestTrigger" onclick="handleDurraTripleClick()" title="انقر على درة 3 مرات لفتح لوحة التحكم">درة</div>
+        <div class="brand-crest" id="durraCrestTrigger" onclick="handleDurraTripleClick()" title="درة الحفر">درة</div>
         <div>
           <a href="#top" class="brand-title">
-            <span class="durra-triple-word" id="durraWordTrigger" onclick="event.preventDefault(); handleDurraTripleClick();" title="انقر 3 مرات متتالية لفتح لوحة التحكم">درة</span> <span id="siteBrandTitleSuffix">الحفر للشقق المخدومة</span>
+            <span class="durra-triple-word" id="durraWordTrigger" onclick="event.preventDefault(); handleDurraTripleClick();">درة</span> <span id="siteBrandTitleSuffix">الحفر للشقق المخدومة</span>
           </a>
           <span class="brand-sub" id="siteBrandSub">إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2</span>
         </div>
@@ -811,7 +832,7 @@
       <nav class="nav-actions">
         <button type="button" class="btn btn-ghost btn-sm" id="navH1Btn" onclick="selectHotelDynamically('درة الحفر 1')">درة الحفر 1 (36)</button>
         <button type="button" class="btn btn-ghost btn-sm" id="navH2Btn" onclick="selectHotelDynamically('درة الحفر 2')">درة الحفر 2 (18)</button>
-        <button type="button" class="btn btn-ghost btn-sm" id="navMapsBtn" onclick="scrollToSection('mapsSection')">📍 الخرائط</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="scrollToSection('mapsSection')">الخرائط</button>
         <button type="button" class="btn btn-outline-gold btn-sm" onclick="openCancelModal()">إلغاء حجز عميل</button>
       </nav>
     </div>
@@ -821,14 +842,29 @@
 
   <main id="publicView">
     <div class="container top-notices">
+      <div class="legal-registry-bar" id="legalRegistryBar">
+        <div class="legal-registry-items">
+          <span>السجل التجاري: <span class="legal-chip" id="displayCrNumber">7016156759</span></span>
+          <span>الرقم الضريبي: <span class="legal-chip" id="displayVatNumber">30224115825000003</span></span>
+          <span>ترخيص السياحة: <span class="legal-chip" id="displayTourismLicense">100102221</span></span>
+        </div>
+        <span style="color:var(--text-muted); font-size:0.78rem; font-weight:700;">حفر الباطن • عقد إيجار معتمد</span>
+      </div>
+
       <div class="furnished-banner" id="furnishedBanner">
         <div class="furnished-banner-text">
-          <span id="iconBannerDisplay">✦</span>
+          <span>✦</span>
           <span id="furnishedBannerTextDisplay">يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاتصال على</span>
-          <a id="bannerPhoneLink" href="tel:0500000001" class="banner-phone-chip">
-            <span id="iconBannerPhoneDisplay">📞</span>
-            <span id="bannerPhoneDisplay">0500000001</span>
-          </a>
+          <div class="banner-actions-inline">
+            <a id="bannerPhoneLink" href="tel:0532717999" class="banner-phone-chip">
+              <span>📞</span>
+              <span id="bannerPhoneDisplay">0532717999</span>
+            </a>
+            <a id="bannerWhatsappLink" href="https://wa.me/966532717999" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+              <span>💬</span>
+              <span id="bannerWhatsappLabel">واتساب: 0532717999</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -837,16 +873,24 @@
           تواصل مباشر مع كل فندق أو خدمة العملاء:
         </div>
         <div class="quick-contact-links">
-          <a id="quickPhoneLink" href="tel:0500000001" class="btn btn-outline-gold btn-sm">
-            <span id="iconQuickPhoneDisplay">📞</span>
-            <span id="quickPhoneLabel">جوال الفرع 1: 0500000001</span>
+          <a id="quickLongTermPhoneLink" href="tel:0532717999" class="btn btn-outline-gold btn-sm">
+            <span>📞</span>
+            <span id="quickLongTermPhoneLabel">أسبوعي/شهري/سنوي: 0532717999</span>
           </a>
-          <a id="quickWhatsappLink" href="https://wa.me/966500000001" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
-            <span id="iconQuickWhatsappDisplay">💬</span>
-            <span id="quickWhatsappLabel">واتساب الفرع 1: 0500000001</span>
+          <a id="quickLongTermWaLink" href="https://wa.me/966532717999" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+            <span>💬</span>
+            <span id="quickLongTermWaLabel">واتساب العقود: 0532717999</span>
+          </a>
+          <a id="quickPhoneLink" href="tel:0555722855" class="btn btn-outline-gold btn-sm">
+            <span>📞</span>
+            <span id="quickPhoneLabel">جوال الفرع 1: 0555722855</span>
+          </a>
+          <a id="quickWhatsappLink" href="https://wa.me/966555722855" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
+            <span>💬</span>
+            <span id="quickWhatsappLabel">واتساب الفرع 1: 0555722855</span>
           </a>
           <button type="button" class="btn btn-gold btn-sm" onclick="toggleChatDrawer(true)">
-            <span id="iconQuickChatDisplay">💭</span>
+            <span>💭</span>
             <span>محادثة مباشرة</span>
           </button>
         </div>
@@ -888,7 +932,7 @@
             <p>أدخل رقم الحجز (مثال: DH-1001) أو رقم الجوال للتحقق من تفاصيل حجزك أو تعديله أو إلغائه.</p>
             <div class="field-group">
               <label for="quickLookupInput">رقم الحجز أو رقم الجوال</label>
-              <input type="text" id="quickLookupInput" class="input" placeholder="مثال: DH-1001 أو 0500000000" oninput="lookupBookingFromBox(true)" />
+              <input type="text" id="quickLookupInput" class="input" placeholder="مثال: DH-1001 أو 0555722855" oninput="lookupBookingFromBox(true)" />
             </div>
             <button type="button" class="btn btn-outline-gold" style="width:100%;" onclick="lookupBookingFromBox(false)">بحث عن الحجز</button>
           </div>
@@ -914,14 +958,14 @@
               </div>
               <div>
                 <h3 id="branch1NameDisplay">درة الحفر 1</h3>
-                <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة مفردة، غرفة وصالة، غرفتين وصالة) بخدمة استقبال على مدار الساعة.</p>
-                <div class="branch-meta" id="branch1ContactDisplay">الجوال: 0500000001 • واتساب: 0500000001 • الموقع: حفر الباطن — الفرع الأول</div>
+                <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار تشمل الخدمات والإنترنت والماء.</p>
+                <div class="branch-meta" id="branch1ContactDisplay">الجوال: 0555722855 • واتساب: 0555722855 • الموقع: حفر الباطن — الفرع الأول</div>
               </div>
             </div>
             <div class="branch-direct-actions">
-              <a id="branch1CallBtn" href="tel:0500000001" class="btn btn-outline-gold btn-sm">📞 اتصال بدرة الحفر 1</a>
-              <a id="branch1WaBtn" href="https://wa.me/966500000001" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب درة الحفر 1</a>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="openChatWithBranch('درة الحفر 1')"><span class="dynamic-chat-icon">💭</span> محادثة الفرع 1</button>
+              <a id="branch1CallBtn" href="tel:0555722855" class="btn btn-outline-gold btn-sm">📞 اتصال (0555722855)</a>
+              <a id="branch1WaBtn" href="https://wa.me/966555722855" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب (0555722855)</a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openChatWithBranch('درة الحفر 1')">💭 محادثة الفرع 1</button>
             </div>
           </div>
 
@@ -935,14 +979,14 @@
               </div>
               <div>
                 <h3 id="branch2NameDisplay">درة الحفر 2</h3>
-                <p id="branch2DescDisplay">شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية.</p>
-                <div class="branch-meta" id="branch2ContactDisplay">الجوال: 0500000002 • واتساب: 0500000002 • الموقع: حفر الباطن — الفرع الثاني</div>
+                <p id="branch2DescDisplay">شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية (غرفتين، غرفة+صالة+دورة مياه، غرفة+دورة مياه، سريرين غرفة+دورة مياه).</p>
+                <div class="branch-meta" id="branch2ContactDisplay">الجوال: 0532952000 • واتساب: 0532952000 • الموقع: حفر الباطن — الفرع الثاني</div>
               </div>
             </div>
             <div class="branch-direct-actions">
-              <a id="branch2CallBtn" href="tel:0500000002" class="btn btn-outline-gold btn-sm">📞 اتصال بدرة الحفر 2</a>
-              <a id="branch2WaBtn" href="https://wa.me/966500000002" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب درة الحفر 2</a>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="openChatWithBranch('درة الحفر 2')"><span class="dynamic-chat-icon">💭</span> محادثة الفرع 2</button>
+              <a id="branch2CallBtn" href="tel:0532952000" class="btn btn-outline-gold btn-sm">📞 اتصال (0532952000)</a>
+              <a id="branch2WaBtn" href="https://wa.me/966532952000" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">💬 واتساب (0532952000)</a>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="openChatWithBranch('درة الحفر 2')">💭 محادثة الفرع 2</button>
             </div>
           </div>
         </div>
@@ -952,8 +996,8 @@
     <section class="section-block" id="mapsSection">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">خرائط الفنادق ومواقعها</h2>
-          <span class="badge badge-gold"><span class="dynamic-map-icon">📍</span> يمكن تحديث الخرائط والأيقونات من لوحة التحكم</span>
+          <h2 class="section-title">خرائط الفنادق ومواقعها (منطقة حفر الباطن)</h2>
+          <span class="badge badge-gold">📍 حفر الباطن فقط • يمكن تحديث الخرائط من لوحة التحكم</span>
         </div>
 
         <div class="maps-grid">
@@ -1000,15 +1044,15 @@
         <div class="room-content-shortcuts" id="roomContentShortcuts">
           <button type="button" class="room-shortcut-btn" id="shortcutSingleBtn" onclick="selectRoomTypeShortcut('single')">
             <span class="room-shortcut-left">
-              <span class="room-icon-badge" id="iconSingleRoomDisplay">🛏️</span>
-              <span>غرفة مفردة</span>
+              <span class="room-icon-badge">🛏️</span>
+              <span>غرفة مفردة / دورة مياه</span>
             </span>
             <span class="badge badge-gold" id="countSingleBadge">0</span>
           </button>
 
           <button type="button" class="room-shortcut-btn" id="shortcutHallBtn" onclick="selectRoomTypeShortcut('one-room-hall')">
             <span class="room-shortcut-left">
-              <span class="room-icon-badge" id="iconHallRoomDisplay">🛋️</span>
+              <span class="room-icon-badge">🛋️</span>
               <span>غرفة وصالة</span>
             </span>
             <span class="badge badge-gold" id="countHallBadge">0</span>
@@ -1016,20 +1060,20 @@
 
           <button type="button" class="room-shortcut-btn" id="shortcutTwoRoomsHallBtn" onclick="selectRoomTypeShortcut('two-rooms-hall')">
             <span class="room-shortcut-left">
-              <span class="room-icon-badge" id="iconTwoRoomsHallDisplay">🏡</span>
-              <span>غرفتين وصالة</span>
+              <span class="room-icon-badge">🏡</span>
+              <span>غرفتين / غرفتين وصالة</span>
             </span>
             <span class="badge badge-gold" id="countTwoRoomsHallBadge">0</span>
           </button>
         </div>
 
         <div class="filter-bar">
-          <input type="text" id="searchAptInput" class="input" placeholder="ابحث برقم الشقة أو الوصف..." oninput="renderFilteredUnits()" />
+          <input type="text" id="searchAptInput" class="input" placeholder="ابحث برقم الشقة أو المحتوى..." oninput="renderFilteredUnits()" />
           <select id="roomTypeFilter" class="select" onchange="syncShortcutWithSelect(); renderFilteredUnits();">
             <option value="all">كل أنواع الغرف</option>
-            <option value="single">غرفة مفردة</option>
-            <option value="one-room-hall">غرفة وصالة</option>
-            <option value="two-rooms-hall">غرفتين وصالة</option>
+            <option value="single">🛏️ غرفة مفردة / دورة مياه</option>
+            <option value="one-room-hall">🛋️ غرفة وصالة</option>
+            <option value="two-rooms-hall">🏡 غرفتين / غرفتين وصالة</option>
           </select>
           <select id="availabilityFilter" class="select" onchange="renderFilteredUnits()">
             <option value="all">كل الحالات</option>
@@ -1049,13 +1093,13 @@
   </main>
 
   <button type="button" class="btn btn-gold chat-fab" onclick="toggleChatDrawer()">
-    <span class="dynamic-chat-icon">💭</span>
+    <span>💭</span>
     <span>محادثة مباشرة</span>
   </button>
 
   <div class="chat-drawer" id="chatDrawer">
     <div class="chat-header">
-      <span><span class="dynamic-chat-icon">💭</span> المحادثة المباشرة مع درة الحفر</span>
+      <span>💭 المحادثة المباشرة مع درة الحفر</span>
       <button type="button" class="close-btn" style="width:28px; height:28px;" onclick="toggleChatDrawer(false)">✕</button>
     </div>
     <div class="chat-messages" id="chatMessagesBox"></div>
@@ -1075,7 +1119,7 @@
   </div>
 
   <div class="marquee-footer">
-    <div class="marquee-tag"><span class="dynamic-marquee-icon">✦</span> <span id="footerMarqueeTagLabel">درة الحفر</span></div>
+    <div class="marquee-tag">درة الحفر</div>
     <div class="marquee-track-wrap">
       <div class="marquee-track" id="footerMarqueeText">
         حياكم الله نتمنى لكم اقامه ممتعه
@@ -1108,74 +1152,20 @@
   <div class="modal-backdrop" id="adminControlModal">
     <div class="modal modal-admin">
       <div class="modal-header">
-        <h3>لوحة تحكم درة الحفر (الأيقونات • الحجوزات • مقارنات الأسعار • طرق الدفع • النصوص والصور • SQL)</h3>
+        <h3>لوحة تحكم درة الحفر (الحجوزات • مقارنات الأسعار • طرق الدفع • النصوص والصور • SQL)</h3>
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
-        <!-- التحكم الشامل بكل أيقونات الصفحة -->
-        <div class="admin-panel-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-            <h4 style="margin-bottom:0;">التحكم الكامل بجميع أيقونات الصفحة</h4>
-            <button type="button" class="btn btn-gold btn-sm" onclick="saveIconsAndExit()">حفظ كل الأيقونات وخروج تلقائي</button>
-          </div>
-          <div class="form-grid-5">
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputBanner">أيقونة البنر</label>
-              <input type="text" id="iconInputBanner" class="input" placeholder="✦" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputPhone">أيقونة الاتصال</label>
-              <input type="text" id="iconInputPhone" class="input" placeholder="📞" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputWhatsapp">أيقونة واتساب</label>
-              <input type="text" id="iconInputWhatsapp" class="input" placeholder="💬" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputChat">أيقونة المحادثة</label>
-              <input type="text" id="iconInputChat" class="input" placeholder="💭" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputMaps">أيقونة الخرائط</label>
-              <input type="text" id="iconInputMaps" class="input" placeholder="📍" />
-            </div>
-          </div>
-          <div class="form-grid-5" style="margin-top:10px;">
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputSingle">أيقونة غرفة مفردة</label>
-              <input type="text" id="iconInputSingle" class="input" placeholder="🛏️" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputHall">أيقونة غرفة وصالة</label>
-              <input type="text" id="iconInputHall" class="input" placeholder="🛋️" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputTwoRoomsHall">أيقونة غرفتين وصالة</label>
-              <input type="text" id="iconInputTwoRoomsHall" class="input" placeholder="🏡" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputMarquee">أيقونة الشريط المتحرك</label>
-              <input type="text" id="iconInputMarquee" class="input" placeholder="✦" />
-            </div>
-            <div class="field-group" style="margin-bottom:0;">
-              <label for="iconInputUnitBadge">أيقونة شارة الوحدة</label>
-              <input type="text" id="iconInputUnitBadge" class="input" placeholder="✦" />
-            </div>
-          </div>
-        </div>
-
-        <!-- إدارة الحجوزات للأدمن (تعديل وحذف وإلغاء) -->
         <div class="admin-panel-box">
           <h4>إدارة الحجوزات القائمة (تعديل • إلغاء • حذف)</h4>
           <div class="admin-bookings-list" id="adminBookingsList"></div>
         </div>
 
-        <!-- مقارنات الأسعار التلقائية من مواقع الحجز الأخرى -->
         <div class="admin-panel-box">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
             <h4 style="margin-bottom:0;">مقارنات الأسعار تلقائياً من مواقع الحجز الأخرى</h4>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-outline-gold btn-sm" onclick="autoSyncExternalPriceComparisons(false)">تحديث تلقائي من مواقع الحجز</button>
+              <button type="button" class="btn btn-outline-gold btn-sm" onclick="autoSyncExternalPriceComparisons(false)">🔄 تحديث تلقائي من مواقع الحجز</button>
               <button type="button" class="btn btn-gold btn-sm" onclick="savePriceComparisonsAndExit()">حفظ المقارنات وخروج تلقائي</button>
             </div>
           </div>
@@ -1192,13 +1182,11 @@
           <div class="comparison-grid" id="adminPriceComparisonGrid"></div>
         </div>
 
-        <!-- التحكم بطرق الدفع -->
         <div class="admin-panel-box">
           <h4>التحكم بطرق الدفع المتاحة (تظهر في المرحلة النهائية عند الدفع)</h4>
           <div class="admin-methods-list" id="adminMethodsList"></div>
         </div>
 
-        <!-- إضافة شقة جديدة -->
         <div class="admin-panel-box">
           <h4>إضافة شقة جديدة (مع إمكانية إضافة صورة)</h4>
           <form onsubmit="addApartmentFromAdmin(event)">
@@ -1212,20 +1200,23 @@
               </div>
               <div class="field-group">
                 <label for="newAptNumber">رقم الشقة</label>
-                <input type="text" id="newAptNumber" class="input" placeholder="مثال: 137" required />
+                <input type="text" id="newAptNumber" class="input" placeholder="مثال: 110" required />
               </div>
               <div class="field-group">
                 <label for="newAptPrice">سعر الليلة (ر.س)</label>
-                <input type="number" id="newAptPrice" class="input" min="0" required placeholder="220" />
+                <input type="number" id="newAptPrice" class="input" min="0" required placeholder="200" />
               </div>
             </div>
             <div class="form-grid-3">
               <div class="field-group">
                 <label for="newAptType">نوع الغرفة</label>
                 <select id="newAptType" class="select">
-                  <option value="غرفة مفردة">غرفة مفردة</option>
-                  <option value="غرفة وصالة">غرفة وصالة</option>
-                  <option value="غرفتين وصالة">غرفتين وصالة</option>
+                  <option value="غرفة صالة">غرفة صالة</option>
+                  <option value="غرفة صالة مطبخ">غرفة صالة مطبخ</option>
+                  <option value="غرفتين صالة مطبخ">غرفتين صالة مطبخ</option>
+                  <option value="غرفتين">غرفتين</option>
+                  <option value="غرفة+صالة+دورة مياه">غرفة+صالة+دورة مياه</option>
+                  <option value="غرفة+دورة مياه">غرفة+دورة مياه</option>
                 </select>
               </div>
               <div class="field-group">
@@ -1245,17 +1236,31 @@
               <input type="text" id="newAptImageUrl" class="input" placeholder="https://..." />
             </div>
             <div class="field-group">
-              <label for="newAptContent">وصف الشقة</label>
-              <input type="text" id="newAptContent" class="input" required placeholder="وصف مختصر للشقة والخدمات" />
+              <label for="newAptContent">محتويات ووصف الشقة</label>
+              <input type="text" id="newAptContent" class="input" required placeholder="مثال: غرفة صالة مطبخ — تشمل الخدمات والإنترنت والماء" />
             </div>
             <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ وخروج تلقائي</button>
           </form>
         </div>
 
-        <!-- إعدادات النصوص والشعارات وأرقام التواصل والخرائط والشاشة المتحركة -->
         <div class="admin-panel-box">
-          <h4>تعديل نصوص الصفحة، البنر ورقم الجوال، الشاشة المتحركة السفلية، الشعارات، والخرائط</h4>
+          <h4>تعديل نصوص الصفحة، السجل التجاري والرقم الضريبي، البنر ورقم الجوال، الشعارات، والخرائط</h4>
           <form onsubmit="saveHotelsAndBannerFromAdmin(event)">
+            <div class="form-grid-3">
+              <div class="field-group">
+                <label for="adminCrNumber">السجل التجاري (CR No.)</label>
+                <input type="text" id="adminCrNumber" class="input" required placeholder="7016156759" />
+              </div>
+              <div class="field-group">
+                <label for="adminVatNumber">الرقم الضريبي (VAT No.)</label>
+                <input type="text" id="adminVatNumber" class="input" required placeholder="30224115825000003" />
+              </div>
+              <div class="field-group">
+                <label for="adminTourismLicense">ترخيص السياحة (Tourism License No.)</label>
+                <input type="text" id="adminTourismLicense" class="input" required placeholder="100102221" />
+              </div>
+            </div>
+
             <div class="form-grid-3">
               <div class="field-group">
                 <label for="adminSiteBrandTitle">عنوان الهوية في الشريط العلوي</label>
@@ -1293,38 +1298,45 @@
                 <input type="text" id="adminBannerText" class="input" required />
               </div>
               <div class="field-group">
-                <label for="adminBannerPhone">رقم الجوال في البنر العلوي</label>
-                <input type="text" id="adminBannerPhone" class="input" required placeholder="0500000001" />
+                <label for="adminBannerPhone">جوال الشقق الأسبوعية/الشهرية/السنوية</label>
+                <input type="text" id="adminBannerPhone" class="input" required placeholder="0532717999" />
               </div>
+              <div class="field-group">
+                <label for="adminBannerWhatsapp">واتساب الشقق الأسبوعية/الشهرية/السنوية</label>
+                <input type="text" id="adminBannerWhatsapp" class="input" required placeholder="0532717999" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminMarqueeText">نص الشاشة المتحركة السفلية</label>
                 <input type="text" id="adminMarqueeText" class="input" required placeholder="حياكم الله نتمنى لكم اقامه ممتعه" />
               </div>
-            </div>
-
-            <div class="form-grid-3">
               <div class="field-group">
                 <label for="adminSupportLink">رابط أو رقم خدمة العملاء العام</label>
                 <input type="text" id="adminSupportLink" class="input" required placeholder="#branchesSection أو https://..." />
               </div>
+            </div>
+
+            <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminBranch1Phone">جوال درة الحفر 1</label>
-                <input type="text" id="adminBranch1Phone" class="input" required placeholder="0500000001" />
+                <input type="text" id="adminBranch1Phone" class="input" required placeholder="0555722855" />
               </div>
               <div class="field-group">
                 <label for="adminBranch1Whatsapp">واتساب درة الحفر 1</label>
-                <input type="text" id="adminBranch1Whatsapp" class="input" required placeholder="0500000001" />
+                <input type="text" id="adminBranch1Whatsapp" class="input" required placeholder="0555722855" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="field-group">
                 <label for="adminBranch2Phone">جوال درة الحفر 2</label>
-                <input type="text" id="adminBranch2Phone" class="input" required placeholder="0500000002" />
+                <input type="text" id="adminBranch2Phone" class="input" required placeholder="0532952000" />
               </div>
               <div class="field-group">
                 <label for="adminBranch2Whatsapp">واتساب درة الحفر 2</label>
-                <input type="text" id="adminBranch2Whatsapp" class="input" required placeholder="0500000002" />
+                <input type="text" id="adminBranch2Whatsapp" class="input" required placeholder="0532952000" />
               </div>
             </div>
 
@@ -1382,11 +1394,11 @@
 
             <div class="form-grid-2">
               <div class="field-group">
-                <label for="adminBranch1MapUrl">رابط أو إحداثيات خريطة درة الحفر 1</label>
+                <label for="adminBranch1MapUrl">رابط أو إحداثيات خريطة درة الحفر 1 (حفر الباطن)</label>
                 <input type="text" id="adminBranch1MapUrl" class="input" required placeholder="https://maps.google.com/?q=28.4328,45.9708 أو 28.4328,45.9708" />
               </div>
               <div class="field-group">
-                <label for="adminBranch2MapUrl">رابط أو إحداثيات خريطة درة الحفر 2</label>
+                <label for="adminBranch2MapUrl">رابط أو إحداثيات خريطة درة الحفر 2 (حفر الباطن)</label>
                 <input type="text" id="adminBranch2MapUrl" class="input" required placeholder="https://maps.google.com/?q=28.4400,45.9600 أو 28.4400,45.9600" />
               </div>
             </div>
@@ -1396,14 +1408,13 @@
         </div>
 
         <div class="admin-panel-box">
-          <h4>التحكم الكامل بالشقق: رقم الشقة، النوع والوصف، السعر، الحالة، الصورة، وحذف الشقة</h4>
+          <h4>التحكم الكامل بالشقق: رقم الشقة، المحتويات والنوع، السعر، الحالة، الصورة، وحذف الشقة</h4>
           <div class="admin-units-list" id="adminUnitsList"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة حجز وحدة والمرحلة النهائية للدفع وطرق الدفع المعروفة -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
       <div class="modal-header">
@@ -1485,7 +1496,6 @@
     </div>
   </div>
 
-  <!-- نافذة تعديل حجز قائم (للعميل وللأدمن) -->
   <div class="modal-backdrop" id="editBookingModal">
     <div class="modal">
       <div class="modal-header">
@@ -1544,7 +1554,7 @@
       <div class="modal-body">
         <div class="field-group">
           <label for="cancelRefInput">رقم الحجز أو رقم الجوال</label>
-          <input type="text" id="cancelRefInput" class="input" placeholder="مثال: DH-1001 أو 0500000000" />
+          <input type="text" id="cancelRefInput" class="input" placeholder="مثال: DH-1001 أو 0555722855" />
         </div>
         <div id="cancelResultBox" style="margin-bottom:14px;"></div>
         <div style="display:flex; gap:10px; justify-content:flex-end;">
@@ -1557,19 +1567,34 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v13";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v13";
-    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v13";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v16";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v16";
+    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v16";
     const ADMIN_SECRET_PASS = "abdou";
     const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
+    const LONG_TERM_PHONE = "0532717999";
+    const BRANCH_1_PHONE = "0555722855";
+    const BRANCH_2_PHONE = "0532952000";
+    const DEFAULT_CR_NUMBER = "7016156759";
+    const DEFAULT_VAT_NUMBER = "30224115825000003";
+    const DEFAULT_TOURISM_LICENSE = "100102221";
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     const MODEST_IMAGES = {
-      single: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#121c30"/><rect x="28" y="116" width="220" height="84" rx="10" fill="#1e2d4a" stroke="#334870" stroke-width="2"/><rect x="40" y="96" width="196" height="28" rx="7" fill="#cbd5e1"/><rect x="276" y="72" width="168" height="128" rx="12" fill="#18253d" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><circle cx="360" cy="126" r="24" fill="rgba(212,175,55,0.16)"/><path d="M350 136V116H370V136M346 136H374" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round"/></svg>`),
-      hall: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#131d33"/><rect x="32" y="114" width="180" height="82" rx="12" fill="#213252" stroke="#3a5280" stroke-width="2"/><rect x="234" y="92" width="210" height="104" rx="12" fill="#1a2842" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5"/><rect x="256" y="116" width="166" height="56" rx="8" fill="#243759"/><path d="M110 88H134M122 88V104" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round"/></svg>`),
-      family: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240"><rect width="480" height="240" fill="#111b2e"/><rect x="28" y="64" width="200" height="136" rx="12" fill="#1a2944" stroke="#3a5280" stroke-width="2"/><rect x="248" y="64" width="204" height="136" rx="12" fill="#182640" stroke="#d4af37" stroke-opacity="0.4" stroke-width="1.5"/><path d="M118 148V118H138V148M108 118L128 102L148 118" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M338 148V118H362V148M328 118L350 102L372 118" stroke="#f7e49e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`)
+      single: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#283854"/><stop offset="100%" stop-color="#172238"/></linearGradient></defs><rect width="640" height="320" fill="url(#bg1)"/><rect x="38" y="156" width="320" height="118" rx="14" fill="#3a4f73" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/><rect x="56" y="128" width="284" height="40" rx="10" fill="#e2e8f0"/><rect x="74" y="114" width="110" height="22" rx="6" fill="#f8fafc"/><rect x="210" y="114" width="110" height="22" rx="6" fill="#f8fafc"/><rect x="394" y="72" width="208" height="202" rx="16" fill="#21304b" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2"/><circle cx="498" cy="156" r="38" fill="#d4af37" fill-opacity="0.18"/><path d="M480 174V142H516V174M472 174H524" stroke="#f7e49e" stroke-width="3" stroke-linecap="round"/><text x="498" y="226" text-anchor="middle" fill="#f7e49e" font-family="Cairo,sans-serif" font-size="18" font-weight="700">غرفة مخدومة</text></svg>`),
+      hall: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"><defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2b3c5c"/><stop offset="100%" stop-color="#18243b"/></linearGradient></defs><rect width="640" height="320" fill="url(#bg2)"/><rect x="36" y="142" width="256" height="126" rx="16" fill="#3b5178" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/><rect x="58" y="118" width="212" height="34" rx="9" fill="#e2e8f0"/><rect x="316" y="96" width="286" height="172" rx="16" fill="#23334f" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2"/><rect x="344" y="138" width="230" height="86" rx="12" fill="#384e73"/><rect x="394" y="156" width="130" height="18" rx="6" fill="#f7e49e" fill-opacity="0.75"/><text x="459" y="252" text-anchor="middle" fill="#f7e49e" font-family="Cairo,sans-serif" font-size="18" font-weight="700">غرفة وصالة</text></svg>`),
+      family: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320"><defs><linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2c3e5e"/><stop offset="100%" stop-color="#172338"/></linearGradient></defs><rect width="640" height="320" fill="url(#bg3)"/><rect x="36" y="68" width="272" height="200" rx="16" fill="#253654" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2"/><rect x="332" y="68" width="272" height="200" rx="16" fill="#22324e" stroke="#d4af37" stroke-opacity="0.5" stroke-width="2"/><path d="M150 194V146H194V194M132 146L172 114L212 146" stroke="#f7e49e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M446 194V146H490V194M428 146L468 114L508 146" stroke="#f7e49e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="172" y="236" text-anchor="middle" fill="#f7e49e" font-family="Cairo,sans-serif" font-size="17" font-weight="700">غرفة أولى</text><text x="468" y="236" text-anchor="middle" fill="#f7e49e" font-family="Cairo,sans-serif" font-size="17" font-weight="700">غرفة ثانية</text></svg>`)
     };
 
-    /* النقر على كلمة "درة" 3 مرات متتالية فقط لفتح لوحة التحكم */
     let durraClickCount = 0;
     let durraClickTimer = null;
 
@@ -1581,24 +1606,7 @@
         openAdminGateModal();
         return;
       }
-      durraClickTimer = setTimeout(() => {
-        durraClickCount = 0;
-      }, 900);
-    }
-
-    function getDefaultSiteIcons() {
-      return {
-        banner: "✦",
-        phone: "📞",
-        whatsapp: "💬",
-        chat: "💭",
-        maps: "📍",
-        singleRoom: "🛏️",
-        hallRoom: "🛋️",
-        twoRoomsHall: "🏡",
-        marquee: "✦",
-        unitBadge: "✦"
-      };
+      durraClickTimer = setTimeout(() => { durraClickCount = 0; }, 900);
     }
 
     function getDefaultBookingMethods() {
@@ -1612,112 +1620,101 @@
       ];
     }
 
-    function getUnitCategoryByIndex(indexOneBased) {
-      if (indexOneBased % 3 === 1) {
-        return {
-          typeLabel: "غرفة مفردة",
-          content: "غرفة مفردة مخدومة، سرير مريح، مطبخ تحضيري، واي فاي سريع، تكييف مركزي",
-          price: 210
-        };
-      }
-      if (indexOneBased % 3 === 2) {
-        return {
-          typeLabel: "غرفة وصالة",
-          content: "غرفة وصالة مخدومة، منطقة جلوس مريحة، مطبخ مجهز، خدمة تنظيف دورية",
-          price: 280
-        };
-      }
-      return {
-        typeLabel: "غرفتين وصالة",
-        content: "غرفتين وصالة مخدومة، مطبخ متكامل، مساحة عائلية رحبة، مناسبة للإقامة اليومية والطويلة",
-        price: 390
-      };
-    }
-
     function buildDefaultUnits() {
       const list = [];
       let idCounter = 1;
+      const suffix = " — الأسعار تشمل الخدمات والإنترنت والماء";
 
-      for (let i = 1; i <= 36; i++) {
-        const aptNumber = String(100 + i);
-        const cat = getUnitCategoryByIndex(i);
-        list.push({
-          id: idCounter++,
-          branch: "درة الحفر 1",
-          apartmentNumber: aptNumber,
-          content: cat.content,
-          price: cat.price,
-          isAvailable: true,
-          imageUrl: ""
-        });
+      const branch1Floors = [100, 200, 300, 400];
+      const branch1TwinCouchRooms = new Set([204, 206, 307]);
+      for (const floor of branch1Floors) {
+        for (let room = 1; room <= 9; room++) {
+          const aptNum = floor + room;
+          let content = `غرفة صالة${suffix}`;
+          let price = 150;
+
+          if (room === 1) {
+            content = `غرفة صالة مطبخ${suffix}`;
+            price = 200;
+          } else if (room === 2 || room === 9) {
+            content = `غرفتين صالة مطبخ${suffix}`;
+            price = 250;
+          } else if (branch1TwinCouchRooms.has(aptNum)) {
+            content = `غرفة سريرين صالة${suffix}`;
+            price = 150;
+          }
+
+          list.push({
+            id: idCounter++,
+            branch: "درة الحفر 1",
+            apartmentNumber: String(aptNum),
+            content,
+            price,
+            isAvailable: true,
+            imageUrl: ""
+          });
+        }
       }
 
-      for (let i = 1; i <= 18; i++) {
-        const aptNumber = String(200 + i);
-        const cat = getUnitCategoryByIndex(i);
+      const branch2Specs = [
+        { num: "101", content: "سريرين غرفة + دورة مياه", price: 150 },
+        { num: "102", content: "غرفة + دورة مياه", price: 150 },
+        { num: "103", content: "غرفة + دورة مياه", price: 150 },
+        { num: "104", content: "غرفة + دورة مياه", price: 150 },
+        { num: "105", content: "غرفة + دورة مياه", price: 150 },
+        { num: "106", content: "غرفة + دورة مياه", price: 150 },
+        { num: "201", content: "غرفتين", price: 250 },
+        { num: "202", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "203", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "204", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "301", content: "غرفتين", price: 250 },
+        { num: "302", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "303", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "304", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "401", content: "غرفتين", price: 250 },
+        { num: "402", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "403", content: "غرفة + صالة + دورة مياه", price: 200 },
+        { num: "404", content: "غرفة + صالة + دورة مياه", price: 200 }
+      ];
+
+      branch2Specs.forEach((spec) => {
         list.push({
           id: idCounter++,
           branch: "درة الحفر 2",
-          apartmentNumber: aptNumber,
-          content: cat.content,
-          price: cat.price,
+          apartmentNumber: spec.num,
+          content: `${spec.content}${suffix}`,
+          price: spec.price,
           isAvailable: true,
           imageUrl: ""
         });
-      }
+      });
 
       return list;
     }
 
-    function detectRoomKind(contentText) {
-      const text = String(contentText || "");
-      if (text.includes("غرفتين") || text.includes("غرفتين وصالة")) return "two-rooms-hall";
-      if (text.includes("غرفة وصالة") || text.includes("صالة")) return "one-room-hall";
-      return "single";
-    }
-
-    function detectRoomTypeLabel(contentText) {
-      const kind = detectRoomKind(contentText);
-      if (kind === "two-rooms-hall") return "غرفتين وصالة";
-      if (kind === "one-room-hall") return "غرفة وصالة";
-      return "غرفة مفردة";
-    }
-
     function buildAutoPriceComparisons(apartments, markupPercent = 14, channelsStr = "Booking.com, Agoda, Expedia, Airbnb") {
       const pct = Math.max(1, Number(markupPercent || 14));
-      const channels = String(channelsStr || "Booking.com, Agoda, Expedia, Airbnb")
-        .split(",")
-        .map((c) => c.trim())
-        .filter(Boolean);
+      const channels = String(channelsStr || "Booking.com, Agoda, Expedia, Airbnb").split(",").map((c) => c.trim()).filter(Boolean);
       const activeChannels = channels.length ? channels : ["Booking.com", "Agoda", "Expedia", "Airbnb"];
 
       const categories = [
-        { key: "single", label: "غرفة مفردة" },
+        { key: "single", label: "غرفة مفردة / دورة مياه" },
         { key: "one-room-hall", label: "غرفة وصالة" },
-        { key: "two-rooms-hall", label: "غرفتين وصالة" }
+        { key: "two-rooms-hall", label: "غرفتين / غرفتين وصالة" }
       ];
 
       return categories.map((cat, cIdx) => {
         const matchingUnits = (apartments || []).filter((u) => detectRoomKind(u.content) === cat.key);
         const avgDirectPrice = matchingUnits.length
           ? Math.round(matchingUnits.reduce((sum, u) => sum + Number(u.price || 0), 0) / matchingUnits.length)
-          : (cIdx === 0 ? 210 : cIdx === 1 ? 280 : 390);
+          : (cIdx === 0 ? 150 : cIdx === 1 ? 185 : 250);
 
         const otaQuotes = activeChannels.map((platform, pIdx) => {
-          const channelStep = pct + pIdx * 2;
-          const externalPrice = Math.round(avgDirectPrice * (1 + channelStep / 100));
-          const savings = Math.max(0, externalPrice - avgDirectPrice);
-          return { platform, externalPrice, savings };
+          const externalPrice = Math.round(avgDirectPrice * (1 + (pct + pIdx * 2) / 100));
+          return { platform, externalPrice, savings: Math.max(0, externalPrice - avgDirectPrice) };
         });
 
-        return {
-          categoryKey: cat.key,
-          categoryLabel: cat.label,
-          directPrice: avgDirectPrice,
-          markupPercent: pct,
-          updatedAt: new Date().toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" }),
-          otaQuotes
-        };
+        return { categoryKey: cat.key, categoryLabel: cat.label, directPrice: avgDirectPrice, markupPercent: pct, otaQuotes };
       });
     }
 
@@ -1726,10 +1723,13 @@
       return {
         updatedAt: Date.now(),
         sourceClientId: clientSyncInstanceId,
-        siteIcons: getDefaultSiteIcons(),
         settings: {
+          crNumber: DEFAULT_CR_NUMBER,
+          vatNumber: DEFAULT_VAT_NUMBER,
+          tourismLicense: DEFAULT_TOURISM_LICENSE,
           bannerText: "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاتصال على",
-          bannerPhone: "0500000001",
+          bannerPhone: LONG_TERM_PHONE,
+          bannerWhatsapp: LONG_TERM_PHONE,
           marqueeText: "حياكم الله نتمنى لكم اقامه ممتعه",
           announcementActive: true,
           brandTitleSuffix: "الحفر للشقق المخدومة",
@@ -1739,27 +1739,25 @@
           heroSuffix: "أرقام الشقق والأسعار",
           heroDesc: "اختر وحدتك وحدد طريقة الدفع المناسبة لك في المرحلة النهائية عند الدفع (الدفع عند الاستقبال، مدى، Apple Pay، فيزا/ماستركارد، أو تحويل بنكي)."
         },
-        quickLinks: {
-          support: "#branchesSection"
-        },
+        quickLinks: { support: "#branchesSection" },
         bookingMethods: getDefaultBookingMethods(),
         priceComparisons: buildAutoPriceComparisons(defaultUnits, 14, "Booking.com, Agoda, Expedia, Airbnb"),
         hotels: {
           branch1: {
             name: "درة الحفر 1",
-            description: "وحدات مخدومة متنوعة (غرفة مفردة، غرفة وصالة، غرفتين وصالة) بخدمة استقبال على مدار الساعة.",
+            description: "وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار تشمل الخدمات والإنترنت والماء.",
             contact: "الموقع: حفر الباطن — الفرع الأول",
-            phone: "0500000001",
-            whatsapp: "0500000001",
+            phone: BRANCH_1_PHONE,
+            whatsapp: BRANCH_1_PHONE,
             logoUrl: "",
             mapUrl: "https://maps.google.com/?q=28.4328,45.9708"
           },
           branch2: {
             name: "درة الحفر 2",
-            description: "شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية.",
+            description: "شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية (غرفتين، غرفة+صالة+دورة مياه، غرفة+دورة مياه، سريرين غرفة+دورة مياه).",
             contact: "الموقع: حفر الباطن — الفرع الثاني",
-            phone: "0500000002",
-            whatsapp: "0500000002",
+            phone: BRANCH_2_PHONE,
+            whatsapp: BRANCH_2_PHONE,
             logoUrl: "",
             mapUrl: "https://maps.google.com/?q=28.4400,45.9600"
           }
@@ -1773,9 +1771,7 @@
       const unwrapped = rawState && rawState.state && typeof rawState.state === "object" ? rawState.state : rawState;
       if (!unwrapped || typeof unwrapped !== "object") return base;
       const apartments = Array.isArray(unwrapped.apartments) ? unwrapped.apartments : base.apartments;
-      const methods = Array.isArray(unwrapped.bookingMethods) && unwrapped.bookingMethods.length
-        ? unwrapped.bookingMethods
-        : base.bookingMethods;
+      const methods = Array.isArray(unwrapped.bookingMethods) && unwrapped.bookingMethods.length ? unwrapped.bookingMethods : base.bookingMethods;
       const comparisons = Array.isArray(unwrapped.priceComparisons) && unwrapped.priceComparisons.length
         ? unwrapped.priceComparisons
         : buildAutoPriceComparisons(apartments, 14, "Booking.com, Agoda, Expedia, Airbnb");
@@ -1784,7 +1780,6 @@
         ...base,
         ...unwrapped,
         updatedAt: Number(unwrapped.updatedAt || Date.now()),
-        siteIcons: { ...base.siteIcons, ...(unwrapped.siteIcons || {}) },
         settings: { ...base.settings, ...(unwrapped.settings || {}) },
         quickLinks: { ...base.quickLinks, ...(unwrapped.quickLinks || {}) },
         bookingMethods: methods,
@@ -1807,9 +1802,7 @@
     }
 
     function saveLocalFallbackState(state) {
-      try {
-        localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state));
-      } catch {}
+      try { localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(state)); } catch {}
     }
 
     function getLocalBookings() {
@@ -1817,15 +1810,11 @@
         const raw = localStorage.getItem(STORAGE_BOOKINGS_KEY);
         const list = raw ? JSON.parse(raw) : [];
         return Array.isArray(list) ? list : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function saveLocalBookings(list) {
-      try {
-        localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(list));
-      } catch {}
+      try { localStorage.setItem(STORAGE_BOOKINGS_KEY, JSON.stringify(list)); } catch {}
     }
 
     function getLocalChatMessages() {
@@ -1833,23 +1822,16 @@
         const raw = localStorage.getItem(STORAGE_CHAT_KEY);
         const list = raw ? JSON.parse(raw) : [];
         return Array.isArray(list) ? list : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
     function saveLocalChatMessages(list) {
-      try {
-        localStorage.setItem(STORAGE_CHAT_KEY, JSON.stringify(list));
-      } catch {}
+      try { localStorage.setItem(STORAGE_CHAT_KEY, JSON.stringify(list)); } catch {}
     }
 
     function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
-        if (!file) {
-          resolve("");
-          return;
-        }
+        if (!file) { resolve(""); return; }
         const reader = new FileReader();
         reader.onload = () => resolve(String(reader.result || ""));
         reader.onerror = reject;
@@ -1859,12 +1841,7 @@
 
     const hasSocketClient = typeof io === "function";
     const socket = hasSocketClient
-      ? io({
-          transports: ["websocket", "polling"],
-          reconnection: true,
-          reconnectionDelay: 500,
-          reconnectionDelayMax: 2000
-        })
+      ? io({ transports: ["websocket", "polling"], reconnection: true, reconnectionDelay: 500, reconnectionDelayMax: 2000 })
       : null;
 
     let currentState = loadLocalFallbackState();
@@ -1873,75 +1850,35 @@
     let activeBranchFilter = "all";
     let selectedApartmentForBooking = null;
 
-    function getIcons() {
-      return { ...getDefaultSiteIcons(), ...(currentState.siteIcons || {}) };
-    }
-
-    function getRoomContentIcon(kind) {
-      const icons = getIcons();
-      if (kind === "two-rooms-hall") return icons.twoRoomsHall || "🏡";
-      if (kind === "one-room-hall") return icons.hallRoom || "🛋️";
-      return icons.singleRoom || "🛏️";
-    }
-
-    function applyIconsToPage() {
-      const icons = getIcons();
-      document.getElementById("iconBannerDisplay").textContent = icons.banner;
-      document.getElementById("iconBannerPhoneDisplay").textContent = icons.phone;
-      document.getElementById("iconQuickPhoneDisplay").textContent = icons.phone;
-      document.getElementById("iconQuickWhatsappDisplay").textContent = icons.whatsapp;
-      document.getElementById("iconQuickChatDisplay").textContent = icons.chat;
-      document.getElementById("iconSingleRoomDisplay").textContent = icons.singleRoom;
-      document.getElementById("iconHallRoomDisplay").textContent = icons.hallRoom;
-      document.getElementById("iconTwoRoomsHallDisplay").textContent = icons.twoRoomsHall;
-      document.querySelector(".dynamic-marquee-icon").textContent = icons.marquee;
-      document.getElementById("navMapsBtn").textContent = `${icons.maps} الخرائط`;
-
-      document.querySelectorAll(".dynamic-chat-icon").forEach((el) => {
-        el.textContent = icons.chat;
-      });
-      document.querySelectorAll(".dynamic-map-icon").forEach((el) => {
-        el.textContent = icons.maps;
-      });
-    }
-
     function normalizeWhatsAppDigits(raw) {
       const digits = String(raw || "").replace(/\D+/g, "");
-      if (!digits) return "966500000001";
+      if (!digits) return "966532717999";
       if (digits.startsWith("05") && digits.length === 10) return "966" + digits.slice(1);
       if (digits.startsWith("5") && digits.length === 9) return "966" + digits;
       return digits;
     }
 
-    function buildMapLinks(rawMapVal, fallbackQuery) {
+    function sanitizeHafrAlBatinMapUrl(rawMapVal, fallbackCoords) {
       const val = String(rawMapVal || "").trim();
-      if (!val) {
-        const q = encodeURIComponent(fallbackQuery || "28.4328,45.9708");
-        return {
-          externalUrl: `https://maps.google.com/?q=${q}`,
-          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
-        };
-      }
+      const lower = val.toLowerCase();
+      const isHafr = lower.includes("hafr") || lower.includes("حفر") || val.includes("28.4") || val.includes("45.9");
+      return isHafr && val ? val : `https://maps.google.com/?q=${fallbackCoords}`;
+    }
+
+    function buildMapLinks(rawMapVal, fallbackQuery) {
+      const val = sanitizeHafrAlBatinMapUrl(rawMapVal, fallbackQuery);
       if (/^-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?$/.test(val)) {
         const q = encodeURIComponent(val.replace(/\s+/g, ""));
-        return {
-          externalUrl: `https://maps.google.com/?q=${q}`,
-          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
-        };
+        return { externalUrl: `https://maps.google.com/?q=${q}`, embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed` };
       }
       try {
         const parsed = new URL(val);
         const qParam = parsed.searchParams.get("q") || parsed.searchParams.get("query") || fallbackQuery;
-        const embedUrl = val.includes("output=embed") || val.includes("/embed")
-          ? val
-          : `https://maps.google.com/maps?q=${encodeURIComponent(qParam)}&z=15&output=embed`;
+        const embedUrl = val.includes("output=embed") || val.includes("/embed") ? val : `https://maps.google.com/maps?q=${encodeURIComponent(qParam)}&z=15&output=embed`;
         return { externalUrl: val, embedUrl };
       } catch {
-        const q = encodeURIComponent(val);
-        return {
-          externalUrl: `https://maps.google.com/?q=${q}`,
-          embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed`
-        };
+        const q = encodeURIComponent(fallbackQuery);
+        return { externalUrl: `https://maps.google.com/?q=${q}`, embedUrl: `https://maps.google.com/maps?q=${q}&z=15&output=embed` };
       }
     }
 
@@ -1962,7 +1899,10 @@
       const h1 = state.hotels?.branch1 || getDefaultState().hotels.branch1;
       const h2 = state.hotels?.branch2 || getDefaultState().hotels.branch2;
       const s = state.settings || getDefaultState().settings;
-      const icons = getIcons();
+
+      document.getElementById("displayCrNumber").textContent = s.crNumber || DEFAULT_CR_NUMBER;
+      document.getElementById("displayVatNumber").textContent = s.vatNumber || DEFAULT_VAT_NUMBER;
+      document.getElementById("displayTourismLicense").textContent = s.tourismLicense || DEFAULT_TOURISM_LICENSE;
 
       document.getElementById("siteBrandTitleSuffix").textContent = s.brandTitleSuffix || "الحفر للشقق المخدومة";
       document.getElementById("siteBrandSub").textContent = s.brandSub || "إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2";
@@ -1971,30 +1911,32 @@
       document.getElementById("heroTitleSuffix").textContent = s.heroSuffix || "أرقام الشقق والأسعار";
       document.getElementById("heroDescDisplay").textContent = s.heroDesc || "";
 
-      const bannerPhone = String(s.bannerPhone || h1.phone || "0500000001").trim();
-      document.getElementById("bannerPhoneDisplay").textContent = bannerPhone;
-      document.getElementById("bannerPhoneLink").href = `tel:${bannerPhone.replace(/[^\d+]/g, "")}`;
+      const longPhone = String(s.bannerPhone || LONG_TERM_PHONE).trim();
+      const longWa = String(s.bannerWhatsapp || longPhone).trim();
+      const waLongMsg = encodeURIComponent("السلام عليكم، أرغب بالاستفسار عن الشقق المخدومة (أسبوعي / شهري / سنوي).");
+
+      document.getElementById("bannerPhoneDisplay").textContent = longPhone;
+      document.getElementById("bannerPhoneLink").href = `tel:${longPhone.replace(/[^\d+]/g, "")}`;
+      document.getElementById("bannerWhatsappLabel").textContent = `واتساب: ${longWa}`;
+      document.getElementById("bannerWhatsappLink").href = `https://wa.me/${normalizeWhatsAppDigits(longWa)}?text=${waLongMsg}`;
+
+      document.getElementById("quickLongTermPhoneLabel").textContent = `أسبوعي/شهري/سنوي: ${longPhone}`;
+      document.getElementById("quickLongTermPhoneLink").href = `tel:${longPhone.replace(/[^\d+]/g, "")}`;
+      document.getElementById("quickLongTermWaLabel").textContent = `واتساب العقود: ${longWa}`;
+      document.getElementById("quickLongTermWaLink").href = `https://wa.me/${normalizeWhatsAppDigits(longWa)}?text=${waLongMsg}`;
+
+      const p1 = String(h1.phone || BRANCH_1_PHONE).trim();
+      const w1 = String(h1.whatsapp || p1).trim();
+      const p2 = String(h2.phone || BRANCH_2_PHONE).trim();
+      const w2 = String(h2.whatsapp || p2).trim();
 
       const h1Count = (state.apartments || []).filter((u) => (u.branch || "درة الحفر 1") === "درة الحفر 1").length;
       const h2Count = (state.apartments || []).filter((u) => (u.branch || "درة الحفر 1") === "درة الحفر 2").length;
       document.getElementById("navH1Btn").textContent = `${h1.name || "درة الحفر 1"} (${h1Count})`;
       document.getElementById("navH2Btn").textContent = `${h2.name || "درة الحفر 2"} (${h2Count})`;
 
-      applyLogoToElement(
-        document.getElementById("branch1LogoImg"),
-        document.getElementById("branch1DefaultLogo"),
-        h1.logoUrl
-      );
-      applyLogoToElement(
-        document.getElementById("branch2LogoImg"),
-        document.getElementById("branch2DefaultLogo"),
-        h2.logoUrl
-      );
-
-      const p1 = String(h1.phone || "0500000001").trim();
-      const w1 = String(h1.whatsapp || p1).trim();
-      const p2 = String(h2.phone || "0500000002").trim();
-      const w2 = String(h2.whatsapp || p2).trim();
+      applyLogoToElement(document.getElementById("branch1LogoImg"), document.getElementById("branch1DefaultLogo"), h1.logoUrl);
+      applyLogoToElement(document.getElementById("branch2LogoImg"), document.getElementById("branch2DefaultLogo"), h2.logoUrl);
 
       document.getElementById("branch1NameDisplay").textContent = h1.name || "درة الحفر 1";
       document.getElementById("branch1DescDisplay").textContent = h1.description || "";
@@ -2008,14 +1950,14 @@
       const waMsg2 = encodeURIComponent(`السلام عليكم، أرغب بالاستفسار عن شقق ${h2.name || "درة الحفر 2"}.`);
 
       document.getElementById("branch1CallBtn").href = `tel:${p1.replace(/[^\d+]/g, "")}`;
-      document.getElementById("branch1CallBtn").textContent = `${icons.phone} اتصال (${p1})`;
+      document.getElementById("branch1CallBtn").textContent = `📞 اتصال (${p1})`;
       document.getElementById("branch1WaBtn").href = `https://wa.me/${normalizeWhatsAppDigits(w1)}?text=${waMsg1}`;
-      document.getElementById("branch1WaBtn").textContent = `${icons.whatsapp} واتساب (${w1})`;
+      document.getElementById("branch1WaBtn").textContent = `💬 واتساب (${w1})`;
 
       document.getElementById("branch2CallBtn").href = `tel:${p2.replace(/[^\d+]/g, "")}`;
-      document.getElementById("branch2CallBtn").textContent = `${icons.phone} اتصال (${p2})`;
+      document.getElementById("branch2CallBtn").textContent = `📞 اتصال (${p2})`;
       document.getElementById("branch2WaBtn").href = `https://wa.me/${normalizeWhatsAppDigits(w2)}?text=${waMsg2}`;
-      document.getElementById("branch2WaBtn").textContent = `${icons.whatsapp} واتساب (${w2})`;
+      document.getElementById("branch2WaBtn").textContent = `💬 واتساب (${w2})`;
 
       document.getElementById("quickPhoneLink").href = `tel:${p1.replace(/[^\d+]/g, "")}`;
       document.getElementById("quickPhoneLabel").textContent = `جوال الفرع 1: ${p1}`;
@@ -2025,12 +1967,12 @@
       const map1 = buildMapLinks(h1.mapUrl, "28.4328,45.9708");
       const map2 = buildMapLinks(h2.mapUrl, "28.4400,45.9600");
 
-      document.getElementById("map1TitleDisplay").textContent = `${icons.maps} خريطة ${h1.name || "درة الحفر 1"}`;
+      document.getElementById("map1TitleDisplay").textContent = `خريطة ${h1.name || "درة الحفر 1"}`;
       document.getElementById("map1AddressDisplay").textContent = h1.contact || "حفر الباطن — الفرع الأول";
       document.getElementById("branch1MapIframe").src = map1.embedUrl;
       document.getElementById("branch1MapExternalLink").href = map1.externalUrl;
 
-      document.getElementById("map2TitleDisplay").textContent = `${icons.maps} خريطة ${h2.name || "درة الحفر 2"}`;
+      document.getElementById("map2TitleDisplay").textContent = `خريطة ${h2.name || "درة الحفر 2"}`;
       document.getElementById("map2AddressDisplay").textContent = h2.contact || "حفر الباطن — الفرع الثاني";
       document.getElementById("branch2MapIframe").src = map2.embedUrl;
       document.getElementById("branch2MapExternalLink").href = map2.externalUrl;
@@ -2045,8 +1987,32 @@
       setTimeout(() => toast.remove(), 3500);
     }
 
-    function formatSar(amount) {
-      return `${Number(amount || 0).toLocaleString("en-US")} ر.س`;
+    function formatSar(amount) { return `${Number(amount || 0).toLocaleString("en-US")} ر.س`; }
+
+    function detectRoomKind(contentText) {
+      const text = String(contentText || "");
+      if (text.includes("غرفتين") || text.includes("غرفتين وصالة")) return "two-rooms-hall";
+      if (text.includes("صالة")) return "one-room-hall";
+      return "single";
+    }
+
+    function detectRoomTypeLabel(contentText) {
+      const text = String(contentText || "");
+      if (text.includes("غرفتين صالة مطبخ")) return "غرفتين صالة مطبخ";
+      if (text.includes("غرفتين")) return "غرفتين";
+      if (text.includes("غرفة سريرين صالة")) return "غرفة سريرين صالة";
+      if (text.includes("غرفة صالة مطبخ")) return "غرفة صالة مطبخ";
+      if (text.includes("غرفة + صالة + دورة مياه")) return "غرفة + صالة + دورة مياه";
+      if (text.includes("غرفة صالة")) return "غرفة صالة";
+      if (text.includes("سريرين غرفة + دورة مياه")) return "سريرين غرفة + دورة مياه";
+      if (text.includes("غرفة + دورة مياه")) return "غرفة + دورة مياه";
+      return "غرفة مخدومة";
+    }
+
+    function getRoomContentIcon(kind) {
+      if (kind === "two-rooms-hall") return "🏡";
+      if (kind === "one-room-hall") return "🛋️";
+      return "🛏️";
     }
 
     function matchesRoomType(contentText, filterType) {
@@ -2056,11 +2022,7 @@
 
     function selectRoomTypeShortcut(kind) {
       const selectEl = document.getElementById("roomTypeFilter");
-      if (selectEl.value === kind) {
-        selectEl.value = "all";
-      } else {
-        selectEl.value = kind;
-      }
+      selectEl.value = selectEl.value === kind ? "all" : kind;
       syncShortcutWithSelect();
       renderFilteredUnits();
     }
@@ -2074,13 +2036,9 @@
 
     function updateRoomContentBadges(apartments) {
       const list = Array.isArray(apartments) ? apartments : [];
-      const singleCount = list.filter((u) => detectRoomKind(u.content) === "single").length;
-      const hallCount = list.filter((u) => detectRoomKind(u.content) === "one-room-hall").length;
-      const twoRoomsHallCount = list.filter((u) => detectRoomKind(u.content) === "two-rooms-hall").length;
-
-      document.getElementById("countSingleBadge").textContent = singleCount;
-      document.getElementById("countHallBadge").textContent = hallCount;
-      document.getElementById("countTwoRoomsHallBadge").textContent = twoRoomsHallCount;
+      document.getElementById("countSingleBadge").textContent = list.filter((u) => detectRoomKind(u.content) === "single").length;
+      document.getElementById("countHallBadge").textContent = list.filter((u) => detectRoomKind(u.content) === "one-room-hall").length;
+      document.getElementById("countTwoRoomsHallBadge").textContent = list.filter((u) => detectRoomKind(u.content) === "two-rooms-hall").length;
     }
 
     function scrollToSection(id) {
@@ -2104,11 +2062,9 @@
     function updateStats(apartments) {
       const total = apartments.length;
       const available = apartments.filter((a) => a.isAvailable).length;
-      const booked = total - available;
-
       document.getElementById("statTotalUnits").textContent = total;
       document.getElementById("statAvailableUnits").textContent = available;
-      document.getElementById("statBookedUnits").textContent = booked;
+      document.getElementById("statBookedUnits").textContent = total - available;
     }
 
     function renderFilteredUnits() {
@@ -2117,39 +2073,20 @@
       const roomType = document.getElementById("roomTypeFilter")?.value || "all";
       const availFilter = document.getElementById("availabilityFilter")?.value || "all";
       const sortFilter = document.getElementById("priceSortFilter")?.value || "default";
-      const icons = getIcons();
 
       let list = Array.isArray(currentState.apartments) ? [...currentState.apartments] : [];
-
-      if (activeBranchFilter !== "all") {
-        list = list.filter((a) => (a.branch || "درة الحفر 1") === activeBranchFilter);
-      }
-
-      if (roomType !== "all") {
-        list = list.filter((a) => matchesRoomType(a.content, roomType));
-      }
-
-      if (availFilter === "available") {
-        list = list.filter((a) => a.isAvailable);
-      } else if (availFilter === "booked") {
-        list = list.filter((a) => !a.isAvailable);
-      }
+      if (activeBranchFilter !== "all") list = list.filter((a) => (a.branch || "درة الحفر 1") === activeBranchFilter);
+      if (roomType !== "all") list = list.filter((a) => matchesRoomType(a.content, roomType));
+      if (availFilter === "available") list = list.filter((a) => a.isAvailable);
+      else if (availFilter === "booked") list = list.filter((a) => !a.isAvailable);
 
       if (query) {
-        list = list.filter(
-          (a) =>
-            String(a.apartmentNumber || "").toLowerCase().includes(query) ||
-            String(a.content || "").toLowerCase().includes(query)
-        );
+        list = list.filter((a) => String(a.apartmentNumber || "").toLowerCase().includes(query) || String(a.content || "").toLowerCase().includes(query));
       }
 
-      if (sortFilter === "price-asc") {
-        list.sort((a, b) => Number(a.price) - Number(b.price));
-      } else if (sortFilter === "price-desc") {
-        list.sort((a, b) => Number(b.price) - Number(a.price));
-      } else {
-        list.sort((a, b) => Number(a.apartmentNumber) - Number(b.apartmentNumber));
-      }
+      if (sortFilter === "price-asc") list.sort((a, b) => Number(a.price) - Number(b.price));
+      else if (sortFilter === "price-desc") list.sort((a, b) => Number(b.price) - Number(a.price));
+      else list.sort((a, b) => Number(a.apartmentNumber) - Number(b.apartmentNumber));
 
       document.getElementById("unitsCountSummary").textContent = `عدد الوحدات المعروضة: ${list.length}`;
 
@@ -2182,7 +2119,7 @@
 
         const crestTag = document.createElement("span");
         crestTag.className = "unit-hotel-crest";
-        crestTag.innerHTML = `<span>${icons.unitBadge || "✦"}</span><span>درة الحفر</span>`;
+        crestTag.innerHTML = `<span>${getRoomContentIcon(kind)}</span><span>درة الحفر</span>`;
 
         imgWrap.appendChild(img);
         imgWrap.appendChild(branchTag);
@@ -2202,7 +2139,7 @@
 
         const typeEl = document.createElement("div");
         typeEl.className = "unit-type-label";
-        typeEl.innerHTML = `<span>${getRoomContentIcon(kind)}</span><span>${detectRoomTypeLabel(apt.content)}</span>`;
+        typeEl.innerHTML = `<span>${getRoomContentIcon(kind)}</span><span>${escapeHtml(detectRoomTypeLabel(apt.content))}</span>`;
 
         titleWrap.appendChild(titleEl);
         titleWrap.appendChild(typeEl);
@@ -2230,9 +2167,7 @@
         bookBtn.style.width = "100%";
         bookBtn.disabled = !apt.isAvailable;
         bookBtn.textContent = apt.isAvailable ? "حجز الشقة" : "محجوزة حالياً";
-        if (apt.isAvailable) {
-          bookBtn.onclick = () => openBookingModal(apt);
-        }
+        if (apt.isAvailable) bookBtn.onclick = () => openBookingModal(apt);
 
         footer.appendChild(bookBtn);
         card.appendChild(imgWrap);
@@ -2247,19 +2182,14 @@
       currentState = normalized;
       if (persistLocal) saveLocalFallbackState(currentState);
 
-      applyIconsToPage();
-
       const bannerEl = document.getElementById("furnishedBanner");
       const bannerTextEl = document.getElementById("furnishedBannerTextDisplay");
       const marqueeEl = document.getElementById("footerMarqueeText");
-      const icons = getIcons();
 
       if (currentState.settings) {
-        const text = currentState.settings.bannerText || "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاتصال على";
-        bannerTextEl.textContent = text;
+        bannerTextEl.textContent = currentState.settings.bannerText || "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاتصال على";
         bannerEl.style.display = currentState.settings.announcementActive !== false ? "flex" : "none";
-        const marqueeText = currentState.settings.marqueeText || "حياكم الله نتمنى لكم اقامه ممتعه";
-        marqueeEl.textContent = `${icons.marquee || "✦"} ${marqueeText} ${icons.marquee || "✦"}`;
+        marqueeEl.textContent = `✦ ${currentState.settings.marqueeText || "حياكم الله نتمنى لكم اقامه ممتعه"} ✦`;
       }
 
       renderHotelContactsAndMaps(currentState);
@@ -2268,9 +2198,7 @@
       updateRoomContentBadges(apartments);
       renderFilteredUnits();
 
-      if (document.getElementById("bookingModal")?.classList.contains("active")) {
-        renderCheckoutMethodsInModal();
-      }
+      if (document.getElementById("bookingModal")?.classList.contains("active")) renderCheckoutMethodsInModal();
     }
 
     async function pushStateToSql(stampedState) {
@@ -2288,21 +2216,13 @@
           });
         }
         return res.ok;
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     }
 
     async function persistState(nextState) {
-      const stamped = normalizeIncomingState({
-        ...nextState,
-        updatedAt: Date.now(),
-        sourceClientId: clientSyncInstanceId
-      });
+      const stamped = normalizeIncomingState({ ...nextState, updatedAt: Date.now(), sourceClientId: clientSyncInstanceId });
       applySiteState(stamped, true);
-      if (socket && socket.connected) {
-        socket.emit("site:update", stamped);
-      }
+      if (socket && socket.connected) socket.emit("site:update", stamped);
       await pushStateToSql(stamped);
     }
 
@@ -2329,11 +2249,8 @@
 
     function toggleChatDrawer(forceOpen) {
       const drawer = document.getElementById("chatDrawer");
-      if (typeof forceOpen === "boolean") {
-        drawer.classList.toggle("open", forceOpen);
-      } else {
-        drawer.classList.toggle("open");
-      }
+      if (typeof forceOpen === "boolean") drawer.classList.toggle("open", forceOpen);
+      else drawer.classList.toggle("open");
       renderChatMessages();
     }
 
@@ -2354,8 +2271,8 @@
         const div = document.createElement("div");
         div.className = `chat-msg ${m.senderRole === "staff" ? "staff" : "guest"}`;
         div.innerHTML = `
-          <div>${m.text}</div>
-          <div class="chat-meta">${m.senderName || "ضيف"} • ${m.branch || "درة الحفر"} • ${m.time || ""}</div>
+          <div>${escapeHtml(m.text)}</div>
+          <div class="chat-meta">${escapeHtml(m.senderName || "ضيف")} • ${escapeHtml(m.branch || "درة الحفر")} • ${escapeHtml(m.time || "")}</div>
         `;
         box.appendChild(div);
       });
@@ -2386,9 +2303,7 @@
       renderChatMessages();
       input.value = "";
 
-      if (socket && socket.connected) {
-        socket.emit("chat:message", msgObj);
-      }
+      if (socket && socket.connected) socket.emit("chat:message", msgObj);
       fetch("/api/messages", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2403,14 +2318,11 @@
       setTimeout(() => document.getElementById("adminPassInput").focus(), 50);
     }
 
-    function closeAdminGateModal() {
-      document.getElementById("adminGateModal").classList.remove("active");
-    }
+    function closeAdminGateModal() { document.getElementById("adminGateModal").classList.remove("active"); }
 
     function submitAdminPassword(e) {
       e.preventDefault();
-      const entered = document.getElementById("adminPassInput").value.trim();
-      if (entered !== ADMIN_SECRET_PASS) {
+      if (document.getElementById("adminPassInput").value.trim() !== ADMIN_SECRET_PASS) {
         document.getElementById("adminGateError").textContent = "كلمة المرور غير صحيحة.";
         return;
       }
@@ -2419,12 +2331,8 @@
     }
 
     function openEditBookingModal(bookingCode) {
-      const list = getLocalBookings();
-      const target = list.find((b) => String(b.booking_code) === String(bookingCode));
-      if (!target) {
-        showToast("تعذر العثور على الحجز.");
-        return;
-      }
+      const target = getLocalBookings().find((b) => String(b.booking_code) === String(bookingCode));
+      if (!target) { showToast("تعذر العثور على الحجز."); return; }
       document.getElementById("editBookingCode").value = target.booking_code;
       document.getElementById("editBookingModalTitle").textContent = `تعديل الحجز (${target.booking_code})`;
       document.getElementById("editGuestName").value = target.guest_name || "";
@@ -2435,9 +2343,7 @@
       document.getElementById("editBookingModal").classList.add("active");
     }
 
-    function closeEditBookingModal() {
-      document.getElementById("editBookingModal").classList.remove("active");
-    }
+    function closeEditBookingModal() { document.getElementById("editBookingModal").classList.remove("active"); }
 
     async function submitEditBooking(e) {
       e.preventDefault();
@@ -2448,32 +2354,28 @@
       const checkInDate = document.getElementById("editCheckInDate").value;
       const bookingMethod = document.getElementById("editBookingMethod").value;
 
-      const list = getLocalBookings();
-      const updatedList = list.map((b) => {
+      let updatedRecord = null;
+      const updatedList = getLocalBookings().map((b) => {
         if (String(b.booking_code) !== String(code)) return b;
-        const unitObj = (currentState.apartments || []).find(
-          (u) => String(u.apartmentNumber) === String(b.apartment_number) && u.branch === b.branch
-        );
-        const nightRate = unitObj
-          ? Number(unitObj.price || 0)
-          : (Number(b.nights || 1) > 0 ? Math.round(Number(b.total_price || 0) / Number(b.nights || 1)) : 0);
-        return {
-          ...b,
-          guest_name: guestName,
-          guest_phone: guestPhone,
-          nights,
-          check_in_date: checkInDate,
-          booking_method: bookingMethod,
-          total_price: nightRate * nights
-        };
+        const unitObj = (currentState.apartments || []).find((u) => String(u.apartmentNumber) === String(b.apartment_number) && u.branch === b.branch);
+        const nightRate = unitObj ? Number(unitObj.price || 0) : (Number(b.nights || 1) > 0 ? Math.round(Number(b.total_price || 0) / Number(b.nights || 1)) : 0);
+        updatedRecord = { ...b, guest_name: guestName, guest_phone: guestPhone, nights, check_in_date: checkInDate, booking_method: bookingMethod, total_price: nightRate * nights };
+        return updatedRecord;
       });
 
       currentBookings = updatedList;
       saveLocalBookings(updatedList);
       closeEditBookingModal();
       lookupBookingFromBox(true);
-      if (document.getElementById("adminControlModal")?.classList.contains("active")) {
-        renderAdminBookingsList();
+      if (document.getElementById("adminControlModal")?.classList.contains("active")) renderAdminBookingsList();
+
+      if (updatedRecord) {
+        if (socket && socket.connected) socket.emit("booking:updated", updatedRecord);
+        fetch(`/api/bookings/${encodeURIComponent(code)}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updatedRecord)
+        }).catch(() => {});
       }
       showToast(`تم تحديث بيانات الحجز ${code}.`);
     }
@@ -2487,17 +2389,16 @@
 
       if (releaseUnit && target) {
         const nextUnits = (currentState.apartments || []).map((u) =>
-          String(u.apartmentNumber) === String(target.apartment_number) && u.branch === target.branch
-            ? { ...u, isAvailable: true }
-            : u
+          String(u.apartmentNumber) === String(target.apartment_number) && u.branch === target.branch ? { ...u, isAvailable: true } : u
         );
         await persistState({ ...currentState, apartments: nextUnits });
       }
 
+      if (socket && socket.connected) socket.emit("booking:deleted", { booking_code: code });
+      fetch(`/api/bookings/${encodeURIComponent(code)}`, { method: "DELETE" }).catch(() => {});
+
       lookupBookingFromBox(true);
-      if (document.getElementById("adminControlModal")?.classList.contains("active")) {
-        renderAdminBookingsList();
-      }
+      if (document.getElementById("adminControlModal")?.classList.contains("active")) renderAdminBookingsList();
       showToast(`تم حذف الحجز ${code}.`);
     }
 
@@ -2515,8 +2416,8 @@
         row.className = "admin-booking-row";
         row.innerHTML = `
           <div>
-            <strong>${b.booking_code}</strong> • شقة <strong>${b.apartment_number}</strong> (${b.branch})<br/>
-            <span style="color:var(--text-muted);">العميل: ${b.guest_name} (${b.guest_phone}) • الليالي: ${b.nights || 1} • الدفع: ${b.booking_method || "-"} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${b.status}</span>
+            <strong>${escapeHtml(b.booking_code)}</strong> • شقة <strong>${escapeHtml(b.apartment_number)}</strong> (${escapeHtml(b.branch)})<br/>
+            <span style="color:var(--text-muted);">العميل: ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • الليالي: ${Number(b.nights || 1)} • الدفع: ${escapeHtml(b.booking_method || "-")} • الإجمالي: ${formatSar(b.total_price)} • الحالة: ${escapeHtml(b.status)}</span>
           </div>
         `;
 
@@ -2538,13 +2439,18 @@
           cancelBtn.className = "btn btn-ghost btn-sm";
           cancelBtn.textContent = "إلغاء الحجز";
           cancelBtn.onclick = async () => {
-            const updatedBookings = list.map((item, i) => i === idx ? { ...item, status: "cancelled" } : item);
+            const updatedRecord = { ...list[idx], status: "cancelled" };
+            const updatedBookings = list.map((item, i) => i === idx ? updatedRecord : item);
             currentBookings = updatedBookings;
             saveLocalBookings(updatedBookings);
+            if (socket && socket.connected) socket.emit("booking:updated", updatedRecord);
+            fetch(`/api/bookings/${encodeURIComponent(b.booking_code)}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(updatedRecord)
+            }).catch(() => {});
             const nextUnits = currentState.apartments.map((u) =>
-              String(u.apartmentNumber) === String(b.apartment_number) && u.branch === b.branch
-                ? { ...u, isAvailable: true }
-                : u
+              String(u.apartmentNumber) === String(b.apartment_number) && u.branch === b.branch ? { ...u, isAvailable: true } : u
             );
             await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم إلغاء الحجز ${b.booking_code} وإتاحة الوحدة.`);
           };
@@ -2555,9 +2461,7 @@
         delBtn.type = "button";
         delBtn.className = "btn btn-danger btn-sm";
         delBtn.textContent = "حذف";
-        delBtn.onclick = async () => {
-          await deleteBookingByCode(b.booking_code, true);
-        };
+        delBtn.onclick = () => deleteBookingByCode(b.booking_code, true);
 
         actions.appendChild(delBtn);
         row.appendChild(actions);
@@ -2576,20 +2480,16 @@
       list.forEach((item) => {
         const card = document.createElement("div");
         card.className = "comparison-card";
-        const quotesHtml = (item.otaQuotes || [])
-          .map(
-            (q) => `
-              <div style="display:flex; justify-content:space-between; gap:6px; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.08);">
-                <span>${q.platform}</span>
-                <span><strong>${formatSar(q.externalPrice)}</strong> <small style="color:#6ee7b7;">(توفير ${formatSar(q.savings)})</small></span>
-              </div>
-            `
-          )
-          .join("");
+        const quotesHtml = (item.otaQuotes || []).map((q) => `
+          <div style="display:flex; justify-content:space-between; gap:6px; padding:4px 0; border-bottom:1px dashed rgba(255,255,255,0.08);">
+            <span>${escapeHtml(q.platform)}</span>
+            <span><strong>${formatSar(q.externalPrice)}</strong> <small style="color:#6ee7b7;">(توفير ${formatSar(q.savings)})</small></span>
+          </div>
+        `).join("");
 
         card.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <strong style="color:var(--gold-bright);">${item.categoryLabel}</strong>
+            <strong style="color:var(--gold-bright);">${escapeHtml(item.categoryLabel)}</strong>
             <span class="badge badge-available">سعرنا: ${formatSar(item.directPrice)}</span>
           </div>
           ${quotesHtml}
@@ -2604,9 +2504,7 @@
       const generated = buildAutoPriceComparisons(currentState.apartments, pct, channels);
       currentState = { ...currentState, priceComparisons: generated };
       renderAdminPriceComparisonsGrid(generated);
-      if (!silent) {
-        showToast("تم تحديث مقارنات الأسعار تلقائياً من مواقع الحجز.");
-      }
+      if (!silent) showToast("تم تحديث مقارنات الأسعار تلقائياً من مواقع الحجز.");
     }
 
     async function savePriceComparisonsAndExit() {
@@ -2614,22 +2512,6 @@
       const channels = document.getElementById("adminExternalChannelsInput")?.value || "Booking.com, Agoda, Expedia, Airbnb";
       const generated = buildAutoPriceComparisons(currentState.apartments, pct, channels);
       await commitAndAutoExit({ ...currentState, priceComparisons: generated }, "تم حفظ مقارنات الأسعار والخروج تلقائياً.");
-    }
-
-    async function saveIconsAndExit() {
-      const nextIcons = {
-        banner: (document.getElementById("iconInputBanner")?.value || "").trim() || "✦",
-        phone: (document.getElementById("iconInputPhone")?.value || "").trim() || "📞",
-        whatsapp: (document.getElementById("iconInputWhatsapp")?.value || "").trim() || "💬",
-        chat: (document.getElementById("iconInputChat")?.value || "").trim() || "💭",
-        maps: (document.getElementById("iconInputMaps")?.value || "").trim() || "📍",
-        singleRoom: (document.getElementById("iconInputSingle")?.value || "").trim() || "🛏️",
-        hallRoom: (document.getElementById("iconInputHall")?.value || "").trim() || "🛋️",
-        twoRoomsHall: (document.getElementById("iconInputTwoRoomsHall")?.value || "").trim() || "🏡",
-        marquee: (document.getElementById("iconInputMarquee")?.value || "").trim() || "✦",
-        unitBadge: (document.getElementById("iconInputUnitBadge")?.value || "").trim() || "✦"
-      };
-      await commitAndAutoExit({ ...currentState, siteIcons: nextIcons }, "تم حفظ جميع أيقونات الصفحة والخروج تلقائياً.");
     }
 
     function renderAdminMethodsList() {
@@ -2640,16 +2522,14 @@
       methods.forEach((m) => {
         const item = document.createElement("div");
         item.className = "admin-method-item";
-        item.innerHTML = `<span><strong>${m.label}</strong></span>`;
+        item.innerHTML = `<span><strong>${escapeHtml(m.label)}</strong></span>`;
 
         const toggleBtn = document.createElement("button");
         toggleBtn.type = "button";
         toggleBtn.className = m.enabled !== false ? "btn btn-whatsapp btn-sm" : "btn btn-ghost btn-sm";
         toggleBtn.textContent = m.enabled !== false ? "مفعّلة" : "معطّلة";
         toggleBtn.onclick = async () => {
-          const nextMethods = methods.map((itemObj) =>
-            itemObj.id === m.id ? { ...itemObj, enabled: !(itemObj.enabled !== false) } : itemObj
-          );
+          const nextMethods = methods.map((itemObj) => itemObj.id === m.id ? { ...itemObj, enabled: !(itemObj.enabled !== false) } : itemObj);
           await commitAndAutoExit({ ...currentState, bookingMethods: nextMethods }, `تم تحديث طريقة الدفع (${m.label}).`);
         };
 
@@ -2661,9 +2541,7 @@
     function renderAdminUnitsList() {
       const container = document.getElementById("adminUnitsList");
       container.innerHTML = "";
-      const list = [...(currentState.apartments || [])].sort(
-        (a, b) => Number(a.apartmentNumber) - Number(b.apartmentNumber)
-      );
+      const list = [...(currentState.apartments || [])].sort((a, b) => Number(a.apartmentNumber) - Number(b.apartmentNumber));
 
       list.forEach((apt) => {
         const row = document.createElement("div");
@@ -2680,14 +2558,12 @@
         numInput.type = "text";
         numInput.className = "input";
         numInput.value = apt.apartmentNumber;
-        numInput.title = "رقم الشقة";
 
         const priceInput = document.createElement("input");
         priceInput.type = "number";
         priceInput.className = "input";
         priceInput.min = "0";
         priceInput.value = Number(apt.price || 0);
-        priceInput.title = "سعر الليلة";
 
         const availSelect = document.createElement("select");
         availSelect.className = "select";
@@ -2700,13 +2576,11 @@
         descInput.type = "text";
         descInput.className = "input";
         descInput.value = apt.content || "";
-        descInput.placeholder = "النوع والوصف";
 
         const imgInput = document.createElement("input");
         imgInput.type = "text";
         imgInput.className = "input";
         imgInput.value = apt.imageUrl || "";
-        imgInput.placeholder = "رابط صورة الشقة (اختياري)";
 
         const actionsWrap = document.createElement("div");
         actionsWrap.style.display = "flex";
@@ -2717,28 +2591,10 @@
         saveBtn.className = "btn btn-gold btn-sm";
         saveBtn.textContent = "حفظ";
         saveBtn.onclick = async () => {
-          const updatedBranch = branchSelect.value;
           const updatedNumber = numInput.value.trim();
-          const updatedPrice = Math.max(0, Number(priceInput.value || 0));
-          const updatedAvail = availSelect.value === "true";
-          const updatedContent = descInput.value.trim() || apt.content;
-          const updatedImg = imgInput.value.trim();
-          if (!updatedNumber) {
-            showToast("أدخل رقم الشقة أولاً.");
-            return;
-          }
+          if (!updatedNumber) { showToast("أدخل رقم الشقة أولاً."); return; }
           const nextUnits = currentState.apartments.map((u) =>
-            u.id === apt.id
-              ? {
-                  ...u,
-                  branch: updatedBranch,
-                  apartmentNumber: updatedNumber,
-                  price: updatedPrice,
-                  isAvailable: updatedAvail,
-                  content: updatedContent,
-                  imageUrl: updatedImg
-                }
-              : u
+            u.id === apt.id ? { ...u, branch: branchSelect.value, apartmentNumber: updatedNumber, price: Math.max(0, Number(priceInput.value || 0)), isAvailable: availSelect.value === "true", content: descInput.value.trim() || apt.content, imageUrl: imgInput.value.trim() } : u
           );
           await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حفظ شقة رقم ${updatedNumber} والخروج تلقائياً.`);
         };
@@ -2771,18 +2627,10 @@
       const h2 = currentState.hotels?.branch2 || getDefaultState().hotels.branch2;
       const ql = currentState.quickLinks || getDefaultState().quickLinks;
       const s = currentState.settings || getDefaultState().settings;
-      const icons = getIcons();
 
-      document.getElementById("iconInputBanner").value = icons.banner;
-      document.getElementById("iconInputPhone").value = icons.phone;
-      document.getElementById("iconInputWhatsapp").value = icons.whatsapp;
-      document.getElementById("iconInputChat").value = icons.chat;
-      document.getElementById("iconInputMaps").value = icons.maps;
-      document.getElementById("iconInputSingle").value = icons.singleRoom;
-      document.getElementById("iconInputHall").value = icons.hallRoom;
-      document.getElementById("iconInputTwoRoomsHall").value = icons.twoRoomsHall;
-      document.getElementById("iconInputMarquee").value = icons.marquee;
-      document.getElementById("iconInputUnitBadge").value = icons.unitBadge;
+      document.getElementById("adminCrNumber").value = s.crNumber || DEFAULT_CR_NUMBER;
+      document.getElementById("adminVatNumber").value = s.vatNumber || DEFAULT_VAT_NUMBER;
+      document.getElementById("adminTourismLicense").value = s.tourismLicense || DEFAULT_TOURISM_LICENSE;
 
       document.getElementById("adminSiteBrandTitle").value = s.brandTitleSuffix || "الحفر للشقق المخدومة";
       document.getElementById("adminSiteBrandSub").value = s.brandSub || "إقامة مخدومة عصرية • درة الحفر 1 ودرة الحفر 2";
@@ -2792,14 +2640,15 @@
       document.getElementById("adminHeroDesc").value = s.heroDesc || "";
 
       document.getElementById("adminBannerText").value = s.bannerText || "يوجد شقق مخدومة تأجير اسبوعى وشهرى وسنوى للاتصال على";
-      document.getElementById("adminBannerPhone").value = s.bannerPhone || h1.phone || "0500000001";
+      document.getElementById("adminBannerPhone").value = s.bannerPhone || LONG_TERM_PHONE;
+      document.getElementById("adminBannerWhatsapp").value = s.bannerWhatsapp || s.bannerPhone || LONG_TERM_PHONE;
       document.getElementById("adminMarqueeText").value = s.marqueeText || "حياكم الله نتمنى لكم اقامه ممتعه";
 
       document.getElementById("adminSupportLink").value = ql.support || "#branchesSection";
-      document.getElementById("adminBranch1Phone").value = h1.phone || "0500000001";
-      document.getElementById("adminBranch1Whatsapp").value = h1.whatsapp || "0500000001";
-      document.getElementById("adminBranch2Phone").value = h2.phone || "0500000002";
-      document.getElementById("adminBranch2Whatsapp").value = h2.whatsapp || "0500000002";
+      document.getElementById("adminBranch1Phone").value = h1.phone || BRANCH_1_PHONE;
+      document.getElementById("adminBranch1Whatsapp").value = h1.whatsapp || BRANCH_1_PHONE;
+      document.getElementById("adminBranch2Phone").value = h2.phone || BRANCH_2_PHONE;
+      document.getElementById("adminBranch2Whatsapp").value = h2.whatsapp || BRANCH_2_PHONE;
 
       document.getElementById("adminBranch1Title").value = h1.name || "درة الحفر 1";
       document.getElementById("adminBranch1Desc").value = h1.description || "";
@@ -2813,8 +2662,8 @@
       document.getElementById("adminBranch1LogoFile").value = "";
       document.getElementById("adminBranch2LogoFile").value = "";
 
-      document.getElementById("adminBranch1MapUrl").value = h1.mapUrl || "";
-      document.getElementById("adminBranch2MapUrl").value = h2.mapUrl || "";
+      document.getElementById("adminBranch1MapUrl").value = sanitizeHafrAlBatinMapUrl(h1.mapUrl, "28.4328,45.9708");
+      document.getElementById("adminBranch2MapUrl").value = sanitizeHafrAlBatinMapUrl(h2.mapUrl, "28.4400,45.9600");
 
       renderAdminBookingsList();
       renderAdminPriceComparisonsGrid(currentState.priceComparisons);
@@ -2823,9 +2672,7 @@
       document.getElementById("adminControlModal").classList.add("active");
     }
 
-    function closeAdminControlModal() {
-      document.getElementById("adminControlModal").classList.remove("active");
-    }
+    function closeAdminControlModal() { document.getElementById("adminControlModal").classList.remove("active"); }
 
     async function commitAndAutoExit(nextState, message) {
       await persistState(nextState);
@@ -2840,27 +2687,21 @@
       const price = Math.max(0, Number(document.getElementById("newAptPrice").value || 0));
       const roomType = document.getElementById("newAptType").value;
       const isAvailable = document.getElementById("newAptAvail").value === "true";
-      const fileInput = document.getElementById("newAptImageFile");
-      const urlInput = document.getElementById("newAptImageUrl").value.trim();
-      const uploadedDataUrl = await readFileAsDataUrl(fileInput.files?.[0]);
-      const finalImageUrl = uploadedDataUrl || urlInput || "";
+      const uploadedDataUrl = await readFileAsDataUrl(document.getElementById("newAptImageFile").files?.[0]);
+      const finalImageUrl = uploadedDataUrl || document.getElementById("newAptImageUrl").value.trim() || "";
       const rawDesc = document.getElementById("newAptContent").value.trim();
       const content = rawDesc.includes(roomType) ? rawDesc : `${roomType} — ${rawDesc}`;
 
       const maxId = (currentState.apartments || []).reduce((m, u) => Math.max(m, Number(u.id || 0)), 0);
-      const newUnit = { id: maxId + 1, branch, apartmentNumber, content, price, isAvailable, imageUrl: finalImageUrl };
-
-      const nextUnits = [...(currentState.apartments || []), newUnit];
+      const nextUnits = [...(currentState.apartments || []), { id: maxId + 1, branch, apartmentNumber, content, price, isAvailable, imageUrl: finalImageUrl }];
       e.target.reset();
       await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تمت إضافة شقة رقم ${apartmentNumber} والخروج تلقائياً.`);
     }
 
     async function saveHotelsAndBannerFromAdmin(e) {
       e.preventDefault();
-      const logo1File = document.getElementById("adminBranch1LogoFile").files?.[0];
-      const logo2File = document.getElementById("adminBranch2LogoFile").files?.[0];
-      const logo1Data = await readFileAsDataUrl(logo1File);
-      const logo2Data = await readFileAsDataUrl(logo2File);
+      const logo1Data = await readFileAsDataUrl(document.getElementById("adminBranch1LogoFile").files?.[0]);
+      const logo2Data = await readFileAsDataUrl(document.getElementById("adminBranch2LogoFile").files?.[0]);
       const logo1Url = logo1Data || document.getElementById("adminBranch1LogoUrl").value.trim();
       const logo2Url = logo2Data || document.getElementById("adminBranch2LogoUrl").value.trim();
 
@@ -2868,6 +2709,9 @@
         ...currentState,
         settings: {
           ...(currentState.settings || {}),
+          crNumber: document.getElementById("adminCrNumber").value.trim(),
+          vatNumber: document.getElementById("adminVatNumber").value.trim(),
+          tourismLicense: document.getElementById("adminTourismLicense").value.trim(),
           brandTitleSuffix: document.getElementById("adminSiteBrandTitle").value.trim(),
           brandSub: document.getElementById("adminSiteBrandSub").value.trim(),
           heroPill: document.getElementById("adminHeroPill").value.trim(),
@@ -2876,12 +2720,11 @@
           heroDesc: document.getElementById("adminHeroDesc").value.trim(),
           bannerText: document.getElementById("adminBannerText").value.trim(),
           bannerPhone: document.getElementById("adminBannerPhone").value.trim(),
+          bannerWhatsapp: document.getElementById("adminBannerWhatsapp").value.trim(),
           marqueeText: document.getElementById("adminMarqueeText").value.trim(),
           announcementActive: true
         },
-        quickLinks: {
-          support: document.getElementById("adminSupportLink").value.trim()
-        },
+        quickLinks: { support: document.getElementById("adminSupportLink").value.trim() },
         hotels: {
           branch1: {
             ...(currentState.hotels?.branch1 || {}),
@@ -2891,7 +2734,7 @@
             phone: document.getElementById("adminBranch1Phone").value.trim(),
             whatsapp: document.getElementById("adminBranch1Whatsapp").value.trim(),
             logoUrl: logo1Url,
-            mapUrl: document.getElementById("adminBranch1MapUrl").value.trim()
+            mapUrl: sanitizeHafrAlBatinMapUrl(document.getElementById("adminBranch1MapUrl").value.trim(), "28.4328,45.9708")
           },
           branch2: {
             ...(currentState.hotels?.branch2 || {}),
@@ -2901,12 +2744,12 @@
             phone: document.getElementById("adminBranch2Phone").value.trim(),
             whatsapp: document.getElementById("adminBranch2Whatsapp").value.trim(),
             logoUrl: logo2Url,
-            mapUrl: document.getElementById("adminBranch2MapUrl").value.trim()
+            mapUrl: sanitizeHafrAlBatinMapUrl(document.getElementById("adminBranch2MapUrl").value.trim(), "28.4400,45.9600")
           }
         }
       };
 
-      await commitAndAutoExit(nextState, "تم حفظ النصوص والشعارات وأرقام التواصل والخرائط والخروج تلقائياً.");
+      await commitAndAutoExit(nextState, "تم حفظ السجل التجاري والرقم الضريبي وباقي الإعدادات والخروج تلقائياً.");
     }
 
     function updateEpaymentBox(label) {
@@ -2935,9 +2778,7 @@
     function selectCheckoutMethod(label) {
       document.getElementById("selectedCheckoutMethod").value = label;
       document.getElementById("summaryBookingMethod").textContent = label;
-      document.querySelectorAll(".checkout-method-option").forEach((el) => {
-        el.classList.toggle("selected", el.dataset.method === label);
-      });
+      document.querySelectorAll(".checkout-method-option").forEach((el) => el.classList.toggle("selected", el.dataset.method === label));
       updateEpaymentBox(label);
     }
 
@@ -2954,14 +2795,10 @@
         const option = document.createElement("div");
         option.className = `checkout-method-option ${m.label === chosen ? "selected" : ""}`;
         option.dataset.method = m.label;
-        option.innerHTML = `
-          <span class="checkout-method-name">${m.label}</span>
-          <span class="checkout-method-note">${m.note || ""}</span>
-        `;
+        option.innerHTML = `<span class="checkout-method-name">${escapeHtml(m.label)}</span><span class="checkout-method-note">${escapeHtml(m.note || "")}</span>`;
         option.onclick = () => selectCheckoutMethod(m.label);
         container.appendChild(option);
       });
-
       selectCheckoutMethod(chosen);
     }
 
@@ -2981,14 +2818,11 @@
       document.getElementById("bookingModal").classList.add("active");
     }
 
-    function closeBookingModal() {
-      document.getElementById("bookingModal").classList.remove("active");
-    }
+    function closeBookingModal() { document.getElementById("bookingModal").classList.remove("active"); }
 
     function updateBookingTotal() {
       const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1));
-      const unitPrice = Number(selectedApartmentForBooking?.price || 0);
-      document.getElementById("summaryTotalPrice").textContent = formatSar(nights * unitPrice);
+      document.getElementById("summaryTotalPrice").textContent = formatSar(nights * Number(selectedApartmentForBooking?.price || 0));
     }
 
     async function submitUnitBooking(e) {
@@ -3027,18 +2861,11 @@
           showToast(`تم تأكيد حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${data.booking?.booking_code || ""}) بطريقة: ${bookingMethod}.`);
           return;
         }
-        if (res.status >= 400 && res.status < 500 && data.error) {
-          showToast(data.error);
-          return;
-        }
+        if (res.status >= 400 && res.status < 500 && data.error) { showToast(data.error); return; }
       } catch {}
 
       const bookingCode = `DH-${Date.now().toString().slice(-4)}${Math.floor(1000 + Math.random() * 9000)}`;
-      const totalPrice = Number(selectedApartmentForBooking.price || 0) * nights;
-      const updatedUnits = currentState.apartments.map((u) =>
-        u.id === selectedApartmentForBooking.id ? { ...u, isAvailable: false } : u
-      );
-      const nextState = { ...currentState, apartments: updatedUnits };
+      const updatedUnits = currentState.apartments.map((u) => u.id === selectedApartmentForBooking.id ? { ...u, isAvailable: false } : u);
       const bookings = getLocalBookings();
       bookings.unshift({
         booking_code: bookingCode,
@@ -3050,12 +2877,12 @@
         payment_details: paymentDetails,
         nights,
         check_in_date: payload.checkInDate,
-        total_price: totalPrice,
+        total_price: Number(selectedApartmentForBooking.price || 0) * nights,
         status: "confirmed"
       });
       currentBookings = bookings;
       saveLocalBookings(bookings);
-      await persistState(nextState);
+      await persistState({ ...currentState, apartments: updatedUnits });
       closeBookingModal();
       document.getElementById("bookingForm").reset();
       showToast(`تم حجز الشقة رقم ${selectedApartmentForBooking.apartmentNumber} (${bookingMethod}) — رقم الحجز: ${bookingCode}`);
@@ -3066,17 +2893,12 @@
       document.getElementById("cancelModal").classList.add("active");
     }
 
-    function closeCancelModal() {
-      document.getElementById("cancelModal").classList.remove("active");
-    }
+    function closeCancelModal() { document.getElementById("cancelModal").classList.remove("active"); }
 
     async function confirmCancelBooking() {
       const ref = document.getElementById("cancelRefInput").value.trim();
       const box = document.getElementById("cancelResultBox");
-      if (!ref) {
-        showToast("أدخل رقم الحجز أو رقم الجوال أولاً");
-        return;
-      }
+      if (!ref) { showToast("أدخل رقم الحجز أو رقم الجوال أولاً"); return; }
 
       try {
         const res = await fetch("/api/bookings/cancel", {
@@ -3092,20 +2914,14 @@
           return;
         }
         if (res.status >= 400 && res.status < 500 && data.error) {
-          box.innerHTML = `<span style="color:#fca5a5;">${data.error}</span>`;
+          box.innerHTML = `<span style="color:#fca5a5;">${escapeHtml(data.error)}</span>`;
           return;
         }
       } catch {}
 
       const bookings = getLocalBookings();
-      const idx = bookings.findIndex(
-        (b) =>
-          String(b.booking_code || "").toLowerCase() === ref.toLowerCase() || String(b.guest_phone || "") === ref
-      );
-      if (idx === -1) {
-        box.innerHTML = `<span style="color:#fca5a5;">لم يتم العثور على حجز مطابق.</span>`;
-        return;
-      }
+      const idx = bookings.findIndex((b) => String(b.booking_code || "").toLowerCase() === ref.toLowerCase() || String(b.guest_phone || "") === ref);
+      if (idx === -1) { box.innerHTML = `<span style="color:#fca5a5;">لم يتم العثور على حجز مطابق.</span>`; return; }
 
       const target = bookings[idx];
       const filtered = bookings.filter((_, i) => i !== idx);
@@ -3113,28 +2929,27 @@
       saveLocalBookings(filtered);
 
       const updatedUnits = currentState.apartments.map((u) =>
-        String(u.apartmentNumber) === String(target.apartment_number) && u.branch === target.branch
-          ? { ...u, isAvailable: true }
-          : u
+        String(u.apartmentNumber) === String(target.apartment_number) && u.branch === target.branch ? { ...u, isAvailable: true } : u
       );
       await persistState({ ...currentState, apartments: updatedUnits });
-      box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء وحذف الحجز ${target.booking_code} وإتاحة الشقة رقم ${target.apartment_number}.</span>`;
+      box.innerHTML = `<span style="color:#6ee7b7;">تم إلغاء وحذف الحجز ${escapeHtml(target.booking_code)} وإتاحة الشقة رقم ${escapeHtml(target.apartment_number)}.</span>`;
       showToast("تم إلغاء وحذف الحجز وإعادة إتاحة الشقة.");
     }
 
     function renderFoundBookingCard(found) {
+      const code = escapeHtml(found.booking_code);
       return `
         <div class="summary-box" style="margin:0;">
-          <div class="summary-row"><span>رقم الحجز:</span><strong>${found.booking_code}</strong></div>
-          <div class="summary-row"><span>الشقة:</span><strong>${found.apartment_number} (${found.branch})</strong></div>
-          <div class="summary-row"><span>العميل:</span><strong>${found.guest_name}</strong></div>
-          <div class="summary-row"><span>الليالي:</span><strong>${found.nights || 1}</strong></div>
-          <div class="summary-row"><span>طريقة الدفع:</span><strong>${found.booking_method || "-"}</strong></div>
+          <div class="summary-row"><span>رقم الحجز:</span><strong>${code}</strong></div>
+          <div class="summary-row"><span>الشقة:</span><strong>${escapeHtml(found.apartment_number)} (${escapeHtml(found.branch)})</strong></div>
+          <div class="summary-row"><span>العميل:</span><strong>${escapeHtml(found.guest_name)}</strong></div>
+          <div class="summary-row"><span>الليالي:</span><strong>${Number(found.nights || 1)}</strong></div>
+          <div class="summary-row"><span>طريقة الدفع:</span><strong>${escapeHtml(found.booking_method || "-")}</strong></div>
           <div class="summary-row"><span>الإجمالي:</span><strong>${formatSar(found.total_price)}</strong></div>
-          <div class="summary-row"><span>الحالة:</span><strong>${found.status}</strong></div>
+          <div class="summary-row"><span>الحالة:</span><strong>${escapeHtml(found.status)}</strong></div>
           <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-outline-gold btn-sm" onclick="openEditBookingModal('${found.booking_code}')">تعديل الحجز</button>
-            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingByCode('${found.booking_code}', true)">حذف الحجز</button>
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="openEditBookingModal('${code}')">✏️ تعديل الحجز</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingByCode('${code}', true)">🗑️ حذف الحجز</button>
           </div>
         </div>
       `;
@@ -3143,38 +2958,20 @@
     async function lookupBookingFromBox(silent = false) {
       const val = document.getElementById("quickLookupInput").value.trim();
       const box = document.getElementById("quickLookupResult");
-      if (!val) {
-        box.innerHTML = "";
-        return;
-      }
+      if (!val) { box.innerHTML = ""; return; }
 
-      const localFound = getLocalBookings().find(
-        (b) =>
-          String(b.booking_code || "").toLowerCase() === val.toLowerCase() ||
-          String(b.guest_phone || "") === val
-      );
-      if (localFound) {
-        box.innerHTML = renderFoundBookingCard(localFound);
-        return;
-      }
+      const localFound = getLocalBookings().find((b) => String(b.booking_code || "").toLowerCase() === val.toLowerCase() || String(b.guest_phone || "") === val);
+      if (localFound) { box.innerHTML = renderFoundBookingCard(localFound); return; }
 
       try {
         const res = await fetch(`/api/bookings/lookup?q=${encodeURIComponent(val)}`);
         if (res.ok) {
           const data = await res.json();
-          const found = data.booking || null;
-          if (found) {
-            box.innerHTML = renderFoundBookingCard(found);
-            return;
-          }
+          if (data.booking) { box.innerHTML = renderFoundBookingCard(data.booking); return; }
         }
       } catch {}
 
-      if (!silent) {
-        box.innerHTML = `<span style="color:#fca5a5; font-size:0.85rem;">لا يوجد حجز مطابق.</span>`;
-      } else {
-        box.innerHTML = "";
-      }
+      box.innerHTML = silent ? "" : `<span style="color:#fca5a5; font-size:0.85rem;">لا يوجد حجز مطابق.</span>`;
     }
 
     function handleRemoteStateEvent(payload) {
@@ -3184,8 +2981,7 @@
     }
 
     function handleRemoteChatEvent(msg) {
-      if (!msg || !msg.text) return;
-      if (msg.sourceClientId === clientSyncInstanceId) return;
+      if (!msg || !msg.text || msg.sourceClientId === clientSyncInstanceId) return;
       if (currentChatMessages.some((m) => m.id === msg.id)) return;
       currentChatMessages = [...currentChatMessages, msg];
       saveLocalChatMessages(currentChatMessages);
