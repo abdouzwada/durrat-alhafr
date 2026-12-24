@@ -118,3 +118,15 @@ http
   .listen(port, () =>
     console.log("Server running on http://localhost:" + port)
   );
+app.get("/api/site-state", async (req, res) => {
+  try {
+    if (typeof pool !== "undefined") {
+      const apts = await pool.query("SELECT * FROM apartments ORDER BY id");
+      const bookings = await pool.query("SELECT * FROM bookings ORDER BY id DESC");
+      return res.json({ ok: true, apartments: apts.rows, bookings: bookings.rows });
+    }
+    return res.json({ ok: true, apartments: [], bookings: [] });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
