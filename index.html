@@ -540,6 +540,19 @@
     .unit-price { font-size: 1.1rem; font-weight: 900; color: var(--gold-bright); white-space: nowrap; text-align: left; }
     .unit-price small { display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; }
     .unit-desc { font-size: 0.86rem; color: var(--text-secondary); }
+    .unit-vat-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 3px 10px;
+      width: fit-content;
+    }
     .unit-footer { padding: 0 18px 18px; }
 
     .checkout-methods-box {
@@ -958,7 +971,7 @@
               </div>
               <div>
                 <h3 id="branch1NameDisplay">درة الحفر 1</h3>
-                <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار تشمل الخدمات والإنترنت والماء.</p>
+                <p id="branch1DescDisplay">وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار شاملة الخدمات والإنترنت والماء والضريبة المضافة.</p>
                 <div class="branch-meta" id="branch1ContactDisplay">الجوال: 0555722855 • واتساب: 0555722855 • الموقع: حفر الباطن — الفرع الأول</div>
               </div>
             </div>
@@ -1237,7 +1250,7 @@
             </div>
             <div class="field-group">
               <label for="newAptContent">محتويات ووصف الشقة</label>
-              <input type="text" id="newAptContent" class="input" required placeholder="مثال: غرفة صالة مطبخ — تشمل الخدمات والإنترنت والماء" />
+              <input type="text" id="newAptContent" class="input" required placeholder="مثال: غرفة صالة مطبخ — الأسعار شاملة الخدمات والإنترنت والماء والضريبة المضافة" />
             </div>
             <button type="submit" class="btn btn-gold btn-sm">إضافة وحفظ وخروج تلقائي</button>
           </form>
@@ -1483,7 +1496,7 @@
               <strong id="summaryNightPrice">0 ر.س</strong>
             </div>
             <div class="summary-row">
-              <span>الإجمالي النهائي للدفع:</span>
+              <span>الإجمالي النهائي للدفع (شامل ضريبة القيمة المضافة):</span>
               <strong id="summaryTotalPrice">0 ر.س</strong>
             </div>
           </div>
@@ -1567,9 +1580,9 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v16";
-    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v16";
-    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v16";
+    const STORAGE_STATE_KEY = "durra_alhafar_synced_state_v17";
+    const STORAGE_BOOKINGS_KEY = "durra_alhafar_synced_bookings_v17";
+    const STORAGE_CHAT_KEY = "durra_alhafar_synced_chat_v17";
     const ADMIN_SECRET_PASS = "abdou";
     const clientSyncInstanceId = `client_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
 
@@ -1587,6 +1600,12 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+    }
+
+    function normalizePricePhrase(text) {
+      return String(text || "")
+        .replace(/الأسعار\s+شامله(?:\s+الخدمات)?/g, "الأسعار شاملة الخدمات")
+        .replace(/الأسعار\s+تشمل(?:\s+الخدمات)?/g, "الأسعار شاملة الخدمات");
     }
 
     const MODEST_IMAGES = {
@@ -1623,7 +1642,7 @@
     function buildDefaultUnits() {
       const list = [];
       let idCounter = 1;
-      const suffix = " — الأسعار تشمل الخدمات والإنترنت والماء";
+      const suffix = " — الأسعار شاملة الخدمات والإنترنت والماء والضريبة المضافة";
 
       const branch1Floors = [100, 200, 300, 400];
       const branch1TwinCouchRooms = new Set([204, 206, 307]);
@@ -1745,7 +1764,7 @@
         hotels: {
           branch1: {
             name: "درة الحفر 1",
-            description: "وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار تشمل الخدمات والإنترنت والماء.",
+            description: "وحدات مخدومة متنوعة (غرفة صالة مطبخ، غرفتين صالة مطبخ، غرفة صالة، غرفة سريرين صالة) — الأسعار شاملة الخدمات والإنترنت والماء والضريبة المضافة.",
             contact: "الموقع: حفر الباطن — الفرع الأول",
             phone: BRANCH_1_PHONE,
             whatsapp: BRANCH_1_PHONE,
@@ -1754,7 +1773,7 @@
           },
           branch2: {
             name: "درة الحفر 2",
-            description: "شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية (غرفتين، غرفة+صالة+دورة مياه، غرفة+دورة مياه، سريرين غرفة+دورة مياه).",
+            description: "شقق مخدومة هادئة ومناسبة للإقامة اليومية والأسبوعية والشهرية والسنوية (غرفتين، غرفة+صالة+دورة مياه، غرفة+دورة مياه، سريرين غرفة+دورة مياه) — الأسعار شاملة الخدمات والضريبة المضافة.",
             contact: "الموقع: حفر الباطن — الفرع الثاني",
             phone: BRANCH_2_PHONE,
             whatsapp: BRANCH_2_PHONE,
@@ -1770,11 +1789,21 @@
       const base = getDefaultState();
       const unwrapped = rawState && rawState.state && typeof rawState.state === "object" ? rawState.state : rawState;
       if (!unwrapped || typeof unwrapped !== "object") return base;
-      const apartments = Array.isArray(unwrapped.apartments) ? unwrapped.apartments : base.apartments;
+      const apartments = (Array.isArray(unwrapped.apartments) ? unwrapped.apartments : base.apartments).map((u) => ({
+        ...u,
+        content: normalizePricePhrase(u.content || "")
+      }));
       const methods = Array.isArray(unwrapped.bookingMethods) && unwrapped.bookingMethods.length ? unwrapped.bookingMethods : base.bookingMethods;
       const comparisons = Array.isArray(unwrapped.priceComparisons) && unwrapped.priceComparisons.length
         ? unwrapped.priceComparisons
         : buildAutoPriceComparisons(apartments, 14, "Booking.com, Agoda, Expedia, Airbnb");
+
+      const mergedHotels = {
+        branch1: { ...base.hotels.branch1, ...(unwrapped.hotels?.branch1 || {}) },
+        branch2: { ...base.hotels.branch2, ...(unwrapped.hotels?.branch2 || {}) }
+      };
+      mergedHotels.branch1.description = normalizePricePhrase(mergedHotels.branch1.description);
+      mergedHotels.branch2.description = normalizePricePhrase(mergedHotels.branch2.description);
 
       return {
         ...base,
@@ -1784,10 +1813,7 @@
         quickLinks: { ...base.quickLinks, ...(unwrapped.quickLinks || {}) },
         bookingMethods: methods,
         priceComparisons: comparisons,
-        hotels: {
-          branch1: { ...base.hotels.branch1, ...(unwrapped.hotels?.branch1 || {}) },
-          branch2: { ...base.hotels.branch2, ...(unwrapped.hotels?.branch2 || {}) }
-        },
+        hotels: mergedHotels,
         apartments
       };
     }
@@ -1939,11 +1965,11 @@
       applyLogoToElement(document.getElementById("branch2LogoImg"), document.getElementById("branch2DefaultLogo"), h2.logoUrl);
 
       document.getElementById("branch1NameDisplay").textContent = h1.name || "درة الحفر 1";
-      document.getElementById("branch1DescDisplay").textContent = h1.description || "";
+      document.getElementById("branch1DescDisplay").textContent = normalizePricePhrase(h1.description || "");
       document.getElementById("branch1ContactDisplay").textContent = `الجوال: ${p1} • واتساب: ${w1} • ${h1.contact || ""}`;
 
       document.getElementById("branch2NameDisplay").textContent = h2.name || "درة الحفر 2";
-      document.getElementById("branch2DescDisplay").textContent = h2.description || "";
+      document.getElementById("branch2DescDisplay").textContent = normalizePricePhrase(h2.description || "");
       document.getElementById("branch2ContactDisplay").textContent = `الجوال: ${p2} • واتساب: ${w2} • ${h2.contact || ""}`;
 
       const waMsg1 = encodeURIComponent(`السلام عليكم، أرغب بالاستفسار عن شقق ${h1.name || "درة الحفر 1"}.`);
@@ -2153,10 +2179,15 @@
 
         const descEl = document.createElement("p");
         descEl.className = "unit-desc";
-        descEl.textContent = apt.content;
+        descEl.textContent = normalizePricePhrase(apt.content);
+
+        const vatBadge = document.createElement("span");
+        vatBadge.className = "unit-vat-note";
+        vatBadge.textContent = "الأسعار شاملة لضريبة القيمة المضافة";
 
         body.appendChild(titleRow);
         body.appendChild(descEl);
+        body.appendChild(vatBadge);
 
         const footer = document.createElement("div");
         footer.className = "unit-footer";
@@ -2575,7 +2606,7 @@
         const descInput = document.createElement("input");
         descInput.type = "text";
         descInput.className = "input";
-        descInput.value = apt.content || "";
+        descInput.value = normalizePricePhrase(apt.content || "");
 
         const imgInput = document.createElement("input");
         imgInput.type = "text";
@@ -2594,7 +2625,7 @@
           const updatedNumber = numInput.value.trim();
           if (!updatedNumber) { showToast("أدخل رقم الشقة أولاً."); return; }
           const nextUnits = currentState.apartments.map((u) =>
-            u.id === apt.id ? { ...u, branch: branchSelect.value, apartmentNumber: updatedNumber, price: Math.max(0, Number(priceInput.value || 0)), isAvailable: availSelect.value === "true", content: descInput.value.trim() || apt.content, imageUrl: imgInput.value.trim() } : u
+            u.id === apt.id ? { ...u, branch: branchSelect.value, apartmentNumber: updatedNumber, price: Math.max(0, Number(priceInput.value || 0)), isAvailable: availSelect.value === "true", content: normalizePricePhrase(descInput.value.trim() || apt.content), imageUrl: imgInput.value.trim() } : u
           );
           await commitAndAutoExit({ ...currentState, apartments: nextUnits }, `تم حفظ شقة رقم ${updatedNumber} والخروج تلقائياً.`);
         };
@@ -2651,10 +2682,10 @@
       document.getElementById("adminBranch2Whatsapp").value = h2.whatsapp || BRANCH_2_PHONE;
 
       document.getElementById("adminBranch1Title").value = h1.name || "درة الحفر 1";
-      document.getElementById("adminBranch1Desc").value = h1.description || "";
+      document.getElementById("adminBranch1Desc").value = normalizePricePhrase(h1.description || "");
       document.getElementById("adminBranch1Contact").value = h1.contact || "";
       document.getElementById("adminBranch2Title").value = h2.name || "درة الحفر 2";
-      document.getElementById("adminBranch2Desc").value = h2.description || "";
+      document.getElementById("adminBranch2Desc").value = normalizePricePhrase(h2.description || "");
       document.getElementById("adminBranch2Contact").value = h2.contact || "";
 
       document.getElementById("adminBranch1LogoUrl").value = h1.logoUrl || "";
@@ -2689,7 +2720,7 @@
       const isAvailable = document.getElementById("newAptAvail").value === "true";
       const uploadedDataUrl = await readFileAsDataUrl(document.getElementById("newAptImageFile").files?.[0]);
       const finalImageUrl = uploadedDataUrl || document.getElementById("newAptImageUrl").value.trim() || "";
-      const rawDesc = document.getElementById("newAptContent").value.trim();
+      const rawDesc = normalizePricePhrase(document.getElementById("newAptContent").value.trim());
       const content = rawDesc.includes(roomType) ? rawDesc : `${roomType} — ${rawDesc}`;
 
       const maxId = (currentState.apartments || []).reduce((m, u) => Math.max(m, Number(u.id || 0)), 0);
@@ -2729,7 +2760,7 @@
           branch1: {
             ...(currentState.hotels?.branch1 || {}),
             name: document.getElementById("adminBranch1Title").value.trim(),
-            description: document.getElementById("adminBranch1Desc").value.trim(),
+            description: normalizePricePhrase(document.getElementById("adminBranch1Desc").value.trim()),
             contact: document.getElementById("adminBranch1Contact").value.trim(),
             phone: document.getElementById("adminBranch1Phone").value.trim(),
             whatsapp: document.getElementById("adminBranch1Whatsapp").value.trim(),
@@ -2739,7 +2770,7 @@
           branch2: {
             ...(currentState.hotels?.branch2 || {}),
             name: document.getElementById("adminBranch2Title").value.trim(),
-            description: document.getElementById("adminBranch2Desc").value.trim(),
+            description: normalizePricePhrase(document.getElementById("adminBranch2Desc").value.trim()),
             contact: document.getElementById("adminBranch2Contact").value.trim(),
             phone: document.getElementById("adminBranch2Phone").value.trim(),
             whatsapp: document.getElementById("adminBranch2Whatsapp").value.trim(),
