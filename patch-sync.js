@@ -1,4 +1,5 @@
 ﻿const fs = require("fs");
+
 const block = [
   "<script>",
   "  (function () {",
@@ -8,7 +9,8 @@ const block = [
   "      }",
   "    }",
   "    if (typeof window.io === \"function\") {",
-  "      const liveSocket = window.socket || window.io();",
+  "      const base = window.DURRAT_API_BASE || \"\";",
+  "      const liveSocket = window.socket || window.io(base || undefined, { transports: [\"websocket\", \"polling\"] });",
   "      window.socket = liveSocket;",
   "      liveSocket.on(\"connect\", () => console.log(\"Socket connected:\", liveSocket.id));",
   "      liveSocket.on(\"bookings:updated\", () => refreshDurratState());",
@@ -29,4 +31,4 @@ for (const file of ["index.html", "public/index.html"]) {
   html = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, block + "\n</body>") : html + "\n" + block;
   fs.writeFileSync(file, html, "utf8");
 }
-console.log("Updated live sync block");
+console.log("Patched index.html and public/index.html cleanly");
