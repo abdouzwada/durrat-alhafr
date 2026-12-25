@@ -3028,6 +3028,19 @@
       socket.on("site:state", handleRemoteStateEvent);
       socket.on("chat:message", handleRemoteChatEvent);
     }
-  </script>
+  if (typeof socket !== "undefined" && socket) {
+    socket.on("bookings:updated", () => {
+      if (typeof loadInitialFromServer === "function") {
+        loadInitialFromServer();
+      }
+    });
+  }
+
+  setInterval(() => {
+    if (typeof loadInitialFromServer === "function") {
+      loadInitialFromServer();
+    }
+  }, 15000);
+</script>
 </body>
 </html>
