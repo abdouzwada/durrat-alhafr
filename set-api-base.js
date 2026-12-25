@@ -1,5 +1,5 @@
 const fs = require("fs");
-const PUBLIC_API = "https://5ddb4f2cda5776.app.lhr.life";
+const PUBLIC_API = "https://583a53dc4e57cd.app.lhr.life";
 
 const cfg = [
   "<script>",
