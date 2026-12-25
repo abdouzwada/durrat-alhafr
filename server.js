@@ -94,7 +94,6 @@ app.post("/api/bookings", async (req, res) => {
       !check_in ||
       !check_out
     ) {
-      return res.status(400).json({ error: "Missing booking fields" });
     }
     const { rows } = await pool.query(
       "INSERT INTO bookings (apartment_id, guest_name, guest_phone, check_in, check_out, payment_ref, status) VALUES ($1,$2,$3,$4,$5,$6,'confirmed') RETURNING *",
@@ -118,6 +117,38 @@ http
   .listen(port, () =>
     console.log("Server running on http://localhost:" + port)
   );
+app.delete("/api/bookings/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid booking id" });
+    }
+    const { rowCount } = await pool.query("DELETE FROM bookings WHERE id = ", [id]);
+    if (rowCount === 0) {
+      return res.status(404).json({ error: "Booking not found" });
+    }
+    return res.json({ deleted: true, id });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
+});
+
+app.delete("/api/bookings/:id", async (req, res) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: "Invalid booking id" });
+    }
+    const result = await pool.query("DELETE FROM bookings WHERE id = $1", [id]);
+    if (result.rowCount === 0) {
+      return res.status(404).json({ error: "Booking not found" });
+    }
+    return res.json({ deleted: true, id });
+  } catch (e) {
+    return res.status(500).json({ error: e.message });
+  }
+});
+
 app.get("/api/site-state", async (req, res) => {
   try {
     if (typeof pool !== "undefined") {
