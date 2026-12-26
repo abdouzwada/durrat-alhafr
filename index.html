@@ -119,7 +119,7 @@
     .filter-bar { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
     .units-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
     .unit-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
-    .unit-img-wrap { position: relative; height: 140px; background: #182338; }
+    .unit-img-wrap { position: relative; height: 120px; background: linear-gradient(135deg, #182338, #0f172a); }
     .unit-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .unit-footer { padding: 0 16px 16px; }
 
@@ -362,7 +362,7 @@
 
   <script src="/socket.io/socket.io.js"></script>
   <script>
-    const STORAGE_KEY = "durra_sql_sync_state_v3";
+    const STORAGE_KEY = "durra_sql_sync_state_v4";
     const LANG_KEY = "durra_lang_v1";
     const clientId = "c_" + Math.random().toString(36).slice(2, 8);
 
@@ -448,7 +448,8 @@
         marqueeText: "حياكم الله نتمنى لكم إقامة ممتعة",
         trustClause: "يلتزم المستأجر بالاستعمال بالأمانة والمحافظة على محتويات الوحدة.",
         pointsUnit: "نقطة",
-        waSend: "إرسال تأكيد واتساب"
+        waSend: "إرسال تأكيد واتساب",
+        vatSuffix: "الأسعار شاملة للخدمات وقيمة الضريبة المضافة"
       },
       en: {
         pageTitle: "Durrat Al-Hafr Serviced Apartments | Direct Booking & Hospitality",
@@ -531,9 +532,50 @@
         marqueeText: "Welcome to Durrat Al-Hafr — wishing you a pleasant stay",
         trustClause: "Guest agrees to use the unit in good faith and preserve its contents.",
         pointsUnit: "pts",
-        waSend: "Send WhatsApp Confirmation"
+        waSend: "Send WhatsApp Confirmation",
+        vatSuffix: "Rates include services & VAT"
       }
     };
+
+    function buildAll54Units() {
+      const list = [];
+      let id = 1;
+      // درة الحفر 1: 36 وحدة (أدوار 100، 200، 300، 400 × غرف 1..9)
+      for (const floor of [100, 200, 300, 400]) {
+        for (let room = 1; room <= 9; room++) {
+          const aptNum = String(floor + room);
+          let contentAr = "غرفة صالة", contentEn = "Room & Hall", price = 150;
+          if (room === 1) { contentAr = "غرفة صالة مطبخ"; contentEn = "Room, Hall & Kitchen"; price = 200; }
+          else if (room === 2 || room === 9) { contentAr = "غرفتين صالة مطبخ"; contentEn = "2 Rooms, Hall & Kitchen"; price = 250; }
+          list.push({ id: id++, branch: "درة الحفر 1", apartmentNumber: aptNum, price, contentAr, contentEn, isAvailable: true });
+        }
+      }
+      // درة الحفر 2: 18 وحدة
+      const b2 = [
+        ["101", "سريرين غرفة + دورة مياه", "Twin Room + Bathroom", 150],
+        ["102", "غرفة + دورة مياه", "Room + Bathroom", 150],
+        ["103", "غرفة + دورة مياه", "Room + Bathroom", 150],
+        ["104", "غرفة + دورة مياه", "Room + Bathroom", 150],
+        ["105", "غرفة + دورة مياه", "Room + Bathroom", 150],
+        ["106", "غرفة + دورة مياه", "Room + Bathroom", 150],
+        ["201", "غرفتين", "2 Bedrooms", 250],
+        ["202", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["203", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["204", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["301", "غرفتين", "2 Bedrooms", 250],
+        ["302", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["303", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["304", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["401", "غرفتين", "2 Bedrooms", 250],
+        ["402", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["403", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200],
+        ["404", "غرفة + صالة + دورة مياه", "Room + Hall + Bathroom", 200]
+      ];
+      b2.forEach(([num, contentAr, contentEn, price]) => {
+        list.push({ id: id++, branch: "درة الحفر 2", apartmentNumber: num, price, contentAr, contentEn, isAvailable: true });
+      });
+      return list;
+    }
 
     let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
     const t = (key) => I18N[lang][key] ?? I18N.ar[key] ?? key;
@@ -555,17 +597,18 @@
       promoCodes: [
         { id: "p1", code: "WEEK15", discountPercent: 15, branchScope: "all", roomScope: "all", expiryDate: "2027-12-31", description: "Weekly stay offer" }
       ],
-      apartments: [
-        { id: 1, branch: "درة الحفر 1", apartmentNumber: "101", price: 200, contentAr: "غرفة صالة مطبخ", contentEn: "Room, Hall & Kitchen", isAvailable: true },
-        { id: 2, branch: "درة الحفر 1", apartmentNumber: "102", price: 250, contentAr: "غرفتين صالة مطبخ", contentEn: "2 Rooms, Hall & Kitchen", isAvailable: true },
-        { id: 3, branch: "درة الحفر 2", apartmentNumber: "201", price: 250, contentAr: "غرفتين", contentEn: "2 Bedrooms", isAvailable: true }
-      ],
+      apartments: buildAll54Units(),
       bookings: []
     };
 
     let state = (() => {
-      try { return { ...defaultState, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) }; }
-      catch { return structuredClone(defaultState); }
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        const units = Array.isArray(saved?.apartments) && saved.apartments.length ? saved.apartments : buildAll54Units();
+        return { ...defaultState, ...(saved || {}), apartments: units };
+      } catch {
+        return structuredClone(defaultState);
+      }
     })();
 
     let activeBranch = "all";
@@ -687,7 +730,7 @@
                 <strong>${t("unitPrefix")} ${u.apartmentNumber}</strong>
                 <strong style="color:var(--gold-bright);">${u.price} ${t("currency")} / ${t("perNight")}</strong>
               </div>
-              <div style="font-size:0.86rem; color:var(--text-secondary);">${desc}</div>
+              <div style="font-size:0.86rem; color:var(--text-secondary);">${desc} — ${t("vatSuffix")}</div>
             </div>
             <div class="unit-footer">
               <button class="btn ${u.isAvailable ? "btn-gold" : "btn-ghost"} btn-sm" style="width:100%;" ${u.isAvailable ? `onclick="openBookingModal(${u.id})"` : "disabled"}>
