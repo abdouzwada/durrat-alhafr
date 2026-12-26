@@ -213,6 +213,19 @@
 
     @media (max-width: 1000px) { .hero-grid, .filter-bar, .form-grid-2, .form-grid-3, .maps-public-grid { grid-template-columns: 1fr; } }
   </style>
+<script>
+  (function () {
+    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+    window.DURRAT_API_BASE = isLocal ? "" : "https://583a53dc4e57cd.app.lhr.life";
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      if (typeof input === "string" && input.startsWith("/api/") && window.DURRAT_API_BASE) {
+        input = window.DURRAT_API_BASE + input;
+      }
+      return origFetch(input, init);
+    };
+  })();
+</script>
 </head>
 <body>
   <header class="topbar" id="top">
