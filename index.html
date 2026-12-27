@@ -140,7 +140,6 @@
     }
     .unit-card:hover { transform: translateY(-3px); border-color: var(--border-gold); }
 
-    /* صورة رئيسية متناسقة + شريط مصغرات مكونات الوحدة */
     .unit-img-wrap { position: relative; height: 192px; background: #101827; overflow: hidden; cursor: zoom-in; }
     .unit-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.45s ease; }
     .unit-card:hover .unit-img-wrap img { transform: scale(1.04); }
@@ -213,19 +212,19 @@
 
     @media (max-width: 1000px) { .hero-grid, .filter-bar, .form-grid-2, .form-grid-3, .maps-public-grid { grid-template-columns: 1fr; } }
   </style>
-<script>
-  (function () {
-    const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-    window.DURRAT_API_BASE = isLocal ? "" : "https://583a53dc4e57cd.app.lhr.life";
-    const origFetch = window.fetch.bind(window);
-    window.fetch = function (input, init) {
-      if (typeof input === "string" && input.startsWith("/api/") && window.DURRAT_API_BASE) {
-        input = window.DURRAT_API_BASE + input;
-      }
-      return origFetch(input, init);
-    };
-  })();
-</script>
+  <script>
+    (function () {
+      const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+      window.DURRAT_API_BASE = isLocal ? "" : "https://583a53dc4e57cd.app.lhr.life";
+      const origFetch = window.fetch.bind(window);
+      window.fetch = function (input, init) {
+        if (typeof input === "string" && input.startsWith("/api/") && window.DURRAT_API_BASE) {
+          input = window.DURRAT_API_BASE + input;
+        }
+        return origFetch(input, init);
+      };
+    })();
+  </script>
 </head>
 <body>
   <header class="topbar" id="top">
@@ -326,12 +325,12 @@
     <div style="flex:1; padding:0 16px; color:var(--gold-bright); font-weight:700;" id="footerMarqueeText"></div>
   </footer>
 
-  <!-- معرض صور الوحدة المتناسقة -->
+  <!-- معرض صور الوحدة -->
   <div class="modal-backdrop" id="galleryModal">
     <div class="modal">
       <div class="modal-header">
         <h3 id="galleryModalTitle">صور الشقة</h3>
-        <button class="close-btn" onclick="closeGalleryModal()">✕</button>
+        <button type="button" class="close-btn" onclick="closeGalleryModal()">✕</button>
       </div>
       <div class="modal-body">
         <img id="galleryMainImage" class="lightbox-main-img" src="" alt="Apartment Preview" />
@@ -344,10 +343,10 @@
     </div>
   </div>
 
-  <!-- بوابة الدخول (3 نقرات على درة الحفر أسفل اليمين) -->
+  <!-- بوابة الدخول -->
   <div class="modal-backdrop" id="adminGateModal">
     <div class="modal" style="max-width:420px;">
-      <div class="modal-header"><h3 data-i18n="loginTitle">تسجيل الدخول</h3><button class="close-btn" onclick="closeAdminGateModal()">✕</button></div>
+      <div class="modal-header"><h3 data-i18n="loginTitle">تسجيل الدخول</h3><button type="button" class="close-btn" onclick="closeAdminGateModal()">✕</button></div>
       <div class="modal-body">
         <form onsubmit="submitAdminPassword(event)">
           <div class="field-group">
@@ -369,7 +368,7 @@
           <h3 data-i18n="adminTitle">⚙️ لوحة التحكم — إدارة المنشأة والمزامنة المحلية</h3>
           <span class="badge badge-available" id="syncStatusBadge">🗄️ SQL: متصل</span>
         </div>
-        <button class="close-btn" onclick="closeAdminControlModal()">✕</button>
+        <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
       <div class="modal-body">
         <div class="admin-panel-box">
@@ -471,7 +470,7 @@
   <!-- نافذة الحجز -->
   <div class="modal-backdrop" id="bookingModal">
     <div class="modal">
-      <div class="modal-header"><h3 id="bookingModalTitle">إتمام الحجز</h3><button class="close-btn" onclick="closeBookingModal()">✕</button></div>
+      <div class="modal-header"><h3 id="bookingModalTitle">إتمام الحجز</h3><button type="button" class="close-btn" onclick="closeBookingModal()">✕</button></div>
       <div class="modal-body">
         <form onsubmit="submitUnitBooking(event)">
           <div class="form-grid-2">
@@ -496,7 +495,7 @@
             <div class="summary-row"><span data-i18n="contractClauseLbl">بند العقد:</span><strong id="summaryTrustClause"></strong></div>
           </div>
           <div id="bookingSuccessBox"></div>
-          <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="confirmBookingBtn">تأكيد الحجز</button>
+          <button type="submit" id="confirmBookingBtnEl" class="btn btn-gold" style="width:100%;" data-i18n="confirmBookingBtn">تأكيد الحجز</button>
         </form>
       </div>
     </div>
@@ -509,7 +508,6 @@
     const clientId = "c_" + Math.random().toString(36).slice(2, 8);
     const liveChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel("durra_realtime_sync") : null;
 
-    // مكتبة صور منسّقة حسب المكون (السرير/الغرفة، الصالة، والمطبخ)
     const PHOTO_POOL = {
       bedSingle: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=760&q=80",
       bedTwin: "https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=760&q=80",
@@ -570,7 +568,12 @@
         bannerText: "يوجد شقق مخدومة تأجير أسبوعي وشهري وسنوي للاتصال على",
         marqueeText: "حياكم الله نتمنى لكم إقامة ممتعة",
         trustClause: "يلتزم المستأجر بالاستعمال بالأمانة والمحافظة على محتويات الوحدة.",
-        pointsUnit: "نقطة", waSend: "إرسال تأكيد واتساب",
+        pointsUnit: "نقطة", waSend: "إرسال تأكيد واتساب", copyCode: "نسخ الكود", copiedOk: "تم نسخ رقم الحجز",
+        cancelBookingAction: "إلغاء الحجز",
+        cancelledByGuestOk: "تم إلغاء الحجز وتحديث لوحة التحكم والوحدة.",
+        cancelledByAdminOk: "تم إلغاء الحجز من لوحة التحكم وتحديث الوحدة.",
+        cancelledByGuestBadge: "ملغى بواسطة العميل",
+        cancelledByAdminBadge: "ملغى من الإدارة",
         vatSuffix: "الأسعار شاملة للخدمات وقيمة الضريبة المضافة",
         tagBed: "السرير", tagLounge: "الصالة", tagKitchen: "المطبخ"
       },
@@ -622,11 +625,31 @@
         bannerText: "Weekly, monthly & annual serviced apartments available — contact",
         marqueeText: "Welcome to Durrat Al-Hafr — wishing you a pleasant stay",
         trustClause: "Guest agrees to use the unit in good faith and preserve its contents.",
-        pointsUnit: "pts", waSend: "Send WhatsApp Confirmation",
+        pointsUnit: "pts", waSend: "Send WhatsApp Confirmation", copyCode: "Copy Code", copiedOk: "Booking code copied",
+        cancelBookingAction: "Cancel Booking",
+        cancelledByGuestOk: "Booking cancelled and synced with Admin Panel & unit.",
+        cancelledByAdminOk: "Booking cancelled from Admin Panel and unit released.",
+        cancelledByGuestBadge: "Cancelled by guest",
+        cancelledByAdminBadge: "Cancelled by admin",
         vatSuffix: "Rates include services & VAT",
         tagBed: "Bed", tagLounge: "Lounge", tagKitchen: "Kitchen"
       }
     };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeHttpUrl(url) {
+      const s = String(url || "").trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      return "";
+    }
 
     function detectRoomKindRaw(contentAr, contentEn) {
       const s = `${contentAr || ""} ${contentEn || ""}`;
@@ -721,23 +744,37 @@
         { id: "p1", code: "WEEK15", discountPercent: 15, branchScope: "all", roomScope: "all", expiryDate: "2027-12-31", description: "Weekly stay offer" }
       ],
       apartments: buildAll54Units(),
-      bookings: []
+      bookings: [],
+      cancelledBookingsLog: []
     };
+
+    function normalizeState(raw) {
+      const saved = raw && typeof raw === "object" ? raw : {};
+      const units = Array.isArray(saved.apartments) && saved.apartments.length
+        ? saved.apartments.map(u => {
+            const galleryItems = Array.isArray(u.galleryItems) && u.galleryItems.length
+              ? u.galleryItems
+              : buildUnitGallery(u.contentAr, u.contentEn, (u.contentAr || "").includes("سريرين"));
+            return { ...u, imageUrl: safeHttpUrl(u.imageUrl) || galleryItems[0].url, galleryItems };
+          })
+        : buildAll54Units();
+      return {
+        ...defaultState,
+        ...saved,
+        settings: { ...defaultState.settings, ...(saved.settings || {}) },
+        promoCodes: Array.isArray(saved.promoCodes) ? saved.promoCodes : defaultState.promoCodes,
+        blackouts: Array.isArray(saved.blackouts) ? saved.blackouts : [],
+        bookings: Array.isArray(saved.bookings) ? saved.bookings : [],
+        cancelledBookingsLog: Array.isArray(saved.cancelledBookingsLog) ? saved.cancelledBookingsLog : [],
+        apartments: units
+      };
+    }
 
     let state = (() => {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        const units = Array.isArray(saved?.apartments) && saved.apartments.length
-          ? saved.apartments.map(u => {
-              const galleryItems = Array.isArray(u.galleryItems) && u.galleryItems.length
-                ? u.galleryItems
-                : buildUnitGallery(u.contentAr, u.contentEn, (u.contentAr || "").includes("سريرين"));
-              return { ...u, imageUrl: u.imageUrl || galleryItems[0].url, galleryItems };
-            })
-          : buildAll54Units();
-        return { ...defaultState, ...(saved || {}), settings: { ...defaultState.settings, ...(saved?.settings || {}) }, apartments: units };
+        return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)));
       } catch {
-        return structuredClone(defaultState);
+        return normalizeState(defaultState);
       }
     })();
 
@@ -782,6 +819,12 @@
       box.appendChild(el); setTimeout(() => el.remove(), 3500);
     }
 
+    function copyBookingCode(code) {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast(t("copiedOk"))).catch(() => {});
+      }
+    }
+
     function setSyncBadge(ok) {
       const b = document.getElementById("syncStatusBadge");
       if (!b) return;
@@ -795,7 +838,7 @@
     }
 
     async function persistLocalSql(nextState) {
-      state = nextState;
+      state = normalizeState(nextState);
       const payload = { ...state, sourceClientId: clientId, updatedAt: Date.now() };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderPublic();
@@ -822,7 +865,7 @@
       ];
       board.innerHTML = defs.map(d => `
         <button type="button" class="component-chip-btn ${activeComponentFilter === d.key ? "active" : ""}" onclick="setComponentFilter('${d.key}')">
-          <span>${d.icon} ${d.label}</span><span class="badge badge-gold">${d.count}</span>
+          <span>${d.icon} ${escapeHtml(d.label)}</span><span class="badge badge-gold">${d.count}</span>
         </button>
       `).join("");
     }
@@ -831,29 +874,32 @@
     function renderPublicMaps() {
       const wrap = document.getElementById("publicMapsGrid");
       const cards = [
-        { title: t("branch1"), url: (state.settings.branch1MapUrl || "").trim() },
-        { title: t("branch2"), url: (state.settings.branch2MapUrl || "").trim() }
+        { title: t("branch1"), url: safeHttpUrl(state.settings.branch1MapUrl) },
+        { title: t("branch2"), url: safeHttpUrl(state.settings.branch2MapUrl) }
       ].filter(c => c.url);
       wrap.innerHTML = cards.map(c => `
         <div class="map-link-card">
-          <strong>📍 ${c.title}</strong>
-          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">${lang === "en" ? "Open Directions ↗" : "فتح الاتجاهات ↗"}</a>
+          <strong>📍 ${escapeHtml(c.title)}</strong>
+          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-gold btn-sm">${lang === "en" ? "Open Directions ↗" : "فتح الاتجاهات ↗"}</a>
         </div>
       `).join("");
     }
 
     function switchCardPhoto(unitId, url, btnEl) {
+      const safeUrl = safeHttpUrl(url);
+      if (!safeUrl) return;
       const img = document.getElementById(`card-img-${unitId}`);
-      if (img) img.src = url;
+      if (img) img.src = safeUrl;
       const card = btnEl.closest(".unit-card");
       if (card) card.querySelectorAll(".mini-thumb-btn").forEach(b => b.classList.remove("active"));
       btnEl.classList.add("active");
     }
 
     function renderPublic() {
+      const cleanPhone = String(state.settings.bannerPhone || "0532717999").replace(/[^\d]/g, "");
       document.getElementById("furnishedBannerTextDisplay").textContent = t("bannerText");
-      document.getElementById("bannerPhoneDisplay").textContent = state.settings.bannerPhone;
-      document.getElementById("bannerWhatsappLink").href = `https://wa.me/966${state.settings.bannerPhone.replace(/^0/, "")}`;
+      document.getElementById("bannerPhoneDisplay").textContent = cleanPhone;
+      document.getElementById("bannerWhatsappLink").href = `https://wa.me/966${cleanPhone.replace(/^0/, "")}`;
       document.getElementById("footerMarqueeText").textContent = t("marqueeText");
       document.getElementById("checkInPolicyDisplay").textContent = `${lang === "en" ? "Check-in" : "الدخول"}: ${state.settings.checkInTime} • ${t("earlyFee")}: ${state.settings.earlyCheckInFee}`;
 
@@ -861,8 +907,8 @@
       const activePromos = (state.promoCodes || []).filter(p => !p.expiryDate || today <= p.expiryDate);
       document.getElementById("publicPromosStrip").innerHTML = activePromos.map(p => `
         <div class="promo-card">
-          <div><strong>${p.discountPercent}% OFF</strong><div style="font-size:0.78rem; color:var(--text-muted);">${p.description || ""}</div></div>
-          <span class="promo-code-pill">${p.code}</span>
+          <div><strong>${Number(p.discountPercent) || 0}% OFF</strong><div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(p.description || "")}</div></div>
+          <span class="promo-code-pill">${escapeHtml(p.code)}</span>
         </div>
       `).join("");
 
@@ -892,39 +938,39 @@
         const items = Array.isArray(u.galleryItems) && u.galleryItems.length
           ? u.galleryItems
           : buildUnitGallery(u.contentAr, u.contentEn, (u.contentAr || "").includes("سريرين"));
-        const cover = u.imageUrl || items[0].url;
+        const cover = safeHttpUrl(u.imageUrl) || items[0].url;
         return `
           <article class="unit-card">
-            <div class="unit-img-wrap" onclick="openGalleryModal(${u.id})">
-              <img id="card-img-${u.id}" src="${cover}" alt="${t("unitPrefix")} ${u.apartmentNumber}" loading="lazy" />
+            <div class="unit-img-wrap" onclick="openGalleryModal(${Number(u.id)})">
+              <img id="card-img-${Number(u.id)}" src="${escapeHtml(cover)}" alt="${escapeHtml(t("unitPrefix"))} ${escapeHtml(u.apartmentNumber)}" loading="lazy" />
               <div class="unit-img-overlay"></div>
               <div class="unit-img-top">
-                <span class="badge badge-gold">${branchLabel}</span>
+                <span class="badge badge-gold">${escapeHtml(branchLabel)}</span>
                 <span class="badge ${u.isAvailable ? "badge-available" : "badge-booked"}">${u.isAvailable ? t("available") : t("booked")}</span>
               </div>
               <div class="unit-img-bottom">
-                <span>${desc}</span>
+                <span>${escapeHtml(desc)}</span>
                 <span class="gallery-pill">📷 ${items.length}</span>
               </div>
             </div>
             <div class="unit-mini-thumbs">
               ${items.map((it, idx) => `
-                <button type="button" class="mini-thumb-btn ${it.url === cover && idx === 0 ? "active" : ""}" onclick="switchCardPhoto(${u.id}, '${it.url}', this)">
-                  <img src="${it.url}" alt="${getComponentTagLabel(it.key)}" loading="lazy" />
-                  <span class="mini-thumb-tag">${getComponentTagLabel(it.key)}</span>
+                <button type="button" class="mini-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchCardPhoto(${Number(u.id)}, '${escapeHtml(it.url)}', this)">
+                  <img src="${escapeHtml(it.url)}" alt="${escapeHtml(getComponentTagLabel(it.key))}" loading="lazy" />
+                  <span class="mini-thumb-tag">${escapeHtml(getComponentTagLabel(it.key))}</span>
                 </button>
               `).join("")}
             </div>
             <div class="unit-body">
               <div style="display:flex; justify-content:space-between;">
-                <strong>${t("unitPrefix")} ${u.apartmentNumber}</strong>
-                <strong style="color:var(--gold-bright);">${u.price} ${t("currency")} / ${t("perNight")}</strong>
+                <strong>${escapeHtml(t("unitPrefix"))} ${escapeHtml(u.apartmentNumber)}</strong>
+                <strong style="color:var(--gold-bright);">${Number(u.price)} ${t("currency")} / ${t("perNight")}</strong>
               </div>
-              <div style="font-size:0.84rem; color:var(--text-secondary);">${desc} — ${t("vatSuffix")}</div>
+              <div style="font-size:0.84rem; color:var(--text-secondary);">${escapeHtml(desc)} — ${t("vatSuffix")}</div>
             </div>
             <div class="unit-footer">
-              <button type="button" class="btn btn-outline-gold btn-sm" onclick="openGalleryModal(${u.id})">🖼️</button>
-              <button class="btn ${u.isAvailable ? "btn-gold" : "btn-ghost"} btn-sm" style="flex:1;" ${u.isAvailable ? `onclick="openBookingModal(${u.id})"` : "disabled"}>
+              <button type="button" class="btn btn-outline-gold btn-sm" onclick="openGalleryModal(${Number(u.id)})">🖼️</button>
+              <button type="button" class="btn ${u.isAvailable ? "btn-gold" : "btn-ghost"} btn-sm" style="flex:1;" ${u.isAvailable ? `onclick="openBookingModal(${Number(u.id)})"` : "disabled"}>
                 ${u.isAvailable ? t("bookNow") : t("booked")}
               </button>
             </div>
@@ -941,11 +987,11 @@
         : buildUnitGallery(u.contentAr, u.contentEn, (u.contentAr || "").includes("سريرين"));
       const branchLabel = u.branch === "درة الحفر 1" ? t("branch1") : t("branch2");
       document.getElementById("galleryModalTitle").textContent = `${branchLabel} — ${t("unitPrefix")} ${u.apartmentNumber}`;
-      document.getElementById("galleryMainImage").src = u.imageUrl || items[0].url;
+      document.getElementById("galleryMainImage").src = safeHttpUrl(u.imageUrl) || items[0].url;
       document.getElementById("galleryThumbsRow").innerHTML = items.map((it, idx) => `
-        <div class="lightbox-thumb-wrap ${idx === 0 ? "active" : ""}" onclick="selectGalleryThumb(this, '${it.url}')">
-          <img src="${it.url}" alt="${getComponentTagLabel(it.key)}" />
-          <div class="lightbox-thumb-label">${getComponentTagLabel(it.key)}</div>
+        <div class="lightbox-thumb-wrap ${idx === 0 ? "active" : ""}" onclick="selectGalleryThumb(this, '${escapeHtml(it.url)}')">
+          <img src="${escapeHtml(it.url)}" alt="${escapeHtml(getComponentTagLabel(it.key))}" />
+          <div class="lightbox-thumb-label">${escapeHtml(getComponentTagLabel(it.key))}</div>
         </div>
       `).join("");
       const bookBtn = document.getElementById("galleryBookDirectBtn");
@@ -955,7 +1001,9 @@
       document.getElementById("galleryModal").classList.add("active");
     }
     function selectGalleryThumb(el, src) {
-      document.getElementById("galleryMainImage").src = src;
+      const safe = safeHttpUrl(src);
+      if (!safe) return;
+      document.getElementById("galleryMainImage").src = safe;
       document.querySelectorAll(".lightbox-thumb-wrap").forEach(w => w.classList.remove("active"));
       el.classList.add("active");
     }
@@ -964,7 +1012,7 @@
     function setBranchFilter(b) { activeBranch = b; renderPublic(); }
     function handleDurraTripleClick() {
       clicks += 1; clearTimeout(clickTimer);
-      if (clicks >= 3) { clicks = 0; document.getElementById("adminGateModal").classList.add("active"); return; }
+      if (clicks >= 3) { clicks = 0; document.getElementById("adminGateError").textContent = ""; document.getElementById("adminGateModal").classList.add("active"); return; }
       clickTimer = setTimeout(() => { clicks = 0; }, 900);
     }
     function closeAdminGateModal() { document.getElementById("adminGateModal").classList.remove("active"); }
@@ -973,6 +1021,7 @@
       if (document.getElementById("adminPassInput").value.trim() !== state.settings.adminPassword) {
         document.getElementById("adminGateError").textContent = t("wrongPass"); return;
       }
+      document.getElementById("adminPassInput").value = "";
       closeAdminGateModal(); openAdminControlModal();
     }
 
@@ -983,7 +1032,7 @@
       document.getElementById("adminBranch1MapUrl").value = state.settings.branch1MapUrl || "";
       document.getElementById("adminBranch2MapUrl").value = state.settings.branch2MapUrl || "";
       document.getElementById("marketComparisonBox").innerHTML = state.marketPricesHafr.map(m => `
-        <div class="stat-box"><div style="font-size:0.82rem; color:var(--text-muted);">${lang === "en" ? m.sourceEn : m.sourceAr}</div><div class="stat-num">${m.avgPrice} ${t("currency")}</div></div>
+        <div class="stat-box"><div style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(lang === "en" ? m.sourceEn : m.sourceAr)}</div><div class="stat-num">${Number(m.avgPrice)} ${t("currency")}</div></div>
       `).join("");
       renderAdminPromos(); renderAdminUnitsList(); renderAdminBookingsList(); renderBlackouts();
       document.getElementById("adminControlModal").classList.add("active");
@@ -993,7 +1042,7 @@
     async function updateUnitPhotoUrl() {
       const branch = document.getElementById("adminPhotoBranch").value;
       const aptNum = document.getElementById("adminPhotoAptNum").value.trim();
-      const url = document.getElementById("adminPhotoUrlInput").value.trim();
+      const url = safeHttpUrl(document.getElementById("adminPhotoUrlInput").value);
       if (!aptNum || !url) return;
       const next = {
         ...state,
@@ -1017,8 +1066,8 @@
       if (adminUnitsFilter === "booked") list = list.filter(u => !u.isAvailable);
       document.getElementById("adminUnitsStatusList").innerHTML = list.map(u => `
         <div class="admin-item-row">
-          <div><strong>${u.branch} — ${t("unitPrefix")} ${u.apartmentNumber}</strong> | ${u.price} ${t("currency")} | ${u.isAvailable ? "🟢 متاحة" : "🔴 محجوزة"}</div>
-          <button type="button" class="btn ${u.isAvailable ? "btn-danger" : "btn-whatsapp"} btn-sm" onclick="toggleUnitStatus(${u.id})">
+          <div><strong>${escapeHtml(u.branch)} — ${t("unitPrefix")} ${escapeHtml(u.apartmentNumber)}</strong> | ${Number(u.price)} ${t("currency")} | ${u.isAvailable ? "🟢 متاحة" : "🔴 محجوزة"}</div>
+          <button type="button" class="btn ${u.isAvailable ? "btn-danger" : "btn-whatsapp"} btn-sm" onclick="toggleUnitStatus(${Number(u.id)})">
             ${u.isAvailable ? "تحديد كمحجوزة" : "إتاحة الوحدة"}
           </button>
         </div>
@@ -1031,25 +1080,45 @@
 
     function renderAdminBookingsList() {
       const box = document.getElementById("adminBookingsList");
-      if (!state.bookings.length) {
+      const cancelledLog = Array.isArray(state.cancelledBookingsLog) ? state.cancelledBookingsLog : [];
+      if (!state.bookings.length && !cancelledLog.length) {
         box.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem;">${lang === "en" ? "No active bookings." : "لا توجد حجوزات قائمة."}</div>`;
         return;
       }
-      box.innerHTML = state.bookings.map(b => `
+      const activeHtml = state.bookings.map(b => `
         <div class="admin-item-row">
-          <div><strong>${b.booking_code}</strong> • ${b.branch} (${t("unitPrefix")} ${b.apartment_number}) • ${b.guest_name} (${b.guest_phone}) • ${b.nights} ${t("perNight")} • ${b.check_in_datetime || "-"} → ${b.check_out_datetime || "-"} • ${b.total_price || 0} ${t("currency")}</div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="deleteBookingAdmin('${b.booking_code}')">إلغاء وحذف</button>
+          <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")}</div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
         </div>
       `).join("");
+      const cancelledHtml = cancelledLog.slice(0, 15).map(c => {
+        const badgeText = c.cancelled_by === "admin" ? t("cancelledByAdminBadge") : t("cancelledByGuestBadge");
+        return `
+          <div class="admin-item-row" style="opacity:0.82;">
+            <div><span class="badge badge-booked">${escapeHtml(badgeText)}</span> <strong>${escapeHtml(c.booking_code)}</strong> • ${escapeHtml(c.branch)} (${t("unitPrefix")} ${escapeHtml(c.apartment_number)}) • ${escapeHtml(c.guest_name)} (${escapeHtml(c.guest_phone)})</div>
+          </div>
+        `;
+      }).join("");
+      box.innerHTML = activeHtml + cancelledHtml;
     }
-    async function deleteBookingAdmin(code) {
-      const target = state.bookings.find(b => b.booking_code === code);
+
+    async function cancelBookingByCode(code, source = "admin") {
+      const normalized = String(code || "").trim().toLowerCase();
+      const target = state.bookings.find(b => String(b.booking_code || "").trim().toLowerCase() === normalized);
+      if (!target) return;
+      const logEntry = { ...target, cancelled_at: new Date().toISOString(), cancelled_by: source === "guest" ? "guest" : "admin" };
       const next = {
         ...state,
-        bookings: state.bookings.filter(b => b.booking_code !== code),
-        apartments: target ? state.apartments.map(u => (u.branch === target.branch && u.apartmentNumber === target.apartment_number) ? { ...u, isAvailable: true } : u) : state.apartments
+        bookings: state.bookings.filter(b => b.booking_code !== target.booking_code),
+        cancelledBookingsLog: [logEntry, ...(state.cancelledBookingsLog || [])],
+        apartments: state.apartments.map(u => (u.branch === target.branch && u.apartmentNumber === target.apartment_number) ? { ...u, isAvailable: true } : u)
       };
-      await persistLocalSql(next); renderAdminBookingsList(); renderAdminUnitsList();
+      await persistLocalSql(next);
+      if (document.getElementById("adminControlModal").classList.contains("active")) {
+        renderAdminBookingsList(); renderAdminUnitsList();
+      }
+      lookupBookingFromBox();
+      showToast(source === "guest" ? t("cancelledByGuestOk") : t("cancelledByAdminOk"));
     }
 
     function addPromoCode(e) {
@@ -1069,8 +1138,8 @@
     function renderAdminPromos() {
       document.getElementById("adminPromosList").innerHTML = state.promoCodes.map(p => `
         <div class="admin-item-row">
-          <div><strong>${p.code}</strong> — ${p.discountPercent}% | ${p.branchScope} | ${p.roomScope} | ${p.expiryDate || "∞"}</div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="removePromo('${p.id}')">✕</button>
+          <div><strong>${escapeHtml(p.code)}</strong> — ${Number(p.discountPercent)}% | ${escapeHtml(p.branchScope)} | ${escapeHtml(p.roomScope)} | ${escapeHtml(p.expiryDate || "∞")}</div>
+          <button type="button" class="btn btn-danger btn-sm" onclick="removePromo('${escapeHtml(p.id)}')">✕</button>
         </div>
       `).join("");
     }
@@ -1083,7 +1152,7 @@
       state.blackouts.push({ apt, from, to }); renderBlackouts();
     }
     function renderBlackouts() {
-      document.getElementById("blackoutList").innerHTML = (state.blackouts || []).map(b => `<div>• ${t("unitPrefix")} ${b.apt}: ${b.from} → ${b.to}</div>`).join("");
+      document.getElementById("blackoutList").innerHTML = (state.blackouts || []).map(b => `<div>• ${t("unitPrefix")} ${escapeHtml(b.apt)}: ${escapeHtml(b.from)} → ${escapeHtml(b.to)}</div>`).join("");
     }
     function syncMarketPricesLocal() {
       const avg = Math.round(state.marketPricesHafr.reduce((s, x) => s + x.avgPrice, 0) / state.marketPricesHafr.length);
@@ -1096,10 +1165,10 @@
         settings: {
           ...state.settings,
           adminPassword: newPass || state.settings.adminPassword,
-          earlyCheckInFee: Number(document.getElementById("adminEarlyFee").value || 0),
+          earlyCheckInFee: Math.max(0, Number(document.getElementById("adminEarlyFee").value || 0)),
           trustClause: document.getElementById("adminTrustClause").value.trim() || t("trustClause"),
-          branch1MapUrl: document.getElementById("adminBranch1MapUrl").value.trim(),
-          branch2MapUrl: document.getElementById("adminBranch2MapUrl").value.trim()
+          branch1MapUrl: safeHttpUrl(document.getElementById("adminBranch1MapUrl").value),
+          branch2MapUrl: safeHttpUrl(document.getElementById("adminBranch2MapUrl").value)
         }
       };
       await persistLocalSql(next); showToast(t("savedOk")); closeAdminControlModal();
@@ -1119,7 +1188,7 @@
 
     function openBookingModal(id) {
       selectedApt = state.apartments.find(u => u.id === id);
-      if (!selectedApt) return;
+      if (!selectedApt || !selectedApt.isAvailable) return;
       const branchLabel = selectedApt.branch === "درة الحفر 1" ? t("branch1") : t("branch2");
       document.getElementById("bookingModalTitle").textContent = `${t("bookNow")} — ${t("unitPrefix")} ${selectedApt.apartmentNumber} (${branchLabel})`;
       document.getElementById("checkInDateTime").value = formatDefaultCheckIn();
@@ -1127,6 +1196,7 @@
       document.getElementById("promoCodeField").value = "";
       document.getElementById("earlyCheckInBox").checked = false;
       document.getElementById("bookingSuccessBox").innerHTML = "";
+      document.getElementById("confirmBookingBtnEl").disabled = false;
       updateBookingTotal(); document.getElementById("bookingModal").classList.add("active");
     }
     function closeBookingModal() { document.getElementById("bookingModal").classList.remove("active"); }
@@ -1139,7 +1209,7 @@
       const promo = code ? state.promoCodes.find(p => p.code === code && isPromoValid(p, selectedApt)) : null;
       const base = selectedApt.price * nights;
       const discountAmt = promo ? Math.round(base * (promo.discountPercent / 100)) : 0;
-      let total = base - discountAmt;
+      let total = Math.max(0, base - discountAmt);
       if (document.getElementById("earlyCheckInBox").checked) total += Number(state.settings.earlyCheckInFee || 0);
       document.getElementById("summaryCheckIn").textContent = checkInVal ? new Date(checkInVal).toLocaleString(lang === "en" ? "en-US" : "ar-SA") : "-";
       document.getElementById("summaryCheckOut").textContent = computeCheckOutStr(checkInVal, nights);
@@ -1152,13 +1222,16 @@
 
     async function submitUnitBooking(e) {
       e.preventDefault();
+      if (!selectedApt || !selectedApt.isAvailable) return;
       const calc = updateBookingTotal();
       const code = "DH-" + Date.now().toString().slice(-5);
       const name = document.getElementById("guestName").value.trim();
       const phone = document.getElementById("guestPhone").value.trim();
+      const cleanGuestPhone = phone.replace(/[^\d]/g, "");
+      const checkOutStr = computeCheckOutStr(calc.checkInVal, calc.nights);
       const booking = {
         booking_code: code, guest_name: name, guest_phone: phone, nights: calc.nights,
-        check_in_datetime: calc.checkInVal, check_out_datetime: computeCheckOutStr(calc.checkInVal, calc.nights),
+        check_in_datetime: calc.checkInVal, check_out_datetime: checkOutStr,
         total_price: calc.total, apartment_number: selectedApt.apartmentNumber, branch: selectedApt.branch
       };
       const next = {
@@ -1167,35 +1240,53 @@
         apartments: state.apartments.map(u => u.id === selectedApt.id ? { ...u, isAvailable: false } : u)
       };
       await persistLocalSql(next);
+      selectedApt = { ...selectedApt, isAvailable: false };
+      document.getElementById("confirmBookingBtnEl").disabled = true;
       const waMsg = encodeURIComponent(
         lang === "en"
           ? `Durrat Al-Hafr Booking (${code}) - ${selectedApt.branch} Unit ${selectedApt.apartmentNumber}, ${calc.nights} night(s), Total: ${calc.total} SAR.`
           : `تأكيد حجز درة الحفر (${code}) - ${selectedApt.branch} شقة ${selectedApt.apartmentNumber}، ${calc.nights} ليالٍ، الإجمالي: ${calc.total} ر.س.`
       );
+      const waPhone = cleanGuestPhone.startsWith("966") ? cleanGuestPhone : `966${cleanGuestPhone.replace(/^0/, "")}`;
       document.getElementById("bookingSuccessBox").innerHTML = `
         <div class="summary-box">
-          <strong>${code}</strong>
-          <div style="margin-top:8px;"><a class="btn btn-whatsapp btn-sm" target="_blank" href="https://wa.me/966${phone.replace(/^0/, "")}?text=${waMsg}">${t("waSend")}</a></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong>${escapeHtml(code)}</strong>
+            <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyBookingCode('${escapeHtml(code)}')">${t("copyCode")}</button>
+          </div>
+          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">${t("checkOutSummary")} ${escapeHtml(checkOutStr)}</div>
+          <div style="margin-top:10px;"><a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${escapeHtml(waPhone)}?text=${waMsg}">${t("waSend")}</a></div>
         </div>
       `;
     }
 
     function lookupBookingFromBox() {
-      const val = document.getElementById("quickLookupInput").value.trim();
-      const found = (state.bookings || []).find(b => b.booking_code === val || b.guest_phone === val);
+      const val = document.getElementById("quickLookupInput").value.trim().toLowerCase();
+      if (!val) { document.getElementById("quickLookupResult").innerHTML = ""; return; }
+      const cleanVal = val.replace(/[^\d]/g, "");
+      const found = (state.bookings || []).find(b =>
+        String(b.booking_code || "").trim().toLowerCase() === val ||
+        (cleanVal && String(b.guest_phone || "").replace(/[^\d]/g, "") === cleanVal)
+      );
       document.getElementById("quickLookupResult").innerHTML = found
-        ? `<div class="summary-box"><strong>${found.booking_code}</strong> • ${t("unitPrefix")} ${found.apartment_number} • ${found.nights} ${t("perNight")}</div>`
+        ? `<div class="summary-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div><strong>${escapeHtml(found.booking_code)}</strong> • ${escapeHtml(found.branch)} • ${t("unitPrefix")} ${escapeHtml(found.apartment_number)} • ${Number(found.nights)} ${t("perNight")}</div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(found.booking_code)}', 'guest')">${t("cancelBookingAction")}</button>
+            </div>
+          </div>`
         : "";
     }
 
     function applyIncomingRealtimeState(payload) {
       if (!payload || payload.sourceClientId === clientId) return;
-      state = { ...defaultState, ...payload, settings: { ...defaultState.settings, ...(payload.settings || {}) } };
+      state = normalizeState(payload);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderPublic();
       if (document.getElementById("adminControlModal").classList.contains("active")) {
         renderAdminUnitsList(); renderAdminBookingsList();
       }
+      lookupBookingFromBox();
     }
 
     if (liveChannel) liveChannel.onmessage = (e) => applyIncomingRealtimeState(e.data);
@@ -1207,7 +1298,10 @@
 
     applyLanguage();
     if (typeof io === "function") {
-      window.__durraSocket = io({ transports: ["websocket", "polling"] });
+      const socketUrl = window.DURRAT_API_BASE || undefined;
+      window.__durraSocket = socketUrl
+        ? io(socketUrl, { transports: ["websocket", "polling"] })
+        : io({ transports: ["websocket", "polling"] });
       window.__durraSocket.on("site:updated", applyIncomingRealtimeState);
     }
   </script>
