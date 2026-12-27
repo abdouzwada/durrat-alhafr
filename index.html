@@ -130,6 +130,13 @@
     }
     .payment-method-card input[type="radio"] { accent-color: var(--gold); }
 
+    .prepaid-confirm-box {
+      display: none; margin: 10px 0 12px; padding: 11px 13px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.1); font-size: 0.85rem; font-weight: 700; color: var(--gold-bright);
+    }
+    .prepaid-confirm-box.active { display: flex; align-items: center; gap: 8px; }
+
     .admin-toggle-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: var(--bg-card); border: 1px solid var(--border-subtle);
@@ -237,7 +244,8 @@
   <script>
     (function () {
       const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-      const configuredBase = (window.DURRAT_API_BASE || "").trim();
+      const MAIN_SERVER_BASE = "https://abdouzwada.github.io/durrat-alhafr/";
+      const configuredBase = (window.DURRAT_API_BASE || MAIN_SERVER_BASE).trim();
       window.DURRAT_API_BASE = isLocal ? "" : configuredBase;
       const origFetch = window.fetch.bind(window);
       window.fetch = function (input, init) {
@@ -395,9 +403,13 @@
       </div>
       <div class="modal-body">
         <div class="admin-panel-box">
-          <h4>🔐 <span data-i18n="secSecurity">الأمان، قواعد الدخول (2:00 ظهراً)، والرسوم</span></h4>
+          <h4>🔐 <span data-i18n="secSecurity">الأمان، قواعد الدخول (2:00 مساءً) والخروج (12:00 مساءً)، والرسوم</span></h4>
           <div class="form-grid-3">
             <div class="field-group"><label data-i18n="changePass">تغيير كلمة المرور (الحالية abdou)</label><input type="password" id="adminNewPassword" class="input" /></div>
+            <div class="field-group"><label data-i18n="checkInTimeLbl">وقت الدخول الافتراضي</label><input type="time" id="adminCheckInTime" class="input" value="14:00" /></div>
+            <div class="field-group"><label data-i18n="checkOutTimeLbl">وقت الخروج الافتراضي</label><input type="time" id="adminCheckOutTime" class="input" value="12:00" /></div>
+          </div>
+          <div class="form-grid-2">
             <div class="field-group"><label data-i18n="earlyFee">رسوم الدخول المبكر (ر.س)</label><input type="number" id="adminEarlyFee" class="input" min="0" value="50" /></div>
             <div class="field-group"><label data-i18n="trustClauseLabel">بند الاستعمال بالأمانة في العقد</label><input type="text" id="adminTrustClause" class="input" /></div>
           </div>
@@ -406,6 +418,10 @@
         <div class="admin-panel-box">
           <h4>💳 <span data-i18n="secPayments">التحكم في طرق الدفع عند الحجز</span></h4>
           <div class="form-grid-2" id="adminPaymentMethodsBox"></div>
+          <label class="admin-toggle-row" style="margin-top:10px;">
+            <span data-i18n="requirePrepaidConfirmLbl">🔒 إلزام تأكيد السداد الفعلي قبل إتمام الحجز في حالات الدفع المسبق</span>
+            <input type="checkbox" id="adminRequirePrepaidConfirm" checked />
+          </label>
         </div>
 
         <div class="admin-panel-box">
@@ -516,9 +532,14 @@
             <div class="payment-methods-grid" id="bookingPaymentMethods"></div>
           </div>
 
+          <label class="prepaid-confirm-box" id="prepaidConfirmBox">
+            <input type="checkbox" id="prepaidPaymentConfirmed" onchange="updatePrepaidConfirmState()" />
+            <span data-i18n="prepaidConfirmLbl">أؤكد أنه تم السداد الفعلي للمبلغ أعلاه (لا يتم إتمام الحجز قبل تأكيد السداد)</span>
+          </label>
+
           <label style="display:flex; gap:8px; align-items:center; color:var(--gold-bright); font-weight:700; margin-bottom:10px;">
             <input type="checkbox" id="earlyCheckInBox" onchange="updateBookingTotal()" />
-            <span data-i18n="earlyCheckInLbl">طلب دخول مبكر (قبل 2:00 ظهراً)</span>
+            <span data-i18n="earlyCheckInLbl">طلب دخول مبكر (قبل 2:00 مساءً)</span>
           </label>
           <div class="summary-box">
             <div class="summary-row"><span data-i18n="checkInSummary">موعد الدخول:</span><strong id="summaryCheckIn">-</strong></div>
@@ -554,10 +575,10 @@
     };
 
     const PAYMENT_METHODS_DEF = [
-      { key: "mada", icon: "💳", labelAr: "بطاقة / مدى باي", labelEn: "Card / Mada Pay" },
-      { key: "apple_pay", icon: "", labelAr: "ابل باي", labelEn: "Apple Pay" },
-      { key: "cash", icon: "💵", labelAr: "الدفع عند الوصول", labelEn: "Pay on Arrival" },
-      { key: "bank_transfer", icon: "🏦", labelAr: "تحويل بنكي", labelEn: "Bank Transfer" }
+      { key: "mada", icon: "💳", labelAr: "بطاقة / مدى باي", labelEn: "Card / Mada Pay", prepaid: true },
+      { key: "apple_pay", icon: "", labelAr: "ابل باي", labelEn: "Apple Pay", prepaid: true },
+      { key: "cash", icon: "💵", labelAr: "الدفع عند الوصول", labelEn: "Pay on Arrival", prepaid: false },
+      { key: "bank_transfer", icon: "🏦", labelAr: "تحويل بنكي", labelEn: "Bank Transfer", prepaid: true }
     ];
 
     const I18N = {
@@ -579,8 +600,10 @@
         sortDefault: "ترتيب حسب الرقم", sortAsc: "السعر: الأقل للأعلى", sortDesc: "السعر: الأعلى للأقل",
         footerBrand: "درة الحفر", loginTitle: "تسجيل الدخول", passwordLabel: "كلمة المرور", loginBtn: "دخول",
         adminTitle: "⚙️ لوحة التحكم — إدارة المنشأة والمزامنة المحلية",
-        secSecurity: "الأمان، قواعد الدخول (2:00 ظهراً)، والرسوم",
+        secSecurity: "الأمان، قواعد الدخول (2:00 مساءً) والخروج (12:00 مساءً)، والرسوم",
+        checkInTimeLbl: "وقت الدخول الافتراضي", checkOutTimeLbl: "وقت الخروج الافتراضي",
         secPayments: "التحكم في طرق الدفع عند الحجز",
+        requirePrepaidConfirmLbl: "🔒 إلزام تأكيد السداد الفعلي قبل إتمام الحجز في حالات الدفع المسبق",
         secMaps: "روابط الخرائط (أضف الموقع يدوياً لتحديثه لحظياً على الموقع)",
         secPhotos: "تحديث صور الشقق (تظهر متوسطة باحترافية وتُحدّث لحظياً)",
         updatePhotoBtn: "🖼️ تحديث صورة الشقة الآن",
@@ -600,8 +623,11 @@
         closeBtn: "إغلاق", saveAllBtn: "💾 حفظ جميع التعديلات ومزامنة لحظية",
         guestNameLbl: "اسم العميل", guestPhoneLbl: "رقم الجوال", nightsLbl: "عدد الليالي",
         checkInLbl: "تاريخ ووقت الدخول", checkInSummary: "موعد الدخول:", checkOutSummary: "موعد الخروج:",
-        promoLbl: "كود الخصم", earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 ظهراً)",
+        promoLbl: "كود الخصم", earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 مساءً)",
         paymentMethodLbl: "طريقة الدفع", paymentSummaryLbl: "طريقة الدفع:",
+        prepaidConfirmLbl: "أؤكد أنه تم السداد الفعلي للمبلغ أعلاه (لا يتم إتمام الحجز قبل تأكيد السداد)",
+        prepaidRequiredWarn: "لا يمكن إتمام الحجز في حالات الدفع المسبق إلا بعد تأكيد السداد.",
+        paidBadge: "تم السداد المسبق", unpaidBadge: "عند الوصول",
         noPaymentEnabled: "لا توجد طرق دفع مفعّلة حالياً من الإدارة.",
         selectPaymentWarn: "يرجى اختيار طريقة دفع متاحة.",
         discountLbl: "الخصم المطبق:", totalLbl: "الإجمالي النهائي:", loyaltyLbl: "نقاط الولاء المكتسبة:",
@@ -642,8 +668,10 @@
         sortDefault: "Sort by Unit #", sortAsc: "Price: Low to High", sortDesc: "Price: High to Low",
         footerBrand: "Durrat Al-Hafr", loginTitle: "Sign In", passwordLabel: "Password", loginBtn: "Sign In",
         adminTitle: "⚙️ Admin Panel — Property Management & Local SQL Sync",
-        secSecurity: "Security, Check-In Rules (2:00 PM) & Fees",
+        secSecurity: "Security, Check-In (2:00 PM) / Check-Out (12:00 PM) & Fees",
+        checkInTimeLbl: "Default Check-In Time", checkOutTimeLbl: "Default Check-Out Time",
         secPayments: "Payment Methods Control",
+        requirePrepaidConfirmLbl: "🔒 Require payment confirmation before completing prepaid bookings",
         secMaps: "Map Links (Add manually to publish live on the site)",
         secPhotos: "Update Apartment Photos (Medium-sized gallery, live sync)",
         updatePhotoBtn: "🖼️ Update Apartment Photo",
@@ -664,6 +692,9 @@
         checkInLbl: "Check-In Date & Time", checkInSummary: "Check-In:", checkOutSummary: "Check-Out:",
         promoLbl: "Promo Code", earlyCheckInLbl: "Request Early Check-In (before 2:00 PM)",
         paymentMethodLbl: "Payment Method", paymentSummaryLbl: "Payment Method:",
+        prepaidConfirmLbl: "I confirm that the payment above has been completed (prepaid bookings require confirmation)",
+        prepaidRequiredWarn: "Prepaid bookings cannot be completed until payment is confirmed.",
+        paidBadge: "Prepaid Confirmed", unpaidBadge: "Pay on Arrival",
         noPaymentEnabled: "No payment methods are currently enabled by management.",
         selectPaymentWarn: "Please select an available payment method.",
         discountLbl: "Discount Applied:", totalLbl: "Final Total:", loyaltyLbl: "Loyalty Points Earned:",
@@ -701,6 +732,11 @@
       const s = String(url || "").trim();
       if (/^https?:\/\//i.test(s)) return s;
       return "";
+    }
+
+    function isPrepaidMethod(key) {
+      const found = PAYMENT_METHODS_DEF.find(m => m.key === key);
+      return Boolean(found && found.prepaid);
     }
 
     function getPaymentMethodLabel(key) {
@@ -788,9 +824,10 @@
 
     const defaultState = {
       settings: {
-        adminPassword: "abdou", checkInTime: "14:00", earlyCheckInFee: 50,
+        adminPassword: "abdou", checkInTime: "14:00", checkOutTime: "12:00", earlyCheckInFee: 50,
         trustClause: I18N.ar.trustClause, bannerPhone: "0532717999",
         branch1MapUrl: "", branch2MapUrl: "",
+        requirePrepaidConfirm: true,
         paymentMethods: {
           mada: true,
           apple_pay: true,
@@ -828,6 +865,9 @@
         settings: {
           ...defaultState.settings,
           ...(saved.settings || {}),
+          checkInTime: (saved.settings && saved.settings.checkInTime) || "14:00",
+          checkOutTime: (saved.settings && saved.settings.checkOutTime) || "12:00",
+          requirePrepaidConfirm: !(saved.settings && saved.settings.requirePrepaidConfirm === false),
           paymentMethods: {
             ...defaultState.settings.paymentMethods,
             ...((saved.settings && saved.settings.paymentMethods) || {})
@@ -1011,7 +1051,8 @@
       document.getElementById("bannerPhoneDisplay").textContent = cleanPhone;
       document.getElementById("bannerWhatsappLink").href = `https://wa.me/966${cleanPhone.replace(/^0/, "")}`;
       document.getElementById("footerMarqueeText").textContent = t("marqueeText");
-      document.getElementById("checkInPolicyDisplay").textContent = `${lang === "en" ? "Check-in" : "الدخول"}: ${state.settings.checkInTime} • ${t("earlyFee")}: ${state.settings.earlyCheckInFee}`;
+      document.getElementById("checkInPolicyDisplay").textContent =
+        `${lang === "en" ? "Check-in" : "الدخول"}: ${state.settings.checkInTime} • ${lang === "en" ? "Check-out" : "الخروج"}: ${state.settings.checkOutTime} • ${t("earlyFee")}: ${state.settings.earlyCheckInFee}`;
 
       const today = new Date().toISOString().slice(0, 10);
       const activePromos = (state.promoCodes || []).filter(p => !p.expiryDate || today <= p.expiryDate);
@@ -1150,8 +1191,11 @@
 
     function openAdminControlModal() {
       document.getElementById("adminNewPassword").value = "";
+      document.getElementById("adminCheckInTime").value = state.settings.checkInTime || "14:00";
+      document.getElementById("adminCheckOutTime").value = state.settings.checkOutTime || "12:00";
       document.getElementById("adminEarlyFee").value = state.settings.earlyCheckInFee;
       document.getElementById("adminTrustClause").value = state.settings.trustClause;
+      document.getElementById("adminRequirePrepaidConfirm").checked = state.settings.requirePrepaidConfirm !== false;
       document.getElementById("adminBranch1MapUrl").value = state.settings.branch1MapUrl || "";
       document.getElementById("adminBranch2MapUrl").value = state.settings.branch2MapUrl || "";
       document.getElementById("marketComparisonBox").innerHTML = state.marketPricesHafr.map(m => `
@@ -1209,12 +1253,17 @@
         box.innerHTML = `<div style="color:var(--text-muted); font-size:0.85rem;">${lang === "en" ? "No active bookings." : "لا توجد حجوزات قائمة."}</div>`;
         return;
       }
-      const activeHtml = state.bookings.map(b => `
-        <div class="admin-item-row">
-          <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span></div>
-          <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
-        </div>
-      `).join("");
+      const activeHtml = state.bookings.map(b => {
+        const payStatus = b.payment_status === "paid"
+          ? `<span class="badge badge-available">${escapeHtml(t("paidBadge"))}</span>`
+          : `<span class="badge badge-gold">${escapeHtml(t("unpaidBadge"))}</span>`;
+        return `
+          <div class="admin-item-row">
+            <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span> ${payStatus}</div>
+            <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
+          </div>
+        `;
+      }).join("");
       const cancelledHtml = cancelledLog.slice(0, 15).map(c => {
         const badgeText = c.cancelled_by === "admin" ? t("cancelledByAdminBadge") : t("cancelledByGuestBadge");
         return `
@@ -1295,8 +1344,11 @@
         settings: {
           ...state.settings,
           adminPassword: newPass || state.settings.adminPassword,
+          checkInTime: document.getElementById("adminCheckInTime").value || "14:00",
+          checkOutTime: document.getElementById("adminCheckOutTime").value || "12:00",
           earlyCheckInFee: Math.max(0, Number(document.getElementById("adminEarlyFee").value || 0)),
           trustClause: document.getElementById("adminTrustClause").value.trim() || t("trustClause"),
+          requirePrepaidConfirm: Boolean(document.getElementById("adminRequirePrepaidConfirm").checked),
           branch1MapUrl: safeHttpUrl(document.getElementById("adminBranch1MapUrl").value),
           branch2MapUrl: safeHttpUrl(document.getElementById("adminBranch2MapUrl").value),
           paymentMethods
@@ -1306,7 +1358,9 @@
     }
 
     function formatDefaultCheckIn() {
-      const now = new Date(); now.setHours(14, 0, 0, 0);
+      const [hStr, mStr] = String(state.settings.checkInTime || "14:00").split(":");
+      const now = new Date();
+      now.setHours(Number(hStr) || 14, Number(mStr) || 0, 0, 0);
       return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
     function computeCheckOutStr(checkInVal, nights) {
@@ -1314,7 +1368,20 @@
       const d = new Date(checkInVal);
       if (Number.isNaN(d.getTime())) return checkInVal;
       d.setDate(d.getDate() + nights);
+      const [outH, outM] = String(state.settings.checkOutTime || "12:00").split(":");
+      d.setHours(Number(outH) || 12, Number(outM) || 0, 0, 0);
       return d.toLocaleString(lang === "en" ? "en-US" : "ar-SA");
+    }
+
+    function updatePrepaidConfirmState() {
+      const box = document.getElementById("prepaidConfirmBox");
+      const checkbox = document.getElementById("prepaidPaymentConfirmed");
+      const submitBtn = document.getElementById("confirmBookingBtnEl");
+      const needsPrepaid = Boolean(selectedPaymentMethod && isPrepaidMethod(selectedPaymentMethod) && state.settings.requirePrepaidConfirm !== false);
+      if (box) box.classList.toggle("active", needsPrepaid);
+      if (submitBtn && selectedApt && selectedApt.isAvailable) {
+        submitBtn.disabled = needsPrepaid && !(checkbox && checkbox.checked);
+      }
     }
 
     function renderBookingPaymentMethods() {
@@ -1325,6 +1392,7 @@
       if (!enabled.length) {
         selectedPaymentMethod = "";
         box.innerHTML = `<div style="color:#fca5a5; font-size:0.84rem; grid-column:1 / -1;">${t("noPaymentEnabled")}</div>`;
+        updatePrepaidConfirmState();
         return;
       }
       if (!enabled.some(m => m.key === selectedPaymentMethod)) {
@@ -1339,10 +1407,13 @@
           </label>
         `;
       }).join("");
+      updatePrepaidConfirmState();
     }
 
     function selectPaymentMethod(key) {
       selectedPaymentMethod = key;
+      const cb = document.getElementById("prepaidPaymentConfirmed");
+      if (cb) cb.checked = false;
       renderBookingPaymentMethods();
       updateBookingTotal();
     }
@@ -1356,6 +1427,7 @@
       document.getElementById("nightsCount").value = 1;
       document.getElementById("promoCodeField").value = "";
       document.getElementById("earlyCheckInBox").checked = false;
+      document.getElementById("prepaidPaymentConfirmed").checked = false;
       document.getElementById("bookingSuccessBox").innerHTML = "";
       document.getElementById("confirmBookingBtnEl").disabled = false;
       renderBookingPaymentMethods();
@@ -1381,6 +1453,7 @@
       document.getElementById("summaryTotalPrice").textContent = `${total} ${t("currency")}`;
       document.getElementById("summaryLoyaltyPoints").textContent = `${nights * 10} ${t("pointsUnit")}`;
       document.getElementById("summaryTrustClause").textContent = state.settings.trustClause || t("trustClause");
+      updatePrepaidConfirmState();
       return { nights, checkInVal, total };
     }
 
@@ -1389,6 +1462,12 @@
       if (!selectedApt || !selectedApt.isAvailable) return;
       if (!selectedPaymentMethod) {
         showToast(t("selectPaymentWarn"));
+        return;
+      }
+      const needsPrepaid = isPrepaidMethod(selectedPaymentMethod) && state.settings.requirePrepaidConfirm !== false;
+      const prepaidConfirmed = Boolean(document.getElementById("prepaidPaymentConfirmed").checked);
+      if (needsPrepaid && !prepaidConfirmed) {
+        showToast(t("prepaidRequiredWarn"));
         return;
       }
       const calc = updateBookingTotal();
@@ -1402,10 +1481,11 @@
       const cleanGuestPhone = phone.replace(/[^\d]/g, "");
       const checkOutStr = computeCheckOutStr(calc.checkInVal, calc.nights);
       const paymentLabel = getPaymentMethodLabel(selectedPaymentMethod);
+      const paymentStatus = isPrepaidMethod(selectedPaymentMethod) ? "paid" : "pending_arrival";
       const booking = {
         booking_code: code, guest_name: name, guest_phone: phone, nights: calc.nights,
         check_in_datetime: calc.checkInVal, check_out_datetime: checkOutStr,
-        payment_method: selectedPaymentMethod,
+        payment_method: selectedPaymentMethod, payment_status: paymentStatus,
         total_price: calc.total, apartment_number: selectedApt.apartmentNumber, branch: selectedApt.branch
       };
       const next = {
@@ -1416,10 +1496,11 @@
       await persistLocalSql(next);
       selectedApt = { ...selectedApt, isAvailable: false };
       document.getElementById("confirmBookingBtnEl").disabled = true;
+      const payStatusLabel = paymentStatus === "paid" ? t("paidBadge") : t("unpaidBadge");
       const waMsg = encodeURIComponent(
         lang === "en"
-          ? `Durrat Al-Hafr Booking (${code}) - ${selectedApt.branch} Unit ${selectedApt.apartmentNumber}, ${calc.nights} night(s), Payment: ${paymentLabel}, Total: ${calc.total} SAR.`
-          : `تأكيد حجز درة الحفر (${code}) - ${selectedApt.branch} شقة ${selectedApt.apartmentNumber}، ${calc.nights} ليالٍ، الدفع: ${paymentLabel}، الإجمالي: ${calc.total} ر.س.`
+          ? `Durrat Al-Hafr Booking (${code}) - ${selectedApt.branch} Unit ${selectedApt.apartmentNumber}, ${calc.nights} night(s), Check-in: ${state.settings.checkInTime}, Check-out: ${state.settings.checkOutTime}, Payment: ${paymentLabel} (${payStatusLabel}), Total: ${calc.total} SAR.`
+          : `تأكيد حجز درة الحفر (${code}) - ${selectedApt.branch} شقة ${selectedApt.apartmentNumber}، ${calc.nights} ليالٍ، الدخول: ${state.settings.checkInTime}، الخروج: ${state.settings.checkOutTime}، الدفع: ${paymentLabel} (${payStatusLabel})، الإجمالي: ${calc.total} ر.س.`
       );
       const waPhone = cleanGuestPhone.startsWith("966") ? cleanGuestPhone : `966${cleanGuestPhone.replace(/^0/, "")}`;
       document.getElementById("bookingSuccessBox").innerHTML = `
@@ -1428,7 +1509,7 @@
             <strong>${escapeHtml(code)}</strong>
             <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyBookingCode('${escapeHtml(code)}')">${t("copyCode")}</button>
           </div>
-          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">${t("paymentSummaryLbl")} ${escapeHtml(paymentLabel)}</div>
+          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">${t("paymentSummaryLbl")} ${escapeHtml(paymentLabel)} (${escapeHtml(payStatusLabel)})</div>
           <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">${t("checkOutSummary")} ${escapeHtml(checkOutStr)}</div>
           <div style="margin-top:10px;"><a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${escapeHtml(waPhone)}?text=${waMsg}">${t("waSend")}</a></div>
         </div>
@@ -1474,6 +1555,12 @@
       if (e.key === STORAGE_KEY && e.newValue) {
         try { applyIncomingRealtimeState(JSON.parse(e.newValue)); } catch {}
       }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) hydrateFromServer();
+    });
+    window.addEventListener("focus", () => {
+      hydrateFromServer();
     });
 
     applyLanguage();
