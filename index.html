@@ -115,6 +115,24 @@
       border-radius: var(--radius-sm); padding: 10px 13px; color: var(--text-primary); font-size: 0.9rem;
     }
 
+    .promo-confirm-box {
+      margin: 0 0 12px; padding: 10px 12px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.75);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .promo-confirm-box.applied {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.12);
+    }
+    .promo-confirm-box.error {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .promo-status-msg { font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); }
+    .promo-confirm-box.applied .promo-status-msg { color: #6ee7b7; }
+    .promo-confirm-box.error .promo-status-msg { color: #fca5a5; }
+
     .payment-methods-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px;
     }
@@ -580,7 +598,11 @@
           <div class="form-grid-3">
             <div class="field-group"><label data-i18n="nightsLbl">عدد الليالي</label><input type="number" id="nightsCount" class="input" min="1" value="1" oninput="updateBookingTotal()" /></div>
             <div class="field-group"><label data-i18n="checkInLbl">تاريخ ووقت الدخول</label><input type="datetime-local" id="checkInDateTime" class="input" onchange="updateBookingTotal()" /></div>
-            <div class="field-group"><label data-i18n="promoLbl">كود الخصم</label><input type="text" id="promoCodeField" class="input" oninput="updateBookingTotal()" /></div>
+            <div class="field-group"><label data-i18n="promoLbl">كود الخصم</label><input type="text" id="promoCodeField" class="input" oninput="handlePromoInputChange()" /></div>
+          </div>
+          <div class="promo-confirm-box" id="promoConfirmBox">
+            <span class="promo-status-msg" id="promoStatusMsg"></span>
+            <button type="button" class="btn btn-outline-gold btn-sm" id="applyPromoCodeBtn" onclick="applyPromoCodeFromBooking()" data-i18n="applyPromoBtn">تطبيق الخصم</button>
           </div>
 
           <div class="field-group">
@@ -690,7 +712,11 @@
         closeBtn: "إغلاق", saveAllBtn: "💾 حفظ جميع التعديلات ومزامنة لحظية",
         guestNameLbl: "اسم العميل", guestPhoneLbl: "رقم الجوال", nightsLbl: "عدد الليالي",
         checkInLbl: "تاريخ ووقت الدخول", checkInSummary: "موعد الدخول:", checkOutSummary: "موعد الخروج:",
-        promoLbl: "كود الخصم", earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 مساءً)",
+        promoLbl: "كود الخصم", applyPromoBtn: "تطبيق الخصم",
+        promoHintDefault: "أدخل كود الخصم ثم اضغط «تطبيق الخصم» لتأكيده على الإجمالي.",
+        promoAppliedMsg: "تم تأكيد وتطبيق الكود ({code}) بخصم {pct}% ({amt} ر.س).",
+        promoInvalidMsg: "كود الخصم غير صالح أو غير منطبق على هذه الوحدة/التاريخ.",
+        earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 مساءً)",
         paymentMethodLbl: "طريقة الدفع", paymentSummaryLbl: "طريقة الدفع:",
         prepaidConfirmLbl: "أؤكد أنه تم السداد الفعلي للمبلغ أعلاه (لا يتم إتمام الحجز قبل تأكيد السداد)",
         prepaidRequiredWarn: "لا يمكن إتمام الحجز في حالات الدفع المسبق إلا بعد تأكيد السداد.",
@@ -767,7 +793,11 @@
         closeBtn: "Close", saveAllBtn: "💾 Save All & Realtime Sync",
         guestNameLbl: "Guest Name", guestPhoneLbl: "Mobile Number", nightsLbl: "Nights",
         checkInLbl: "Check-In Date & Time", checkInSummary: "Check-In:", checkOutSummary: "Check-Out:",
-        promoLbl: "Promo Code", earlyCheckInLbl: "Request Early Check-In (before 2:00 PM)",
+        promoLbl: "Promo Code", applyPromoBtn: "Apply Code",
+        promoHintDefault: "Enter a promo code and click Apply Code to confirm it on the total.",
+        promoAppliedMsg: "Code ({code}) confirmed: {pct}% off ({amt} SAR).",
+        promoInvalidMsg: "Invalid promo code or not eligible for this unit/date.",
+        earlyCheckInLbl: "Request Early Check-In (before 2:00 PM)",
         paymentMethodLbl: "Payment Method", paymentSummaryLbl: "Payment Method:",
         prepaidConfirmLbl: "I confirm that the payment above has been completed (prepaid bookings require confirmation)",
         prepaidRequiredWarn: "Prepaid bookings cannot be completed until payment is confirmed.",
@@ -994,6 +1024,8 @@
     let adminUnitsFilter = "all";
     let selectedApt = null;
     let selectedPaymentMethod = "mada";
+    let appliedPromo = null;
+    let promoValidationState = "idle";
     let reschedulingCode = null;
     let clicks = 0, clickTimer = null;
 
@@ -1376,9 +1408,12 @@
         const earlyBadge = b.early_checkin_forced
           ? `<span class="badge badge-gold">${escapeHtml(t("forcedEarlyBadge"))}</span>`
           : "";
+        const promoBadge = b.promo_code
+          ? `<span class="badge badge-gold">${escapeHtml(b.promo_code)} (-${Number(b.discount_amount || 0)} ${t("currency")})</span>`
+          : "";
         return `
           <div class="admin-item-row">
-            <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span> ${payStatus} ${earlyBadge}</div>
+            <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span> ${payStatus} ${promoBadge} ${earlyBadge}</div>
             <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
           </div>
         `;
@@ -1565,6 +1600,48 @@
       return d.toLocaleString(lang === "en" ? "en-US" : "ar-SA");
     }
 
+    function handlePromoInputChange() {
+      const code = (document.getElementById("promoCodeField").value || "").trim().toUpperCase();
+      if (!appliedPromo || appliedPromo.code !== code) {
+        appliedPromo = null;
+        promoValidationState = "idle";
+      }
+      updateBookingTotal();
+    }
+
+    function applyPromoCodeFromBooking() {
+      if (!selectedApt) return;
+      const code = (document.getElementById("promoCodeField").value || "").trim().toUpperCase();
+      const promo = code ? state.promoCodes.find(p => String(p.code || "").trim().toUpperCase() === code && isPromoValid(p, selectedApt)) : null;
+      if (promo) {
+        appliedPromo = promo;
+        promoValidationState = "applied";
+      } else {
+        appliedPromo = null;
+        promoValidationState = "error";
+      }
+      updateBookingTotal();
+    }
+
+    function renderPromoConfirmBox(nights, discountAmt) {
+      const box = document.getElementById("promoConfirmBox");
+      const msgEl = document.getElementById("promoStatusMsg");
+      if (!box || !msgEl) return;
+      box.classList.remove("applied", "error");
+      if (promoValidationState === "applied" && appliedPromo) {
+        box.classList.add("applied");
+        msgEl.textContent = t("promoAppliedMsg")
+          .replace("{code}", appliedPromo.code)
+          .replace("{pct}", String(Number(appliedPromo.discountPercent) || 0))
+          .replace("{amt}", String(discountAmt));
+      } else if (promoValidationState === "error") {
+        box.classList.add("error");
+        msgEl.textContent = t("promoInvalidMsg");
+      } else {
+        msgEl.textContent = t("promoHintDefault");
+      }
+    }
+
     function updateBankTransferIbanDisplay() {
       const box = document.getElementById("bankTransferIbanBox");
       const titleEl = document.getElementById("bankTransferIbanTitle");
@@ -1637,6 +1714,8 @@
       document.getElementById("checkInDateTime").value = formatDefaultCheckIn();
       document.getElementById("nightsCount").value = 1;
       document.getElementById("promoCodeField").value = "";
+      appliedPromo = null;
+      promoValidationState = "idle";
       document.getElementById("earlyCheckInBox").checked = false;
       document.getElementById("prepaidPaymentConfirmed").checked = false;
       document.getElementById("bookingSuccessBox").innerHTML = "";
@@ -1651,21 +1730,25 @@
       if (!selectedApt) return;
       const nights = Math.max(1, Number(document.getElementById("nightsCount").value || 1));
       const checkInVal = document.getElementById("checkInDateTime").value;
-      const code = (document.getElementById("promoCodeField").value || "").trim().toUpperCase();
-      const promo = code ? state.promoCodes.find(p => p.code === code && isPromoValid(p, selectedApt)) : null;
+      const activePromo = (appliedPromo && isPromoValid(appliedPromo, selectedApt)) ? appliedPromo : null;
+      if (appliedPromo && !activePromo) {
+        appliedPromo = null;
+        promoValidationState = "error";
+      }
       const base = selectedApt.price * nights;
-      const discountAmt = promo ? Math.round(base * (promo.discountPercent / 100)) : 0;
+      const discountAmt = activePromo ? Math.round(base * (activePromo.discountPercent / 100)) : 0;
       let total = Math.max(0, base - discountAmt);
       if (document.getElementById("earlyCheckInBox").checked) total += Number(state.settings.earlyCheckInFee || 0);
+      renderPromoConfirmBox(nights, discountAmt);
       document.getElementById("summaryCheckIn").textContent = checkInVal ? new Date(checkInVal).toLocaleString(lang === "en" ? "en-US" : "ar-SA") : "-";
       document.getElementById("summaryCheckOut").textContent = computeCheckOutStr(checkInVal, nights);
       document.getElementById("summaryPaymentMethod").textContent = selectedPaymentMethod ? getPaymentMethodLabel(selectedPaymentMethod) : "-";
-      document.getElementById("summaryDiscount").textContent = `${discountAmt} ${t("currency")}${promo ? ` (${promo.code})` : ""}`;
+      document.getElementById("summaryDiscount").textContent = `${discountAmt} ${t("currency")}${activePromo ? ` (${activePromo.code})` : ""}`;
       document.getElementById("summaryTotalPrice").textContent = `${total} ${t("currency")}`;
       document.getElementById("summaryLoyaltyPoints").textContent = `${nights * 10} ${t("pointsUnit")}`;
       document.getElementById("summaryTrustClause").textContent = state.settings.trustClause || t("trustClause");
       updatePrepaidConfirmState();
-      return { nights, checkInVal, total };
+      return { nights, checkInVal, total, discountAmt, activePromo };
     }
 
     async function submitUnitBooking(e) {
@@ -1697,6 +1780,8 @@
         booking_code: code, guest_name: name, guest_phone: phone, nights: calc.nights,
         check_in_datetime: calc.checkInVal, check_out_datetime: checkOutStr,
         payment_method: selectedPaymentMethod, payment_status: paymentStatus,
+        promo_code: calc.activePromo ? calc.activePromo.code : "",
+        discount_amount: calc.discountAmt || 0,
         early_checkin_forced: false,
         total_price: calc.total, apartment_number: selectedApt.apartmentNumber, branch: selectedApt.branch
       };
