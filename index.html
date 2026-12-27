@@ -130,6 +130,24 @@
     }
     .payment-method-card input[type="radio"] { accent-color: var(--gold); }
 
+    .bank-iban-box {
+      display: none; margin: 10px 0 12px; padding: 12px 14px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-gold);
+      background: rgba(7, 11, 20, 0.86);
+    }
+    .bank-iban-box.active { display: block; }
+    .bank-iban-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .iban-code-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      direction: ltr; unicode-bidi: isolate;
+      background: rgba(212, 175, 55, 0.14); border: 1px solid var(--border-gold);
+      color: var(--gold-bright); padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 0.88rem;
+      user-select: all;
+    }
+
     .prepaid-confirm-box {
       display: none; margin: 10px 0 12px; padding: 11px 13px;
       border-radius: var(--radius-sm); border: 1px solid var(--border-gold);
@@ -356,6 +374,34 @@
     <div style="flex:1; padding:0 16px; color:var(--gold-bright); font-weight:700;" id="footerMarqueeText"></div>
   </footer>
 
+  <!-- نافذة تغيير موعد الحجز للعميل (دخول مبكر إجباري) -->
+  <div class="modal-backdrop" id="rescheduleModal">
+    <div class="modal" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 data-i18n="rescheduleTitle">تغيير موعد الحجز</h3>
+        <button type="button" class="close-btn" onclick="closeRescheduleModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <form onsubmit="submitRescheduleBooking(event)">
+          <div class="field-group">
+            <label data-i18n="newCheckInLbl">تاريخ ووقت الدخول الجديد</label>
+            <input type="datetime-local" id="rescheduleCheckInInput" class="input" required onchange="updateReschedulePreview()" />
+          </div>
+          <div class="summary-box">
+            <div class="summary-row"><span data-i18n="bookingCodeLbl">رقم الحجز:</span><strong id="rescheduleCodeDisplay">-</strong></div>
+            <div class="summary-row"><span data-i18n="checkOutSummary">موعد الخروج:</span><strong id="rescheduleCheckOutDisplay">-</strong></div>
+            <div class="summary-row"><span data-i18n="forcedEarlyFeeLbl">رسوم الدخول المبكر (إجباري):</span><strong id="rescheduleFeeDisplay">0</strong></div>
+            <div class="summary-row"><span data-i18n="totalLbl">الإجمالي النهائي:</span><strong id="rescheduleTotalDisplay">0</strong></div>
+          </div>
+          <div style="color:var(--gold-bright); font-size:0.82rem; font-weight:700; margin-bottom:12px;" data-i18n="forcedEarlyNote">
+            ⚠️ عند تغيير موعد الحجز المقيد تتم إضافة رسوم الدخول المبكر إجبارياً.
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;" data-i18n="confirmRescheduleBtn">تأكيد تغيير الموعد</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <!-- معرض صور الوحدة -->
   <div class="modal-backdrop" id="galleryModal">
     <div class="modal">
@@ -418,6 +464,16 @@
         <div class="admin-panel-box">
           <h4>💳 <span data-i18n="secPayments">التحكم في طرق الدفع عند الحجز</span></h4>
           <div class="form-grid-2" id="adminPaymentMethodsBox"></div>
+          <div class="form-grid-2" style="margin-top:10px;">
+            <div class="field-group">
+              <label data-i18n="ibanBranch1Lbl">آيبان التحويل البنكي — درة الحفر 1</label>
+              <input type="text" id="adminIbanBranch1" class="input" dir="ltr" placeholder="SA0000000000000000000000" />
+            </div>
+            <div class="field-group">
+              <label data-i18n="ibanBranch2Lbl">آيبان التحويل البنكي — درة الحفر 2</label>
+              <input type="text" id="adminIbanBranch2" class="input" dir="ltr" placeholder="SA0000000000000000000000" />
+            </div>
+          </div>
           <label class="admin-toggle-row" style="margin-top:10px;">
             <span data-i18n="requirePrepaidConfirmLbl">🔒 إلزام تأكيد السداد الفعلي قبل إتمام الحجز في حالات الدفع المسبق</span>
             <input type="checkbox" id="adminRequirePrepaidConfirm" checked />
@@ -532,6 +588,14 @@
             <div class="payment-methods-grid" id="bookingPaymentMethods"></div>
           </div>
 
+          <div class="bank-iban-box" id="bankTransferIbanBox">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--gold-bright);" id="bankTransferIbanTitle"></div>
+            <div class="bank-iban-row">
+              <span class="iban-code-pill" id="bankTransferIbanValue">-</span>
+              <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyCurrentBankIban()" data-i18n="copyIbanBtn">نسخ الآيبان</button>
+            </div>
+          </div>
+
           <label class="prepaid-confirm-box" id="prepaidConfirmBox">
             <input type="checkbox" id="prepaidPaymentConfirmed" onchange="updatePrepaidConfirmState()" />
             <span data-i18n="prepaidConfirmLbl">أؤكد أنه تم السداد الفعلي للمبلغ أعلاه (لا يتم إتمام الحجز قبل تأكيد السداد)</span>
@@ -603,6 +667,9 @@
         secSecurity: "الأمان، قواعد الدخول (2:00 مساءً) والخروج (12:00 مساءً)، والرسوم",
         checkInTimeLbl: "وقت الدخول الافتراضي", checkOutTimeLbl: "وقت الخروج الافتراضي",
         secPayments: "التحكم في طرق الدفع عند الحجز",
+        ibanBranch1Lbl: "آيبان التحويل البنكي — درة الحفر 1",
+        ibanBranch2Lbl: "آيبان التحويل البنكي — درة الحفر 2",
+        copyIbanBtn: "نسخ الآيبان", copiedIbanOk: "تم نسخ الآيبان",
         requirePrepaidConfirmLbl: "🔒 إلزام تأكيد السداد الفعلي قبل إتمام الحجز في حالات الدفع المسبق",
         secMaps: "روابط الخرائط (أضف الموقع يدوياً لتحديثه لحظياً على الموقع)",
         secPhotos: "تحديث صور الشقق (تظهر متوسطة باحترافية وتُحدّث لحظياً)",
@@ -642,6 +709,13 @@
         trustClause: "يلتزم المستأجر بالاستعمال بالأمانة والمحافظة على محتويات الوحدة.",
         pointsUnit: "نقطة", waSend: "إرسال تأكيد واتساب", copyCode: "نسخ الكود", copiedOk: "تم نسخ رقم الحجز",
         cancelBookingAction: "إلغاء الحجز", confirmCancelMsg: "هل أنت متأكد من إلغاء هذا الحجز؟",
+        rescheduleAction: "تغيير موعد الحجز", rescheduleTitle: "تغيير موعد الحجز",
+        newCheckInLbl: "تاريخ ووقت الدخول الجديد", bookingCodeLbl: "رقم الحجز:",
+        forcedEarlyFeeLbl: "رسوم الدخول المبكر (إجباري):",
+        forcedEarlyNote: "⚠️ عند تغيير موعد الحجز المقيد تتم إضافة رسوم الدخول المبكر إجبارياً.",
+        confirmRescheduleBtn: "تأكيد تغيير الموعد",
+        rescheduledOk: "تم تغيير موعد الحجز وإضافة رسوم الدخول المبكر إجبارياً.",
+        forcedEarlyBadge: "دخول مبكر إجباري",
         blackoutConflict: "الوحدة متوقفة مؤقتاً خلال الفترة المختارة.",
         cancelledByGuestOk: "تم إلغاء الحجز وتحديث لوحة التحكم والوحدة.",
         cancelledByAdminOk: "تم إلغاء الحجز من لوحة التحكم وتحديث الوحدة.",
@@ -671,6 +745,9 @@
         secSecurity: "Security, Check-In (2:00 PM) / Check-Out (12:00 PM) & Fees",
         checkInTimeLbl: "Default Check-In Time", checkOutTimeLbl: "Default Check-Out Time",
         secPayments: "Payment Methods Control",
+        ibanBranch1Lbl: "Bank Transfer IBAN — Durrat Al-Hafr 1",
+        ibanBranch2Lbl: "Bank Transfer IBAN — Durrat Al-Hafr 2",
+        copyIbanBtn: "Copy IBAN", copiedIbanOk: "IBAN copied",
         requirePrepaidConfirmLbl: "🔒 Require payment confirmation before completing prepaid bookings",
         secMaps: "Map Links (Add manually to publish live on the site)",
         secPhotos: "Update Apartment Photos (Medium-sized gallery, live sync)",
@@ -709,6 +786,13 @@
         trustClause: "Guest agrees to use the unit in good faith and preserve its contents.",
         pointsUnit: "pts", waSend: "Send WhatsApp Confirmation", copyCode: "Copy Code", copiedOk: "Booking code copied",
         cancelBookingAction: "Cancel Booking", confirmCancelMsg: "Are you sure you want to cancel this booking?",
+        rescheduleAction: "Change Date", rescheduleTitle: "Reschedule Booking",
+        newCheckInLbl: "New Check-In Date & Time", bookingCodeLbl: "Booking ID:",
+        forcedEarlyFeeLbl: "Early Check-In Fee (Mandatory):",
+        forcedEarlyNote: "⚠️ Rescheduling a restricted booking automatically adds the mandatory early check-in fee.",
+        confirmRescheduleBtn: "Confirm Reschedule",
+        rescheduledOk: "Booking rescheduled with mandatory early check-in fee applied.",
+        forcedEarlyBadge: "Mandatory Early Check-In",
         blackoutConflict: "This unit is temporarily on hold during the selected dates.",
         cancelledByGuestOk: "Booking cancelled and synced with Admin Panel & unit.",
         cancelledByAdminOk: "Booking cancelled from Admin Panel and unit released.",
@@ -732,6 +816,17 @@
       const s = String(url || "").trim();
       if (/^https?:\/\//i.test(s)) return s;
       return "";
+    }
+
+    function sanitizeIban(val) {
+      return String(val || "").replace(/\s+/g, "").toUpperCase();
+    }
+
+    function getBranchIban(branch) {
+      const bankIbans = (state.settings && state.settings.bankIbans) || {};
+      return branch === "درة الحفر 2"
+        ? sanitizeIban(bankIbans.branch2)
+        : sanitizeIban(bankIbans.branch1);
     }
 
     function isPrepaidMethod(key) {
@@ -828,6 +923,7 @@
         trustClause: I18N.ar.trustClause, bannerPhone: "0532717999",
         branch1MapUrl: "", branch2MapUrl: "",
         requirePrepaidConfirm: true,
+        bankIbans: { branch1: "", branch2: "" },
         paymentMethods: {
           mada: true,
           apple_pay: true,
@@ -868,6 +964,10 @@
           checkInTime: (saved.settings && saved.settings.checkInTime) || "14:00",
           checkOutTime: (saved.settings && saved.settings.checkOutTime) || "12:00",
           requirePrepaidConfirm: !(saved.settings && saved.settings.requirePrepaidConfirm === false),
+          bankIbans: {
+            ...defaultState.settings.bankIbans,
+            ...((saved.settings && saved.settings.bankIbans) || {})
+          },
           paymentMethods: {
             ...defaultState.settings.paymentMethods,
             ...((saved.settings && saved.settings.paymentMethods) || {})
@@ -894,6 +994,7 @@
     let adminUnitsFilter = "all";
     let selectedApt = null;
     let selectedPaymentMethod = "mada";
+    let reschedulingCode = null;
     let clicks = 0, clickTimer = null;
 
     function detectRoomKind(u) { return detectRoomKindRaw(u.contentAr, u.contentEn); }
@@ -919,6 +1020,10 @@
         renderAdminPaymentMethods();
         renderAdminBookingsList();
       }
+      if (document.getElementById("rescheduleModal").classList.contains("active")) {
+        updateReschedulePreview();
+      }
+      lookupBookingFromBox();
     }
 
     function toggleLanguage() { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem(LANG_KEY, lang); applyLanguage(); }
@@ -956,6 +1061,15 @@
     function copyBookingCode(code) {
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(code).then(() => showToast(t("copiedOk"))).catch(() => {});
+      }
+    }
+
+    function copyCurrentBankIban() {
+      if (!selectedApt) return;
+      const iban = getBranchIban(selectedApt.branch);
+      if (!iban) return;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(iban).then(() => showToast(t("copiedIbanOk"))).catch(() => {});
       }
     }
 
@@ -1195,6 +1309,8 @@
       document.getElementById("adminCheckOutTime").value = state.settings.checkOutTime || "12:00";
       document.getElementById("adminEarlyFee").value = state.settings.earlyCheckInFee;
       document.getElementById("adminTrustClause").value = state.settings.trustClause;
+      document.getElementById("adminIbanBranch1").value = (state.settings.bankIbans && state.settings.bankIbans.branch1) || "";
+      document.getElementById("adminIbanBranch2").value = (state.settings.bankIbans && state.settings.bankIbans.branch2) || "";
       document.getElementById("adminRequirePrepaidConfirm").checked = state.settings.requirePrepaidConfirm !== false;
       document.getElementById("adminBranch1MapUrl").value = state.settings.branch1MapUrl || "";
       document.getElementById("adminBranch2MapUrl").value = state.settings.branch2MapUrl || "";
@@ -1257,9 +1373,12 @@
         const payStatus = b.payment_status === "paid"
           ? `<span class="badge badge-available">${escapeHtml(t("paidBadge"))}</span>`
           : `<span class="badge badge-gold">${escapeHtml(t("unpaidBadge"))}</span>`;
+        const earlyBadge = b.early_checkin_forced
+          ? `<span class="badge badge-gold">${escapeHtml(t("forcedEarlyBadge"))}</span>`
+          : "";
         return `
           <div class="admin-item-row">
-            <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span> ${payStatus}</div>
+            <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span> ${payStatus} ${earlyBadge}</div>
             <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
           </div>
         `;
@@ -1293,6 +1412,75 @@
       }
       lookupBookingFromBox();
       showToast(source === "guest" ? t("cancelledByGuestOk") : t("cancelledByAdminOk"));
+    }
+
+    function openRescheduleModal(code) {
+      const target = (state.bookings || []).find(b => b.booking_code === code);
+      if (!target) return;
+      reschedulingCode = target.booking_code;
+      document.getElementById("rescheduleCodeDisplay").textContent = target.booking_code;
+      document.getElementById("rescheduleCheckInInput").value = target.check_in_datetime || formatDefaultCheckIn();
+      updateReschedulePreview();
+      document.getElementById("rescheduleModal").classList.add("active");
+    }
+
+    function closeRescheduleModal() {
+      reschedulingCode = null;
+      document.getElementById("rescheduleModal").classList.remove("active");
+    }
+
+    function updateReschedulePreview() {
+      if (!reschedulingCode) return;
+      const target = (state.bookings || []).find(b => b.booking_code === reschedulingCode);
+      if (!target) return;
+      const newCheckIn = document.getElementById("rescheduleCheckInInput").value;
+      const nights = Math.max(1, Number(target.nights || 1));
+      const earlyFee = Number(state.settings.earlyCheckInFee || 0);
+      const baseTotal = Number(target.total_price || 0);
+      const nextTotal = target.early_checkin_forced ? baseTotal : baseTotal + earlyFee;
+      document.getElementById("rescheduleCheckOutDisplay").textContent = computeCheckOutStr(newCheckIn, nights);
+      document.getElementById("rescheduleFeeDisplay").textContent = `${earlyFee} ${t("currency")}`;
+      document.getElementById("rescheduleTotalDisplay").textContent = `${nextTotal} ${t("currency")}`;
+    }
+
+    async function submitRescheduleBooking(e) {
+      e.preventDefault();
+      if (!reschedulingCode) return;
+      const target = (state.bookings || []).find(b => b.booking_code === reschedulingCode);
+      if (!target) return;
+      const newCheckIn = document.getElementById("rescheduleCheckInInput").value;
+      if (!newCheckIn) return;
+      const apt = state.apartments.find(u => u.branch === target.branch && u.apartmentNumber === target.apartment_number);
+      if (apt && isUnitBlackedOut(apt, newCheckIn, target.nights)) {
+        showToast(t("blackoutConflict"));
+        return;
+      }
+      const nights = Math.max(1, Number(target.nights || 1));
+      const earlyFee = Number(state.settings.earlyCheckInFee || 0);
+      const baseTotal = Number(target.total_price || 0);
+      const nextTotal = target.early_checkin_forced ? baseTotal : baseTotal + earlyFee;
+      const nextCheckOut = computeCheckOutStr(newCheckIn, nights);
+
+      const next = {
+        ...state,
+        bookings: state.bookings.map(b => b.booking_code === target.booking_code
+          ? {
+              ...b,
+              check_in_datetime: newCheckIn,
+              check_out_datetime: nextCheckOut,
+              total_price: nextTotal,
+              early_checkin_forced: true,
+              early_checkin_fee: earlyFee
+            }
+          : b)
+      };
+      await persistLocalSql(next);
+      closeRescheduleModal();
+      if (document.getElementById("adminControlModal").classList.contains("active")) {
+        renderAdminBookingsList();
+      }
+      lookupBookingFromBox();
+      showToast(t("rescheduledOk"));
     }
 
     function addPromoCode(e) {
@@ -1348,6 +1536,10 @@
           checkOutTime: document.getElementById("adminCheckOutTime").value || "12:00",
           earlyCheckInFee: Math.max(0, Number(document.getElementById("adminEarlyFee").value || 0)),
           trustClause: document.getElementById("adminTrustClause").value.trim() || t("trustClause"),
+          bankIbans: {
+            branch1: sanitizeIban(document.getElementById("adminIbanBranch1").value),
+            branch2: sanitizeIban(document.getElementById("adminIbanBranch2").value)
+          },
           requirePrepaidConfirm: Boolean(document.getElementById("adminRequirePrepaidConfirm").checked),
           branch1MapUrl: safeHttpUrl(document.getElementById("adminBranch1MapUrl").value),
           branch2MapUrl: safeHttpUrl(document.getElementById("adminBranch2MapUrl").value),
@@ -1373,6 +1565,24 @@
       return d.toLocaleString(lang === "en" ? "en-US" : "ar-SA");
     }
 
+    function updateBankTransferIbanDisplay() {
+      const box = document.getElementById("bankTransferIbanBox");
+      const titleEl = document.getElementById("bankTransferIbanTitle");
+      const valEl = document.getElementById("bankTransferIbanValue");
+      if (!box || !titleEl || !valEl) return;
+      const isBank = Boolean(selectedApt && selectedPaymentMethod === "bank_transfer");
+      const iban = isBank ? getBranchIban(selectedApt.branch) : "";
+      if (!isBank || !iban) {
+        box.classList.remove("active");
+        valEl.textContent = "-";
+        return;
+      }
+      const branchLabel = selectedApt.branch === "درة الحفر 2" ? t("branch2") : t("branch1");
+      titleEl.textContent = lang === "en" ? `Bank Transfer IBAN — ${branchLabel}` : `آيبان التحويل البنكي — ${branchLabel}`;
+      valEl.textContent = iban;
+      box.classList.add("active");
+    }
+
     function updatePrepaidConfirmState() {
       const box = document.getElementById("prepaidConfirmBox");
       const checkbox = document.getElementById("prepaidPaymentConfirmed");
@@ -1382,6 +1592,7 @@
       if (submitBtn && selectedApt && selectedApt.isAvailable) {
         submitBtn.disabled = needsPrepaid && !(checkbox && checkbox.checked);
       }
+      updateBankTransferIbanDisplay();
     }
 
     function renderBookingPaymentMethods() {
@@ -1486,6 +1697,7 @@
         booking_code: code, guest_name: name, guest_phone: phone, nights: calc.nights,
         check_in_datetime: calc.checkInVal, check_out_datetime: checkOutStr,
         payment_method: selectedPaymentMethod, payment_status: paymentStatus,
+        early_checkin_forced: false,
         total_price: calc.total, apartment_number: selectedApt.apartmentNumber, branch: selectedApt.branch
       };
       const next = {
@@ -1527,8 +1739,11 @@
       document.getElementById("quickLookupResult").innerHTML = found
         ? `<div class="summary-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div><strong>${escapeHtml(found.booking_code)}</strong> • ${escapeHtml(found.branch)} • ${t("unitPrefix")} ${escapeHtml(found.apartment_number)} • ${Number(found.nights)} ${t("perNight")} • ${escapeHtml(getPaymentMethodLabel(found.payment_method))}</div>
-              <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(found.booking_code)}', 'guest')">${t("cancelBookingAction")}</button>
+              <div><strong>${escapeHtml(found.booking_code)}</strong> • ${escapeHtml(found.branch)} • ${t("unitPrefix")} ${escapeHtml(found.apartment_number)} • ${Number(found.nights)} ${t("perNight")} • ${Number(found.total_price || 0)} ${t("currency")} • ${escapeHtml(getPaymentMethodLabel(found.payment_method))}</div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline-gold btn-sm" onclick="openRescheduleModal('${escapeHtml(found.booking_code)}')">${t("rescheduleAction")}</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(found.booking_code)}', 'guest')">${t("cancelBookingAction")}</button>
+              </div>
             </div>
           </div>`
         : "";
@@ -1546,6 +1761,9 @@
       if (document.getElementById("adminControlModal").classList.contains("active")) {
         renderAdminPaymentMethods();
         renderAdminUnitsList(); renderAdminBookingsList();
+      }
+      if (document.getElementById("rescheduleModal").classList.contains("active")) {
+        updateReschedulePreview();
       }
       lookupBookingFromBox();
     }
