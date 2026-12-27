@@ -115,6 +115,28 @@
       border-radius: var(--radius-sm); padding: 10px 13px; color: var(--text-primary); font-size: 0.9rem;
     }
 
+    .payment-methods-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px;
+    }
+    .payment-method-card {
+      background: rgba(7, 11, 20, 0.72); border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 10px 12px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+    .payment-method-card:hover { border-color: var(--border-gold); }
+    .payment-method-card.active {
+      border-color: var(--gold-bright); background: rgba(212, 175, 55, 0.16); color: var(--gold-bright);
+    }
+    .payment-method-card input[type="radio"] { accent-color: var(--gold); }
+
+    .admin-toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-card); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.86rem; font-weight: 700;
+    }
+    .admin-toggle-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--gold); cursor: pointer; }
+
     .components-board {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px;
     }
@@ -215,11 +237,12 @@
   <script>
     (function () {
       const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-      window.DURRAT_API_BASE = isLocal ? "" : "https://583a53dc4e57cd.app.lhr.life";
+      const configuredBase = (window.DURRAT_API_BASE || "").trim();
+      window.DURRAT_API_BASE = isLocal ? "" : configuredBase;
       const origFetch = window.fetch.bind(window);
       window.fetch = function (input, init) {
         if (typeof input === "string" && input.startsWith("/api/") && window.DURRAT_API_BASE) {
-          input = window.DURRAT_API_BASE + input;
+          input = window.DURRAT_API_BASE.replace(/\/+$/, "") + input;
         }
         return origFetch(input, init);
       };
@@ -381,6 +404,11 @@
         </div>
 
         <div class="admin-panel-box">
+          <h4>💳 <span data-i18n="secPayments">التحكم في طرق الدفع عند الحجز</span></h4>
+          <div class="form-grid-2" id="adminPaymentMethodsBox"></div>
+        </div>
+
+        <div class="admin-panel-box">
           <h4>🗺️ <span data-i18n="secMaps">روابط الخرائط (أضف الموقع يدوياً لتحديثه لحظياً على الموقع)</span></h4>
           <div class="form-grid-2">
             <div class="field-group"><label>📍 <span data-i18n="b1MapLbl">رابط خريطة درة الحفر 1</span></label><input type="url" id="adminBranch1MapUrl" class="input" placeholder="https://maps.google.com/..." /></div>
@@ -482,6 +510,12 @@
             <div class="field-group"><label data-i18n="checkInLbl">تاريخ ووقت الدخول</label><input type="datetime-local" id="checkInDateTime" class="input" onchange="updateBookingTotal()" /></div>
             <div class="field-group"><label data-i18n="promoLbl">كود الخصم</label><input type="text" id="promoCodeField" class="input" oninput="updateBookingTotal()" /></div>
           </div>
+
+          <div class="field-group">
+            <label data-i18n="paymentMethodLbl">طريقة الدفع</label>
+            <div class="payment-methods-grid" id="bookingPaymentMethods"></div>
+          </div>
+
           <label style="display:flex; gap:8px; align-items:center; color:var(--gold-bright); font-weight:700; margin-bottom:10px;">
             <input type="checkbox" id="earlyCheckInBox" onchange="updateBookingTotal()" />
             <span data-i18n="earlyCheckInLbl">طلب دخول مبكر (قبل 2:00 ظهراً)</span>
@@ -489,6 +523,7 @@
           <div class="summary-box">
             <div class="summary-row"><span data-i18n="checkInSummary">موعد الدخول:</span><strong id="summaryCheckIn">-</strong></div>
             <div class="summary-row"><span data-i18n="checkOutSummary">موعد الخروج:</span><strong id="summaryCheckOut">-</strong></div>
+            <div class="summary-row"><span data-i18n="paymentSummaryLbl">طريقة الدفع:</span><strong id="summaryPaymentMethod">-</strong></div>
             <div class="summary-row"><span data-i18n="discountLbl">الخصم المطبق:</span><strong id="summaryDiscount">0</strong></div>
             <div class="summary-row"><span data-i18n="totalLbl">الإجمالي النهائي:</span><strong id="summaryTotalPrice">0</strong></div>
             <div class="summary-row"><span data-i18n="loyaltyLbl">نقاط الولاء المكتسبة:</span><strong id="summaryLoyaltyPoints">0</strong></div>
@@ -518,6 +553,13 @@
       kitchenFamily: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=760&q=80"
     };
 
+    const PAYMENT_METHODS_DEF = [
+      { key: "mada", icon: "💳", labelAr: "بطاقة / مدى باي", labelEn: "Card / Mada Pay" },
+      { key: "apple_pay", icon: "", labelAr: "ابل باي", labelEn: "Apple Pay" },
+      { key: "cash", icon: "💵", labelAr: "الدفع عند الوصول", labelEn: "Pay on Arrival" },
+      { key: "bank_transfer", icon: "🏦", labelAr: "تحويل بنكي", labelEn: "Bank Transfer" }
+    ];
+
     const I18N = {
       ar: {
         pageTitle: "درة الحفر للشقق المخدومة | منصة إقامة فندقية وحجز مباشر",
@@ -538,6 +580,7 @@
         footerBrand: "درة الحفر", loginTitle: "تسجيل الدخول", passwordLabel: "كلمة المرور", loginBtn: "دخول",
         adminTitle: "⚙️ لوحة التحكم — إدارة المنشأة والمزامنة المحلية",
         secSecurity: "الأمان، قواعد الدخول (2:00 ظهراً)، والرسوم",
+        secPayments: "التحكم في طرق الدفع عند الحجز",
         secMaps: "روابط الخرائط (أضف الموقع يدوياً لتحديثه لحظياً على الموقع)",
         secPhotos: "تحديث صور الشقق (تظهر متوسطة باحترافية وتُحدّث لحظياً)",
         updatePhotoBtn: "🖼️ تحديث صورة الشقة الآن",
@@ -558,6 +601,9 @@
         guestNameLbl: "اسم العميل", guestPhoneLbl: "رقم الجوال", nightsLbl: "عدد الليالي",
         checkInLbl: "تاريخ ووقت الدخول", checkInSummary: "موعد الدخول:", checkOutSummary: "موعد الخروج:",
         promoLbl: "كود الخصم", earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 ظهراً)",
+        paymentMethodLbl: "طريقة الدفع", paymentSummaryLbl: "طريقة الدفع:",
+        noPaymentEnabled: "لا توجد طرق دفع مفعّلة حالياً من الإدارة.",
+        selectPaymentWarn: "يرجى اختيار طريقة دفع متاحة.",
         discountLbl: "الخصم المطبق:", totalLbl: "الإجمالي النهائي:", loyaltyLbl: "نقاط الولاء المكتسبة:",
         contractClauseLbl: "بند العقد:", confirmBookingBtn: "تأكيد الحجز",
         currency: "ر.س", perNight: "ليلة", unitPrefix: "شقة", available: "متاحة", booked: "محجوزة",
@@ -569,7 +615,8 @@
         marqueeText: "حياكم الله نتمنى لكم إقامة ممتعة",
         trustClause: "يلتزم المستأجر بالاستعمال بالأمانة والمحافظة على محتويات الوحدة.",
         pointsUnit: "نقطة", waSend: "إرسال تأكيد واتساب", copyCode: "نسخ الكود", copiedOk: "تم نسخ رقم الحجز",
-        cancelBookingAction: "إلغاء الحجز",
+        cancelBookingAction: "إلغاء الحجز", confirmCancelMsg: "هل أنت متأكد من إلغاء هذا الحجز؟",
+        blackoutConflict: "الوحدة متوقفة مؤقتاً خلال الفترة المختارة.",
         cancelledByGuestOk: "تم إلغاء الحجز وتحديث لوحة التحكم والوحدة.",
         cancelledByAdminOk: "تم إلغاء الحجز من لوحة التحكم وتحديث الوحدة.",
         cancelledByGuestBadge: "ملغى بواسطة العميل",
@@ -596,6 +643,7 @@
         footerBrand: "Durrat Al-Hafr", loginTitle: "Sign In", passwordLabel: "Password", loginBtn: "Sign In",
         adminTitle: "⚙️ Admin Panel — Property Management & Local SQL Sync",
         secSecurity: "Security, Check-In Rules (2:00 PM) & Fees",
+        secPayments: "Payment Methods Control",
         secMaps: "Map Links (Add manually to publish live on the site)",
         secPhotos: "Update Apartment Photos (Medium-sized gallery, live sync)",
         updatePhotoBtn: "🖼️ Update Apartment Photo",
@@ -615,6 +663,9 @@
         guestNameLbl: "Guest Name", guestPhoneLbl: "Mobile Number", nightsLbl: "Nights",
         checkInLbl: "Check-In Date & Time", checkInSummary: "Check-In:", checkOutSummary: "Check-Out:",
         promoLbl: "Promo Code", earlyCheckInLbl: "Request Early Check-In (before 2:00 PM)",
+        paymentMethodLbl: "Payment Method", paymentSummaryLbl: "Payment Method:",
+        noPaymentEnabled: "No payment methods are currently enabled by management.",
+        selectPaymentWarn: "Please select an available payment method.",
         discountLbl: "Discount Applied:", totalLbl: "Final Total:", loyaltyLbl: "Loyalty Points Earned:",
         contractClauseLbl: "Contract Clause:", confirmBookingBtn: "Confirm Booking",
         currency: "SAR", perNight: "night", unitPrefix: "Unit", available: "Available", booked: "Booked",
@@ -626,7 +677,8 @@
         marqueeText: "Welcome to Durrat Al-Hafr — wishing you a pleasant stay",
         trustClause: "Guest agrees to use the unit in good faith and preserve its contents.",
         pointsUnit: "pts", waSend: "Send WhatsApp Confirmation", copyCode: "Copy Code", copiedOk: "Booking code copied",
-        cancelBookingAction: "Cancel Booking",
+        cancelBookingAction: "Cancel Booking", confirmCancelMsg: "Are you sure you want to cancel this booking?",
+        blackoutConflict: "This unit is temporarily on hold during the selected dates.",
         cancelledByGuestOk: "Booking cancelled and synced with Admin Panel & unit.",
         cancelledByAdminOk: "Booking cancelled from Admin Panel and unit released.",
         cancelledByGuestBadge: "Cancelled by guest",
@@ -649,6 +701,12 @@
       const s = String(url || "").trim();
       if (/^https?:\/\//i.test(s)) return s;
       return "";
+    }
+
+    function getPaymentMethodLabel(key) {
+      const found = PAYMENT_METHODS_DEF.find(m => m.key === key);
+      if (!found) return key || "-";
+      return `${found.icon} ${lang === "en" ? found.labelEn : found.labelAr}`;
     }
 
     function detectRoomKindRaw(contentAr, contentEn) {
@@ -732,7 +790,13 @@
       settings: {
         adminPassword: "abdou", checkInTime: "14:00", earlyCheckInFee: 50,
         trustClause: I18N.ar.trustClause, bannerPhone: "0532717999",
-        branch1MapUrl: "", branch2MapUrl: ""
+        branch1MapUrl: "", branch2MapUrl: "",
+        paymentMethods: {
+          mada: true,
+          apple_pay: true,
+          cash: true,
+          bank_transfer: true
+        }
       },
       marketPricesHafr: [
         { sourceAr: "تطبيق محلي أ (حفر الباطن)", sourceEn: "Local App A (Hafar Al-Batin)", avgPrice: 185 },
@@ -761,7 +825,14 @@
       return {
         ...defaultState,
         ...saved,
-        settings: { ...defaultState.settings, ...(saved.settings || {}) },
+        settings: {
+          ...defaultState.settings,
+          ...(saved.settings || {}),
+          paymentMethods: {
+            ...defaultState.settings.paymentMethods,
+            ...((saved.settings && saved.settings.paymentMethods) || {})
+          }
+        },
         promoCodes: Array.isArray(saved.promoCodes) ? saved.promoCodes : defaultState.promoCodes,
         blackouts: Array.isArray(saved.blackouts) ? saved.blackouts : [],
         bookings: Array.isArray(saved.bookings) ? saved.bookings : [],
@@ -782,6 +853,7 @@
     let activeComponentFilter = "all";
     let adminUnitsFilter = "all";
     let selectedApt = null;
+    let selectedPaymentMethod = "mada";
     let clicks = 0, clickTimer = null;
 
     function detectRoomKind(u) { return detectRoomKindRaw(u.contentAr, u.contentEn); }
@@ -799,6 +871,14 @@
       document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
       document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
       renderPublic();
+      if (document.getElementById("bookingModal").classList.contains("active")) {
+        renderBookingPaymentMethods();
+        updateBookingTotal();
+      }
+      if (document.getElementById("adminControlModal").classList.contains("active")) {
+        renderAdminPaymentMethods();
+        renderAdminBookingsList();
+      }
     }
 
     function toggleLanguage() { lang = lang === "ar" ? "en" : "ar"; localStorage.setItem(LANG_KEY, lang); applyLanguage(); }
@@ -810,6 +890,20 @@
         if (p.roomScope && p.roomScope !== "all" && p.roomScope !== detectRoomKind(apt)) return false;
       }
       return true;
+    }
+
+    function isUnitBlackedOut(apt, checkInVal, nights) {
+      if (!apt || !checkInVal || !Array.isArray(state.blackouts)) return false;
+      const start = new Date(checkInVal);
+      if (Number.isNaN(start.getTime())) return false;
+      const end = new Date(start);
+      end.setDate(end.getDate() + Math.max(1, Number(nights || 1)));
+      const sStr = start.toISOString().slice(0, 10);
+      const eStr = end.toISOString().slice(0, 10);
+      return state.blackouts.some(b =>
+        String(b.apt).trim() === String(apt.apartmentNumber).trim() &&
+        b.from && b.to && !(eStr < b.from || sStr > b.to)
+      );
     }
 
     function showToast(msg) {
@@ -854,6 +948,20 @@
       }
     }
 
+    async function hydrateFromServer() {
+      try {
+        const res = await fetch("/api/site-state", { cache: "no-store" });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote && Array.isArray(remote.apartments)) {
+          state = normalizeState(remote);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderPublic();
+          setSyncBadge(true);
+        }
+      } catch {}
+    }
+
     function renderComponentsBoard() {
       const board = document.getElementById("roomComponentsBoard");
       const units = state.apartments;
@@ -885,8 +993,10 @@
       `).join("");
     }
 
-    function switchCardPhoto(unitId, url, btnEl) {
-      const safeUrl = safeHttpUrl(url);
+    function switchCardPhoto(unitId, idx, btnEl) {
+      const unit = state.apartments.find(u => u.id === unitId);
+      if (!unit || !Array.isArray(unit.galleryItems) || !unit.galleryItems[idx]) return;
+      const safeUrl = safeHttpUrl(unit.galleryItems[idx].url);
       if (!safeUrl) return;
       const img = document.getElementById(`card-img-${unitId}`);
       if (img) img.src = safeUrl;
@@ -955,7 +1065,7 @@
             </div>
             <div class="unit-mini-thumbs">
               ${items.map((it, idx) => `
-                <button type="button" class="mini-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchCardPhoto(${Number(u.id)}, '${escapeHtml(it.url)}', this)">
+                <button type="button" class="mini-thumb-btn ${idx === 0 ? "active" : ""}" onclick="switchCardPhoto(${Number(u.id)}, ${idx}, this)">
                   <img src="${escapeHtml(it.url)}" alt="${escapeHtml(getComponentTagLabel(it.key))}" loading="lazy" />
                   <span class="mini-thumb-tag">${escapeHtml(getComponentTagLabel(it.key))}</span>
                 </button>
@@ -989,7 +1099,7 @@
       document.getElementById("galleryModalTitle").textContent = `${branchLabel} — ${t("unitPrefix")} ${u.apartmentNumber}`;
       document.getElementById("galleryMainImage").src = safeHttpUrl(u.imageUrl) || items[0].url;
       document.getElementById("galleryThumbsRow").innerHTML = items.map((it, idx) => `
-        <div class="lightbox-thumb-wrap ${idx === 0 ? "active" : ""}" onclick="selectGalleryThumb(this, '${escapeHtml(it.url)}')">
+        <div class="lightbox-thumb-wrap ${idx === 0 ? "active" : ""}" onclick="selectGalleryThumb(this, ${u.id}, ${idx})">
           <img src="${escapeHtml(it.url)}" alt="${escapeHtml(getComponentTagLabel(it.key))}" />
           <div class="lightbox-thumb-label">${escapeHtml(getComponentTagLabel(it.key))}</div>
         </div>
@@ -1000,8 +1110,9 @@
       bookBtn.onclick = () => { closeGalleryModal(); if (u.isAvailable) openBookingModal(u.id); };
       document.getElementById("galleryModal").classList.add("active");
     }
-    function selectGalleryThumb(el, src) {
-      const safe = safeHttpUrl(src);
+    function selectGalleryThumb(el, unitId, idx) {
+      const u = state.apartments.find(item => item.id === unitId);
+      const safe = u && u.galleryItems && u.galleryItems[idx] ? safeHttpUrl(u.galleryItems[idx].url) : "";
       if (!safe) return;
       document.getElementById("galleryMainImage").src = safe;
       document.querySelectorAll(".lightbox-thumb-wrap").forEach(w => w.classList.remove("active"));
@@ -1025,6 +1136,18 @@
       closeAdminGateModal(); openAdminControlModal();
     }
 
+    function renderAdminPaymentMethods() {
+      const box = document.getElementById("adminPaymentMethodsBox");
+      if (!box) return;
+      const pm = state.settings.paymentMethods || {};
+      box.innerHTML = PAYMENT_METHODS_DEF.map(m => `
+        <label class="admin-toggle-row">
+          <span>${m.icon} ${escapeHtml(lang === "en" ? m.labelEn : m.labelAr)}</span>
+          <input type="checkbox" id="adminPay_${m.key}" ${pm[m.key] !== false ? "checked" : ""} />
+        </label>
+      `).join("");
+    }
+
     function openAdminControlModal() {
       document.getElementById("adminNewPassword").value = "";
       document.getElementById("adminEarlyFee").value = state.settings.earlyCheckInFee;
@@ -1034,6 +1157,7 @@
       document.getElementById("marketComparisonBox").innerHTML = state.marketPricesHafr.map(m => `
         <div class="stat-box"><div style="font-size:0.82rem; color:var(--text-muted);">${escapeHtml(lang === "en" ? m.sourceEn : m.sourceAr)}</div><div class="stat-num">${Number(m.avgPrice)} ${t("currency")}</div></div>
       `).join("");
+      renderAdminPaymentMethods();
       renderAdminPromos(); renderAdminUnitsList(); renderAdminBookingsList(); renderBlackouts();
       document.getElementById("adminControlModal").classList.add("active");
     }
@@ -1087,7 +1211,7 @@
       }
       const activeHtml = state.bookings.map(b => `
         <div class="admin-item-row">
-          <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")}</div>
+          <div><strong>${escapeHtml(b.booking_code)}</strong> • ${escapeHtml(b.branch)} (${t("unitPrefix")} ${escapeHtml(b.apartment_number)}) • ${escapeHtml(b.guest_name)} (${escapeHtml(b.guest_phone)}) • ${Number(b.nights)} ${t("perNight")} • ${escapeHtml(b.check_in_datetime || "-")} → ${escapeHtml(b.check_out_datetime || "-")} • ${Number(b.total_price || 0)} ${t("currency")} • <span class="badge badge-gold">${escapeHtml(getPaymentMethodLabel(b.payment_method))}</span></div>
           <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(b.booking_code)}', 'admin')">${t("cancelBookingAction")}</button>
         </div>
       `).join("");
@@ -1095,7 +1219,7 @@
         const badgeText = c.cancelled_by === "admin" ? t("cancelledByAdminBadge") : t("cancelledByGuestBadge");
         return `
           <div class="admin-item-row" style="opacity:0.82;">
-            <div><span class="badge badge-booked">${escapeHtml(badgeText)}</span> <strong>${escapeHtml(c.booking_code)}</strong> • ${escapeHtml(c.branch)} (${t("unitPrefix")} ${escapeHtml(c.apartment_number)}) • ${escapeHtml(c.guest_name)} (${escapeHtml(c.guest_phone)})</div>
+            <div><span class="badge badge-booked">${escapeHtml(badgeText)}</span> <strong>${escapeHtml(c.booking_code)}</strong> • ${escapeHtml(c.branch)} (${t("unitPrefix")} ${escapeHtml(c.apartment_number)}) • ${escapeHtml(c.guest_name)} (${escapeHtml(c.guest_phone)}) • ${escapeHtml(getPaymentMethodLabel(c.payment_method))}</div>
           </div>
         `;
       }).join("");
@@ -1103,6 +1227,7 @@
     }
 
     async function cancelBookingByCode(code, source = "admin") {
+      if (!confirm(t("confirmCancelMsg"))) return;
       const normalized = String(code || "").trim().toLowerCase();
       const target = state.bookings.find(b => String(b.booking_code || "").trim().toLowerCase() === normalized);
       if (!target) return;
@@ -1160,6 +1285,11 @@
     }
     async function saveAllAdminChanges() {
       const newPass = document.getElementById("adminNewPassword").value.trim();
+      const paymentMethods = {};
+      PAYMENT_METHODS_DEF.forEach(m => {
+        const el = document.getElementById(`adminPay_${m.key}`);
+        paymentMethods[m.key] = el ? el.checked : true;
+      });
       const next = {
         ...state,
         settings: {
@@ -1168,7 +1298,8 @@
           earlyCheckInFee: Math.max(0, Number(document.getElementById("adminEarlyFee").value || 0)),
           trustClause: document.getElementById("adminTrustClause").value.trim() || t("trustClause"),
           branch1MapUrl: safeHttpUrl(document.getElementById("adminBranch1MapUrl").value),
-          branch2MapUrl: safeHttpUrl(document.getElementById("adminBranch2MapUrl").value)
+          branch2MapUrl: safeHttpUrl(document.getElementById("adminBranch2MapUrl").value),
+          paymentMethods
         }
       };
       await persistLocalSql(next); showToast(t("savedOk")); closeAdminControlModal();
@@ -1186,6 +1317,36 @@
       return d.toLocaleString(lang === "en" ? "en-US" : "ar-SA");
     }
 
+    function renderBookingPaymentMethods() {
+      const box = document.getElementById("bookingPaymentMethods");
+      if (!box) return;
+      const pm = state.settings.paymentMethods || {};
+      const enabled = PAYMENT_METHODS_DEF.filter(m => pm[m.key] !== false);
+      if (!enabled.length) {
+        selectedPaymentMethod = "";
+        box.innerHTML = `<div style="color:#fca5a5; font-size:0.84rem; grid-column:1 / -1;">${t("noPaymentEnabled")}</div>`;
+        return;
+      }
+      if (!enabled.some(m => m.key === selectedPaymentMethod)) {
+        selectedPaymentMethod = enabled[0].key;
+      }
+      box.innerHTML = enabled.map(m => {
+        const active = selectedPaymentMethod === m.key;
+        return `
+          <label class="payment-method-card ${active ? "active" : ""}" onclick="selectPaymentMethod('${m.key}')">
+            <input type="radio" name="bookingPaymentMethod" value="${m.key}" ${active ? "checked" : ""} />
+            <span>${m.icon} ${escapeHtml(lang === "en" ? m.labelEn : m.labelAr)}</span>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function selectPaymentMethod(key) {
+      selectedPaymentMethod = key;
+      renderBookingPaymentMethods();
+      updateBookingTotal();
+    }
+
     function openBookingModal(id) {
       selectedApt = state.apartments.find(u => u.id === id);
       if (!selectedApt || !selectedApt.isAvailable) return;
@@ -1197,7 +1358,9 @@
       document.getElementById("earlyCheckInBox").checked = false;
       document.getElementById("bookingSuccessBox").innerHTML = "";
       document.getElementById("confirmBookingBtnEl").disabled = false;
-      updateBookingTotal(); document.getElementById("bookingModal").classList.add("active");
+      renderBookingPaymentMethods();
+      updateBookingTotal();
+      document.getElementById("bookingModal").classList.add("active");
     }
     function closeBookingModal() { document.getElementById("bookingModal").classList.remove("active"); }
 
@@ -1213,6 +1376,7 @@
       if (document.getElementById("earlyCheckInBox").checked) total += Number(state.settings.earlyCheckInFee || 0);
       document.getElementById("summaryCheckIn").textContent = checkInVal ? new Date(checkInVal).toLocaleString(lang === "en" ? "en-US" : "ar-SA") : "-";
       document.getElementById("summaryCheckOut").textContent = computeCheckOutStr(checkInVal, nights);
+      document.getElementById("summaryPaymentMethod").textContent = selectedPaymentMethod ? getPaymentMethodLabel(selectedPaymentMethod) : "-";
       document.getElementById("summaryDiscount").textContent = `${discountAmt} ${t("currency")}${promo ? ` (${promo.code})` : ""}`;
       document.getElementById("summaryTotalPrice").textContent = `${total} ${t("currency")}`;
       document.getElementById("summaryLoyaltyPoints").textContent = `${nights * 10} ${t("pointsUnit")}`;
@@ -1223,15 +1387,25 @@
     async function submitUnitBooking(e) {
       e.preventDefault();
       if (!selectedApt || !selectedApt.isAvailable) return;
+      if (!selectedPaymentMethod) {
+        showToast(t("selectPaymentWarn"));
+        return;
+      }
       const calc = updateBookingTotal();
+      if (isUnitBlackedOut(selectedApt, calc.checkInVal, calc.nights)) {
+        showToast(t("blackoutConflict"));
+        return;
+      }
       const code = "DH-" + Date.now().toString().slice(-5);
       const name = document.getElementById("guestName").value.trim();
       const phone = document.getElementById("guestPhone").value.trim();
       const cleanGuestPhone = phone.replace(/[^\d]/g, "");
       const checkOutStr = computeCheckOutStr(calc.checkInVal, calc.nights);
+      const paymentLabel = getPaymentMethodLabel(selectedPaymentMethod);
       const booking = {
         booking_code: code, guest_name: name, guest_phone: phone, nights: calc.nights,
         check_in_datetime: calc.checkInVal, check_out_datetime: checkOutStr,
+        payment_method: selectedPaymentMethod,
         total_price: calc.total, apartment_number: selectedApt.apartmentNumber, branch: selectedApt.branch
       };
       const next = {
@@ -1244,8 +1418,8 @@
       document.getElementById("confirmBookingBtnEl").disabled = true;
       const waMsg = encodeURIComponent(
         lang === "en"
-          ? `Durrat Al-Hafr Booking (${code}) - ${selectedApt.branch} Unit ${selectedApt.apartmentNumber}, ${calc.nights} night(s), Total: ${calc.total} SAR.`
-          : `تأكيد حجز درة الحفر (${code}) - ${selectedApt.branch} شقة ${selectedApt.apartmentNumber}، ${calc.nights} ليالٍ، الإجمالي: ${calc.total} ر.س.`
+          ? `Durrat Al-Hafr Booking (${code}) - ${selectedApt.branch} Unit ${selectedApt.apartmentNumber}, ${calc.nights} night(s), Payment: ${paymentLabel}, Total: ${calc.total} SAR.`
+          : `تأكيد حجز درة الحفر (${code}) - ${selectedApt.branch} شقة ${selectedApt.apartmentNumber}، ${calc.nights} ليالٍ، الدفع: ${paymentLabel}، الإجمالي: ${calc.total} ر.س.`
       );
       const waPhone = cleanGuestPhone.startsWith("966") ? cleanGuestPhone : `966${cleanGuestPhone.replace(/^0/, "")}`;
       document.getElementById("bookingSuccessBox").innerHTML = `
@@ -1254,7 +1428,8 @@
             <strong>${escapeHtml(code)}</strong>
             <button type="button" class="btn btn-outline-gold btn-sm" onclick="copyBookingCode('${escapeHtml(code)}')">${t("copyCode")}</button>
           </div>
-          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">${t("checkOutSummary")} ${escapeHtml(checkOutStr)}</div>
+          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:6px;">${t("paymentSummaryLbl")} ${escapeHtml(paymentLabel)}</div>
+          <div style="font-size:0.84rem; color:var(--text-secondary); margin-top:4px;">${t("checkOutSummary")} ${escapeHtml(checkOutStr)}</div>
           <div style="margin-top:10px;"><a class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${escapeHtml(waPhone)}?text=${waMsg}">${t("waSend")}</a></div>
         </div>
       `;
@@ -1271,7 +1446,7 @@
       document.getElementById("quickLookupResult").innerHTML = found
         ? `<div class="summary-box">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-              <div><strong>${escapeHtml(found.booking_code)}</strong> • ${escapeHtml(found.branch)} • ${t("unitPrefix")} ${escapeHtml(found.apartment_number)} • ${Number(found.nights)} ${t("perNight")}</div>
+              <div><strong>${escapeHtml(found.booking_code)}</strong> • ${escapeHtml(found.branch)} • ${t("unitPrefix")} ${escapeHtml(found.apartment_number)} • ${Number(found.nights)} ${t("perNight")} • ${escapeHtml(getPaymentMethodLabel(found.payment_method))}</div>
               <button type="button" class="btn btn-danger btn-sm" onclick="cancelBookingByCode('${escapeHtml(found.booking_code)}', 'guest')">${t("cancelBookingAction")}</button>
             </div>
           </div>`
@@ -1283,7 +1458,12 @@
       state = normalizeState(payload);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderPublic();
+      if (document.getElementById("bookingModal").classList.contains("active")) {
+        renderBookingPaymentMethods();
+        updateBookingTotal();
+      }
       if (document.getElementById("adminControlModal").classList.contains("active")) {
+        renderAdminPaymentMethods();
         renderAdminUnitsList(); renderAdminBookingsList();
       }
       lookupBookingFromBox();
@@ -1297,6 +1477,7 @@
     });
 
     applyLanguage();
+    hydrateFromServer();
     if (typeof io === "function") {
       const socketUrl = window.DURRAT_API_BASE || undefined;
       window.__durraSocket = socketUrl
