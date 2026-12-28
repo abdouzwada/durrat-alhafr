@@ -3,3 +3,6 @@ node_modules/
 .env.*
 *.log
 *.bak*
+
+auto-sync.ps1
+*.log
