@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1246,6 +1246,30 @@ window.addEventListener("DOMContentLoaded", async () => {
   window.addEventListener("storage", (e) => {
     if (e.key === "durra_sql_sync_state_v1") pullLatestState();
   });
+})();
+</script>
+<script id="DURRAT_EARLY_FEE_SYNC">
+(function(){
+  const getFee = () => {
+    const s = window.__DURRAT_SETTINGS__ || window.settings || {};
+    const v = Number(s.earlyCheckInFee ?? s.early_checkin_fee ?? 0);
+    return Number.isFinite(v) && v >= 0 ? v : 0;
+  };
+  const syncFee = () => {
+    const fee = getFee();
+    const isEn = document.documentElement.lang === "en";
+    const text = isEn ? `Early check-in: ${fee} SAR` : `الدخول المبكر: ${fee} ر.س`;
+    const el = document.getElementById("adminEarlyFee") || document.querySelector("[data-early-checkin-fee]");
+    if (el && document.activeElement !== el) {
+      if ("value" in el) el.value = String(fee);
+      else el.textContent = text;
+    }
+    const disp = document.getElementById("checkInPolicyDisplay");
+    if (disp) disp.textContent = disp.textContent.replace(/(Early check-in:\s*\d+\s*SAR|الدخول المبكر:\s*\d+\s*ر\.س)/i, text);
+  };
+  window.applyFeeToDom = syncFee;
+  document.addEventListener("DOMContentLoaded", syncFee);
+  setInterval(syncFee, 2000);
 })();
 </script>
 </body>
