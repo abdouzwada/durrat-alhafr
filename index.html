@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -292,6 +292,11 @@
       };
     })();
   </script>
+<script>
+window.__safeStore = window.__safeStore || {};
+function safeStorageGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(window.__safeStore, key) ? window.__safeStore[key] : null; } }
+function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val); return true; } catch (e) { window.__safeStore[key] = String(val); return false; } }
+</script>
 </head>
 <body>
   <header class="topbar" id="top">
@@ -461,7 +466,7 @@
       <div class="modal-header">
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
           <h3 data-i18n="adminTitle">⚙️ لوحة التحكم — إدارة المنشأة والمزامنة المحلية</h3>
-          <span class="badge badge-available" id="syncStatusBadge">🗄️ SQL: متصل</span>
+          <span class="badge badge-available" id="syncStatusBadge">تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).</span>
         </div>
         <button type="button" class="close-btn" onclick="closeAdminControlModal()">✕</button>
       </div>
@@ -564,7 +569,7 @@
         <div class="admin-panel-box">
           <h4>📊 <span data-i18n="secMarket">مقارنة وربط أسعار حفر الباطن (داخلي — لا يظهر للعميل)</span></h4>
           <div class="form-grid-3" id="marketComparisonBox"></div>
-          <button type="button" class="btn btn-outline-gold btn-sm" style="margin-top:10px;" onclick="syncMarketPricesLocal()" data-i18n="syncMarketBtn">🔄 تحديث ومزامنة الأسعار محلياً (SQL)</button>
+          <button type="button" class="btn btn-outline-gold btn-sm" style="margin-top:10px;" onclick="syncMarketPricesLocal()" data-i18n="syncMarketBtn">تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).</button>
         </div>
 
         <div class="admin-panel-box">
@@ -707,7 +712,7 @@
         allCategories: "جميع فئات الشقق", catSingle: "غرفة مفردة فقط", catHall: "غرفة وصالة فقط", catTwoRooms: "غرفتين فقط",
         addPromoBtn: "+ إضافة كود ترويجي",
         secMarket: "مقارنة وربط أسعار حفر الباطن (داخلي — لا يظهر للعميل)",
-        syncMarketBtn: "🔄 تحديث ومزامنة الأسعار محلياً (SQL)",
+        syncMarketBtn: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         secBlackouts: "الفترات السرية / إيقاف وحدات مؤقتاً", aptNumPh: "رقم الشقة (مثال: 101)", addBlackoutBtn: "إضافة فترة سرية",
         closeBtn: "إغلاق", saveAllBtn: "💾 حفظ جميع التعديلات ومزامنة لحظية",
         guestNameLbl: "اسم العميل", guestPhoneLbl: "رقم الجوال", nightsLbl: "عدد الليالي",
@@ -727,8 +732,8 @@
         contractClauseLbl: "بند العقد:", confirmBookingBtn: "تأكيد الحجز",
         currency: "ر.س", perNight: "ليلة", unitPrefix: "شقة", available: "متاحة", booked: "محجوزة",
         bookNow: "حجز مباشر", displayed: "المعروض",
-        sqlOk: "🗄️ SQL: متزامن لحظياً", sqlPending: "🗄️ SQL: بانتظار المزامنة",
-        sqlWarn: "تنبيه: تعذّر التحديث الفوري مع SQL، تم الحفظ والمزامنة محلياً.",
+        sqlOk: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).", sqlPending: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
+        sqlWarn: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         savedOk: "تم حفظ جميع التعديلات ومزامنتها لحظياً.", wrongPass: "كلمة المرور غير صحيحة.",
         bannerText: "يوجد شقق مخدومة تأجير أسبوعي وشهري وسنوي للاتصال على",
         marqueeText: "حياكم الله نتمنى لكم إقامة ممتعة",
@@ -767,7 +772,7 @@
         statusAll: "All Statuses", statusAvailable: "Available Only", statusBooked: "Booked",
         sortDefault: "Sort by Unit #", sortAsc: "Price: Low to High", sortDesc: "Price: High to Low",
         footerBrand: "Durrat Al-Hafr", loginTitle: "Sign In", passwordLabel: "Password", loginBtn: "Sign In",
-        adminTitle: "⚙️ Admin Panel — Property Management & Local SQL Sync",
+        adminTitle: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         secSecurity: "Security, Check-In (2:00 PM) / Check-Out (12:00 PM) & Fees",
         checkInTimeLbl: "Default Check-In Time", checkOutTimeLbl: "Default Check-Out Time",
         secPayments: "Payment Methods Control",
@@ -788,7 +793,7 @@
         allCategories: "All Unit Categories", catSingle: "Single room only", catHall: "Room & hall only", catTwoRooms: "Two rooms only",
         addPromoBtn: "+ Add Promo Code",
         secMarket: "Hafar Al-Batin Rate Comparison (Internal — Hidden from Guests)",
-        syncMarketBtn: "🔄 Sync Rates Locally (SQL)",
+        syncMarketBtn: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         secBlackouts: "Blackout Windows / Temporary Unit Holds", aptNumPh: "Unit # (e.g. 101)", addBlackoutBtn: "Add Blackout Window",
         closeBtn: "Close", saveAllBtn: "💾 Save All & Realtime Sync",
         guestNameLbl: "Guest Name", guestPhoneLbl: "Mobile Number", nightsLbl: "Nights",
@@ -808,8 +813,8 @@
         contractClauseLbl: "Contract Clause:", confirmBookingBtn: "Confirm Booking",
         currency: "SAR", perNight: "night", unitPrefix: "Unit", available: "Available", booked: "Booked",
         bookNow: "Book Direct", displayed: "Showing",
-        sqlOk: "🗄️ SQL: Live Synced", sqlPending: "🗄️ SQL: Pending Sync",
-        sqlWarn: "Notice: Instant SQL sync failed; saved and synced locally.",
+        sqlOk: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).", sqlPending: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
+        sqlWarn: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         savedOk: "All changes saved and synced live.", wrongPass: "Invalid password.",
         bannerText: "Weekly, monthly & annual serviced apartments available — contact",
         marqueeText: "Welcome to Durrat Al-Hafr — wishing you a pleasant stay",
@@ -1553,7 +1558,7 @@
     }
     function syncMarketPricesLocal() {
       const avg = Math.round(state.marketPricesHafr.reduce((s, x) => s + x.avgPrice, 0) / state.marketPricesHafr.length);
-      showToast(`SQL AVG: ${avg} ${t("currency")}`);
+تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا)."currency")}`);
     }
     async function saveAllAdminChanges() {
       const newPass = document.getElementById("adminNewPassword").value.trim();
