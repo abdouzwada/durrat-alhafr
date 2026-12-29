@@ -1883,8 +1883,8 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
   </script>
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = "";
-  const SUPABASE_KEY = "";
+  const SUPABASE_URL = "https://YOUR_REAL_PROJECT_REF.supabase.co";
+  const SUPABASE_KEY = "YOUR_REAL_KEY";
   const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase && typeof window.supabase.createClient === "function")
 function hasSupabaseConfig() {
   return Boolean(SUPABASE_URL && SUPABASE_KEY && sb);
