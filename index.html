@@ -297,6 +297,30 @@ window.__safeStore = window.__safeStore || {};
 function safeStorageGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return Object.prototype.hasOwnProperty.call(window.__safeStore, key) ? window.__safeStore[key] : null; } }
 function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val); return true; } catch (e) { window.__safeStore[key] = String(val); return false; } }
 </script>
+<script>
+(function () {
+  const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
+  window.__IS_STATIC_HOST__ = !isLocal;
+  if (!isLocal) {
+    window.io = function () {
+      return { on: function () {}, emit: function () {}, off: function () {}, disconnect: function () {} };
+    };
+    const origFetch = window.fetch ? window.fetch.bind(window) : null;
+    if (origFetch) {
+      window.fetch = function (input, init) {
+        const url = typeof input === "string" ? input : (input && input.url) || "";
+        if (url.includes("/api/site-state") || url.includes("socket.io")) {
+          return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" }
+          }));
+        }
+        return origFetch(input, init);
+      };
+    }
+  }
+})();
+</script>
 </head>
 <body>
   <header class="topbar" id="top">
@@ -648,7 +672,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
     </div>
   </div>
 
-  <script src="/socket.io/socket.io.js"></script>
+  
   <script>
     const STORAGE_KEY = "durra_sql_sync_state_v7";
     const LANG_KEY = "durra_lang_v1";
