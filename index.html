@@ -1880,7 +1880,12 @@
 <script>
   const SUPABASE_URL = "";
   const SUPABASE_KEY = "";
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase && typeof window.supabase.createClient === "function")
+function hasSupabaseConfig() {
+  return Boolean(SUPABASE_URL && SUPABASE_KEY && sb);
+}
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
   async function loadLiveSettings() {
     const { data, error } = await sb.from("site_settings").select("*").eq("id", 1).single();
@@ -1898,6 +1903,7 @@
 </script>
 </body>
 </html>
+
 
 
 
