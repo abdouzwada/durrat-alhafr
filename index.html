@@ -321,6 +321,21 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
   }
 })();
 </script>
+<script>
+(function () {
+  if (!window.__IS_STATIC_HOST__) return;
+  window.__XHR_STATIC_GUARD__ = true;
+  const origOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    const u = String(url || "");
+    if (u.includes("/api/site-state") || u.includes("socket.io")) {
+      this.__blockedStatic = true;
+      return origOpen.call(this, "GET", "data:application/json,%7B%22ok%22%3Afalse%2C%22offlineStatic%22%3Atrue%7D", true);
+    }
+    return origOpen.apply(this, arguments);
+  };
+})();
+</script>
 </head>
 <body>
   <header class="topbar" id="top">
@@ -1153,7 +1168,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
       renderPublic();
       broadcastLiveState(payload);
       try {
-        const res = await fetch("/api/site-state", {
+        const res = await (window.__IS_STATIC_HOST__ ? Promise.resolve(new Response('{"ok":false,"offlineStatic":true}',{status:200,headers:{'Content-Type':'application/json'}})) : fetch("/api/site-state", {
           method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
@@ -1165,7 +1180,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
 
     async function hydrateFromServer() {
       try {
-        const res = await fetch("/api/site-state", { cache: "no-store" });
+        const res = await (window.__IS_STATIC_HOST__ ? Promise.resolve(new Response('{"ok":false,"offlineStatic":true}',{status:200,headers:{'Content-Type':'application/json'}})) : fetch("/api/site-state", { cache: "no-store" });
         if (!res.ok) return;
         const remote = await res.json();
         if (remote && Array.isArray(remote.apartments)) {
