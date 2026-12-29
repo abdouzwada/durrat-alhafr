@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1876,5 +1876,26 @@
       window.__durraSocket.on("site:updated", applyIncomingRealtimeState);
     }
   </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://tchpnzyroijguemyvpfg.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_wIEyLFnzfkgbjUG9bzkXow_Pvz9bucF";
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  async function loadLiveSettings() {
+    const { data, error } = await sb.from("site_settings").select("*").eq("id", 1).single();
+    if (error || !data) return console.error(error);
+    window.dispatchEvent(new CustomEvent("durrat:settings-updated", { detail: data }));
+  }
+
+  sb.channel("durrat-live-sync")
+    .on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: "id=eq.1" }, () => loadLiveSettings())
+    .subscribe();
+
+  window.adminLogin = (email, password) => sb.auth.signInWithPassword({ email, password });
+  window.saveLiveSettings = (patch) => sb.from("site_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
+  document.addEventListener("DOMContentLoaded", loadLiveSettings);
+</script>
 </body>
 </html>
+
