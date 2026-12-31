@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -300,24 +300,31 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
 <script>
 (function () {
   const isLocal = ["localhost", "127.0.0.1"].includes(location.hostname);
-  window.__IS_STATIC_HOST__ = !isLocal;
+  window.__IS_STATIC_HOST = !isLocal;
   if (!isLocal) {
     window.io = function () {
       return { on: function () {}, emit: function () {}, off: function () {}, disconnect: function () {} };
     };
     const origFetch = window.fetch ? window.fetch.bind(window) : null;
-    if (origFetch) {
-      window.fetch = function (input, init) {
-        const url = typeof input === "string" ? input : (input && input.url) || "";
-        if (url.includes("/api/site-state") || url.includes("socket.io")) {
-          return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), {
-            status: 200,
-            headers: { "Content-Type": "application/json" }
-          }));
-        }
-        return origFetch(input, init);
-      };
-    }
+    window.fetch = function (input, init) {
+      const url = typeof input === "string" ? input : (input && input.url) || "";
+      if (url.includes("/api/site-state") || url.includes("socket.io")) {
+        return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        }));
+      }
+      return origFetch ? origFetch(input, init) : Promise.reject(new Error("Offline static"));
+    };
+    const origOpen = XMLHttpRequest.prototype.open;
+    XMLHttpRequest.prototype.open = function (method, url) {
+      const u = String(url || "");
+      if (u.includes("/api/site-state") || u.includes("socket.io")) {
+        this.__blockedStatic = true;
+        return;
+      }
+      return origOpen.apply(this, arguments);
+    };
   }
 })();
 </script>
@@ -330,7 +337,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
     const u = String(url || "");
     if (u.includes("/api/site-state") || u.includes("socket.io")) {
       this.__blockedStatic = true;
-      return origOpen.call(this, "GET", "data:application/json,%7B%22ok%22%3Afalse%2C%22offlineStatic%22%3Atrue%7D", true);
+      return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
     }
     return origOpen.apply(this, arguments);
   };
@@ -692,7 +699,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
     const STORAGE_KEY = "durra_sql_sync_state_v7";
     const LANG_KEY = "durra_lang_v1";
     const clientId = "c_" + Math.random().toString(36).slice(2, 8);
-    const liveChannel = typeof BroadcastChannel === "function" ? new BroadcastChannel("durra_realtime_sync") : null;
+const liveChannel = (typeof BroadcastChannel === "function") ? new BroadcastChannel("durra_realtime_sync") : null;
 
     const PHOTO_POOL = {
       bedSingle: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=760&q=80",
@@ -754,14 +761,14 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
         syncMarketBtn: "تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا).",
         secBlackouts: "الفترات السرية / إيقاف وحدات مؤقتاً", aptNumPh: "رقم الشقة (مثال: 101)", addBlackoutBtn: "إضافة فترة سرية",
         closeBtn: "إغلاق", saveAllBtn: "💾 حفظ جميع التعديلات ومزامنة لحظية",
-        guestNameLbl: "اسم العميل", guestPhoneLbl: "رقم الجوال", nightsLbl: "عدد الليالي",
-        checkInLbl: "تاريخ ووقت الدخول", checkInSummary: "موعد الدخول:", checkOutSummary: "موعد الخروج:",
-        promoLbl: "كود الخصم", applyPromoBtn: "تطبيق الخصم",
-        promoHintDefault: "أدخل كود الخصم ثم اضغط «تطبيق الخصم» لتأكيده على الإجمالي.",
+        guestNameLbl: "اسم العميل, guestPhoneLbl: رقم الجوال, nightsLbl: عدد الليالي",
+        checkInLbl: "تاريخ ووقت الدخول, checkInSummary: موعد الدخول:, checkOutSummary: موعد الخروج:",
+        promoLbl: "كود الخصم, applyPromoBtn: تطبيق الخصم",
+        promoHintDefault: "Promo code",
         promoAppliedMsg: "تم تأكيد وتطبيق الكود ({code}) بخصم {pct}% ({amt} ر.س).",
         promoInvalidMsg: "كود الخصم غير صالح أو غير منطبق على هذه الوحدة/التاريخ.",
         earlyCheckInLbl: "طلب دخول مبكر (قبل 2:00 مساءً)",
-        paymentMethodLbl: "طريقة الدفع", paymentSummaryLbl: "طريقة الدفع:",
+        paymentMethodLbl: "طريقة الدفع, paymentSummaryLbl: طريقة الدفع:",
         prepaidConfirmLbl: "أؤكد أنه تم السداد الفعلي للمبلغ أعلاه (لا يتم إتمام الحجز قبل تأكيد السداد)",
         prepaidRequiredWarn: "لا يمكن إتمام الحجز في حالات الدفع المسبق إلا بعد تأكيد السداد.",
         paidBadge: "تم السداد المسبق", unpaidBadge: "عند الوصول",
@@ -1168,9 +1175,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
       renderPublic();
       broadcastLiveState(payload);
       try {
-        const res = await (window.__IS_STATIC_HOST__ ? Promise.resolve(new Response('{"ok":false,"offlineStatic":true}',{status:200,headers:{'Content-Type':'application/json'}})) : fetch("/api/site-state", {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
-        });
+      return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), { status: 200, headers: { "Content-Type": "application/json" } }));
         if (!res.ok) throw new Error("HTTP " + res.status);
         setSyncBadge(true);
       } catch {
@@ -1180,7 +1185,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
 
     async function hydrateFromServer() {
       try {
-        const res = await (window.__IS_STATIC_HOST__ ? Promise.resolve(new Response('{"ok":false,"offlineStatic":true}',{status:200,headers:{'Content-Type':'application/json'}})) : fetch("/api/site-state", { cache: "no-store" });
+      return Promise.resolve(new Response(JSON.stringify({ ok: false, offlineStatic: true }), { status: 200, headers: { 'Content-Type': 'application/json' } }));
         if (!res.ok) return;
         const remote = await res.json();
         if (remote && Array.isArray(remote.apartments)) {
@@ -1597,7 +1602,7 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
     }
     function syncMarketPricesLocal() {
       const avg = Math.round(state.marketPricesHafr.reduce((s, x) => s + x.avgPrice, 0) / state.marketPricesHafr.length);
-تم الحفظ محليًا على هذا المتصفح (المزامنة السحابية متوقفة مؤقتًا)."currency")}`);
+      const summary = `Avg ${avg} SAR (${state.marketPricesHafr.length} units)`;
     }
     async function saveAllAdminChanges() {
       const newPass = document.getElementById("adminNewPassword").value.trim();
@@ -1923,13 +1928,14 @@ function safeStorageSet(key, val) { try { window.localStorage.setItem(key, val);
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script>
   const SUPABASE_URL = "";
-  const SUPABASE_KEY = "";
-  const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase && typeof window.supabase.createClient === "function")
+  const SUPABASE_KEY = '';
+  const sb = null;
 function hasSupabaseConfig() {
-  return Boolean(SUPABASE_URL && SUPABASE_KEY && sb);
+  return Boolean(SUPABASE_URL && SUPABASE_KEY && window.supabase && typeof window.supabase.createClient === "function");
 }
-  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-  : null;
+  sb = hasSupabaseConfig() ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+
 
   async function loadLiveSettings() {
     const { data, error } = await sb.from("site_settings").select("*").eq("id", 1).single();
