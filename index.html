@@ -1951,6 +1951,75 @@ function hasSupabaseConfig() {
   window.saveLiveSettings = (patch) => sb.from("site_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
   document.addEventListener("DOMContentLoaded", loadLiveSettings);
 </script>
+<script>
+/* DURRA_AUTO_SYNC_START */
+(function () {
+  if (window.__durraAutoSyncInstalled) return;
+  window.__durraAutoSyncInstalled = true;
+
+  const isGhPages = /github\.io$/i.test(location.hostname);
+  const SYNC_INTERVAL_MS = 45000;
+  const SYNC_KEY = "durra_sql_sync_state_v7";
+  const CHANNEL_NAME = "durra_realtime_sync";
+
+  if (isGhPages && typeof window.fetch === "function") {
+    const origFetch = window.fetch.bind(window);
+    window.fetch = function (input, init) {
+      const url = typeof input === "string" ? input : (input && input.url) || "";
+      if (/^https?:\/\/(localhost|127\.0\.0\.1):3000\b/i.test(url)) {
+        return Promise.resolve(
+          new Response(JSON.stringify({ ok: false, offlineStatic: true, skippedLocalhost: true }), {
+            status: 200,
+            headers: { "Content-Type": "application/json" }
+          })
+        );
+      }
+      return origFetch(input, init);
+    };
+  }
+
+  function isAdminEditing() {
+    const active = document.activeElement;
+    if (!active) return false;
+    if (/^(INPUT|TEXTAREA|SELECT)$/i.test(active.tagName)) return true;
+    return Boolean(active.closest && active.closest("[data-admin-panel], .admin-panel, #adminModal, #adminDrawer"));
+  }
+
+  function triggerUiRefresh(source) {
+    if (isAdminEditing()) return;
+    const fnNames = ["renderAll", "renderUnits", "renderPricing", "renderPromos", "syncMarketMetricsLocal", "hydrateFromState"];
+    for (const name of fnNames) {
+      if (typeof window[name] === "function") {
+        try { window[name](source); } catch (_) {}
+      }
+    }
+    window.dispatchEvent(new CustomEvent("durra:sync-refresh", { detail: { source } }));
+  }
+
+  if (typeof BroadcastChannel === "function") {
+    try {
+      const ch = new BroadcastChannel(CHANNEL_NAME);
+      ch.addEventListener("message", (ev) => {
+        if (ev && ev.data && ev.data.type === "state_updated") triggerUiRefresh("broadcast");
+      });
+    } catch (_) {}
+  }
+
+  window.addEventListener("storage", (ev) => {
+    if (ev.key === SYNC_KEY || ev.key === "durra_sync_ping") triggerUiRefresh("storage");
+  });
+
+  setInterval(() => {
+    if (document.hidden || isAdminEditing()) return;
+    if (typeof window.pullRemoteSyncState === "function") {
+      Promise.resolve().then(() => window.pullRemoteSyncState()).then(() => triggerUiRefresh("poll")).catch(() => {});
+    } else {
+      triggerUiRefresh("poll");
+    }
+  }, SYNC_INTERVAL_MS);
+})();
+/* DURRA_AUTO_SYNC_END */
+</script>
 </body>
 </html>
 
