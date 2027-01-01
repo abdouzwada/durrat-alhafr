@@ -1938,17 +1938,17 @@ function hasSupabaseConfig() {
 
 
   async function loadLiveSettings() {
-    const { data, error } = await sb.from("site_settings").select("*").eq("id", 1).single();
+    const { data, error } = await sb?.from("site_settings").select("*").eq("id", 1).single();
     if (error || !data) return console.error(error);
     window.dispatchEvent(new CustomEvent("durrat:settings-updated", { detail: data }));
   }
 
-  sb.channel("durrat-live-sync")
+  sb?.channel("durrat-live-sync")
     .on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: "id=eq.1" }, () => loadLiveSettings())
     .subscribe();
 
-  window.adminLogin = (email, password) => sb.auth.signInWithPassword({ email, password });
-  window.saveLiveSettings = (patch) => sb.from("site_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
+  window.adminLogin = (email, password) => sb?.auth.signInWithPassword({ email, password });
+  window.saveLiveSettings = (patch) => sb?.from("site_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
   document.addEventListener("DOMContentLoaded", loadLiveSettings);
 </script>
 <script>
