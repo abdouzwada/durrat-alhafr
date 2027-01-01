@@ -1939,6 +1939,10 @@ function hasSupabaseConfig() {
 
   async function loadLiveSettings() {
   try {
+    const isGitHubPages = location.hostname.endsWith('github.io');
+    if (isGitHubPages && !window.LIVE_SETTINGS_URL) {
+      return window.__LIVE_SETTINGS__ || null;
+    }
     const endpoint = window.LIVE_SETTINGS_URL || '/api/settings';
     const res = await fetch(endpoint, { cache: 'no-store' });
     if (!res || !res.ok) return null;
