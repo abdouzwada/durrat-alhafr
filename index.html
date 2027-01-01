@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
@@ -1929,7 +1929,7 @@ const liveChannel = (typeof BroadcastChannel === "function") ? new BroadcastChan
 <script>
   const SUPABASE_URL = "";
   const SUPABASE_KEY = '';
-  const sb = null;
+  let sb = null;
 function hasSupabaseConfig() {
   return Boolean(SUPABASE_URL && SUPABASE_KEY && window.supabase && typeof window.supabase.createClient === "function");
 }
