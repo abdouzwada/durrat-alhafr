@@ -1,20 +1,9 @@
-CREATE TABLE IF NOT EXISTS apartments (
-  id SERIAL PRIMARY KEY,
-  building TEXT NOT NULL,
-  floor_number INTEGER NOT NULL,
-  unit_number TEXT NOT NULL,
-  price_per_night NUMERIC(10, 2) NOT NULL DEFAULT 0,
-  is_available BOOLEAN NOT NULL DEFAULT TRUE
-);
-
-CREATE TABLE IF NOT EXISTS bookings (
-  id SERIAL PRIMARY KEY,
-  apartment_id INTEGER REFERENCES apartments(id) ON DELETE CASCADE,
-  guest_name TEXT NOT NULL,
-  guest_phone TEXT NOT NULL,
-  check_in DATE NOT NULL,
-  check_out DATE NOT NULL,
-  payment_ref TEXT,
-  status TEXT NOT NULL DEFAULT 'confirmed',
-  created_at TIMESTAMP DEFAULT NOW()
+CREATE TABLE IF NOT EXISTS property_settings (
+  property_id INTEGER PRIMARY KEY,
+  check_in_time VARCHAR(10) NOT NULL DEFAULT '12:00',
+  check_out_time VARCHAR(10) NOT NULL DEFAULT '14:00',
+  early_checkin_fee NUMERIC(10,2) NOT NULL DEFAULT 85,
+  payment_methods JSONB NOT NULL DEFAULT '{"pay_at_property":true,"mada_card":true,"apple_pay":false,"bank_transfer":true}'::jsonb,
+  bank_transfer_info JSONB NOT NULL DEFAULT '{"branch_1":"","branch_2":""}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

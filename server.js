@@ -1,4 +1,4 @@
-const { createBookingAtomic } = require("./booking-lock");
+﻿const { createBookingAtomic } = require("./booking-lock");
 require("dotenv").config();
 
 const express = require("express");
@@ -18,6 +18,37 @@ const ALLOWED_ORIGINS = [
 ];
 
 const app = express();
+// === LIVE SSE SYNC (AUTO-ADDED) ===
+const sseClients = new Set();
+
+app.get('/api/sync/stream', (req, res) => {
+  res.setHeader('Content-Type', 'text/event-stream; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-cache, no-transform');
+  res.setHeader('Connection', 'keep-alive');
+  if (typeof res.flushHeaders === 'function') res.flushHeaders();
+
+  res.write(`data: ${JSON.stringify({ type: 'connected', ts: Date.now() })}\n\n`);
+  sseClients.add(res);
+
+  const keepAlive = setInterval(() => {
+    try { res.write(': keep-alive\n\n'); } catch (_) {}
+  }, 25000);
+
+  req.on('close', () => {
+    clearInterval(keepAlive);
+    sseClients.delete(res);
+  });
+});
+
+function broadcastSyncUpdate(source = 'postgres') {
+  const payload = JSON.stringify({ type: 'sync-update', source, ts: Date.now() });
+  for (const client of sseClients) {
+    try { client.write(`data: ${payload}\n\n`); } catch (_) {}
+  }
+}
+app.locals.broadcastSyncUpdate = broadcastSyncUpdate;
+// === END LIVE SSE SYNC ===
+
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: {
@@ -72,6 +103,7 @@ async function saveSiteState(payload) {
      SET payload = EXCLUDED.payload, updated_at = NOW()`,
     [SITE_STATE_ROW_ID, JSON.stringify(normalized)]
   );
+    if (typeof broadcastSyncUpdate === 'function') broadcastSyncUpdate('postgres');
   return normalized;
 }
 

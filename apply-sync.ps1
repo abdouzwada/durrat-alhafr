@@ -1,0 +1,1 @@
+cd C:\Users\dell\my-project; powershell -NoProfile -ExecutionPolicy Bypass -File .\apply-sync.ps1
