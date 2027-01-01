@@ -1938,10 +1938,23 @@ function hasSupabaseConfig() {
 
 
   async function loadLiveSettings() {
-    const { data, error } = await sb?.from("site_settings").select("*").eq("id", 1).single();
-    if (error || !data) return console.error(error);
-    window.dispatchEvent(new CustomEvent("durrat:settings-updated", { detail: data }));
+  try {
+    const endpoint = window.LIVE_SETTINGS_URL || '/api/settings';
+    const res = await fetch(endpoint, { cache: 'no-store' });
+    if (!res || !res.ok) return null;
+    const ct = res.headers.get('content-type') || '';
+    if (!ct.includes('application/json')) return null;
+    const payload = await res.json().catch(() => null);
+    if (!payload || typeof payload !== 'object') return null;
+    const data = payload.data ?? payload;
+    if (!data || typeof data !== 'object') return null;
+    window.__LIVE_SETTINGS__ = data;
+    return data;
+  } catch (err) {
+    console.warn('loadLiveSettings fallback:', err);
+    return window.__LIVE_SETTINGS__ || null;
   }
+}
 
   sb?.channel("durrat-live-sync")
     .on("postgres_changes", { event: "*", schema: "public", table: "site_settings", filter: "id=eq.1" }, () => loadLiveSettings())
