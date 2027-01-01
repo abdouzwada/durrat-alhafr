@@ -7,3 +7,6 @@ backups/
 logs/
 *.zip
 auto-sync.ps1
+backups/
+*.bak*
+backup_all_*
