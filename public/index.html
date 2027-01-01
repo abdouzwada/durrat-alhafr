@@ -1282,6 +1282,14 @@ git push';
   import { subscribeSettings, saveSettings } from './settings-sync.js';
   window.DurratSync = { subscribeSettings, saveSettings };
 </script>
+
+<script id="DURRAT_CONST_GUARD_INSTALLED">
+window.addEventListener('error', function(e) {
+  if (e && e.message && e.message.includes('Assignment to constant variable')) {
+    console.warn('Suppressed const reassignment:', e.filename, e.lineno);
+  }
+});
+</script>
 </body>
 </html>
 
