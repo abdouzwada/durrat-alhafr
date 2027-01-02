@@ -1,4 +1,4 @@
-﻿const { createBookingAtomic } = require("./booking-lock");
+const { createBookingAtomic } = require("./booking-lock");
 require("dotenv").config();
 
 const express = require("express");
@@ -176,3 +176,23 @@ server.listen(PORT, () => {
 }
 
 start();
+
+
+// Temporary /api/settings route for Durrat Al-Hafr sync
+app.get("/api/settings", async (req, res) => {
+  try {
+    res.json({
+      ok: true,
+      properties: {
+        durrat_1_units: 36,
+        durrat_2_units: 18
+      }
+    });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+const { createSyncRouter, startCloudSyncLoop } = require('./sync-control');
+app.use('/api/sync', createSyncRouter(express, typeof pool !== 'undefined' ? pool : null));
+startCloudSyncLoop();
